@@ -53,10 +53,20 @@ def main():
             prog = p.get("progression") or "add a rep each week while reps stay in range, then add weight and start again."
             if prog not in progs:
                 progs.append(prog)
+            # ADDED (29 Nov 2026): reps in reserve for each week, for the kinds of effort this version uses.
+            used = set()
+            for ss in [p["sessions"]] + [b["sessions"] for b in later]:
+                for s in ss:
+                    for it in s["items"]:
+                        if it.get("effort"):
+                            used.add(it["effort"])
+            kinds = [k for k in ("heavy", "lift", "isolation", "core") if k in used]
+            rir = [[(wk.get("rir") or {}).get(k) for k in kinds] for wk in (p.get("weekly") or [])]
             versions.append({
                 "d": p["days"], "l": p["level"], "w": p["weeks"], "m": p.get("minutes") or 60,
                 "b": blocks, "p": progs.index(prog),
                 "s": [[s["name"], s.get("focus", "")] for s in p["sessions"]],
+                "k": kinds, "r": rir, "f": "failure" in used,
             })
         days = sorted({v["d"] for v in versions})
         data[k] = {"days": days, "sample": sample_days(days), "progressions": progs, "versions": versions}

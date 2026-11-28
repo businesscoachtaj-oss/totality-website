@@ -123,7 +123,7 @@ main .section .prog h3 a:hover { color: var(--accent-ink) !important; }
 .chip input { position: absolute; opacity: 0; pointer-events: none; }
 label.chip { display: inline-flex; align-items: center; position: relative; }
 label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offset: 2px; }
-.prog[hidden], .pf-empty[hidden], .pk [hidden] { display: none !important; }
+.prog[hidden], .pf-empty[hidden], .pk [hidden], #pdFail[hidden] { display: none !important; }
 
 .pd-specs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin: var(--s-5) 0 0; }
 .pd-specs div { background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
@@ -146,8 +146,16 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
 .pd-blocks b { display: block; font-size: var(--fs-sm); }
 .pd-blocks span { font-size: var(--fs-xs); color: var(--ink-2); }
 .pd-sum { font-weight: 700; color: var(--accent-ink); }
+.pd-rir { overflow-x: auto; margin-top: var(--s-3); }
+.pd-rir table { border-collapse: collapse; min-width: 100%; font-size: var(--fs-sm); }
+.pd-rir th, .pd-rir td { border: 1px solid var(--line); padding: 6px 8px; text-align: center; white-space: nowrap; }
+.pd-rir th { background: var(--surface); font-size: var(--fs-xs); }
+.pd-rir th:first-child, .pd-rir td:first-child { text-align: left; }
+.pd-rir td.hard { color: var(--accent-ink); font-weight: 800; }
+.pd-rir td.light, .pd-rir th.light { background: var(--accent-tint); }
 .pd-controls { display: grid; gap: var(--s-4); }
 .pd-controls fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.pd-controls > * { min-width: 0; }
 .pd-controls .chips { margin-top: var(--s-2); }
 @media (max-width: 860px) { .pd-fit { grid-template-columns: 1fr; } .pd-week { grid-template-columns: 1fr; } .pd-day:not(.on) { display: none; } .pd-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pd-blocks { flex-direction: column; } }
 
@@ -336,6 +344,10 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p class="small muted mt-3">Most exercises change for a close variation in the second half. Your staple lifts stay and get heavier.</p>
         <h3 class="mt-5">How you progress</h3>
         <p class="mt-2" id="pdProg">Add a rep each week while reps stay in range, then add weight and start again. Sets marked Failure go until you can&#x27;t do another clean rep. Write down your reps and try to beat them next week.</p>
+        <h3 class="mt-5">How hard you push</h3>
+        <p class="mt-2">RIR is reps in reserve: the good reps to leave in the tank on each set. Each block starts easier and gets harder, and the hardest week is in red. Every exercise in the PDF shows its own RIR.</p>
+        <div class="pd-rir" id="pdRir"><table><thead><tr><th>RIR</th><th class="">Wk 1</th><th class="">Wk 2</th><th class="">Wk 3</th><th class="">Wk 4</th><th class="">Wk 5</th><th class="">Wk 6</th><th class="">Wk 7</th><th class="">Wk 8</th><th class="">Wk 9</th><th class="light">Wk 10</th></tr></thead><tbody><tr><td>Other lifts</td><td class="">3</td><td class="">3</td><td class="">2</td><td class="">2</td><td class="hard">1</td><td class="">3</td><td class="">2</td><td class="">2</td><td class="hard">1</td><td class="light">4</td></tr><tr><td>Isolation work</td><td class="">2</td><td class="">2</td><td class="">1</td><td class="">1</td><td class="hard">0</td><td class="">2</td><td class="">1</td><td class="">1</td><td class="hard">0</td><td class="light">4</td></tr></tbody></table></div>
+        <p class="small muted mt-3" id="pdFail">Bodyweight sets marked Failure go to failure every week.</p>
       </div>
     </form>
   </div>
@@ -362,7 +374,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
     </div>
     <div class="grid-3">
       <article class="card"><h3>Every version</h3><p>2 to 5 days a week at Beginner, Intermediate and Advanced. Change your days or move up a level whenever you like.</p></article>
-      <article class="card"><h3>A PDF for each version</h3><p>Every week laid out with sets, reps, rest, two swaps and a coaching note for each exercise, plus a warm up and how to progress.</p></article>
+      <article class="card"><h3>A PDF for each version</h3><p>Every week laid out with sets, reps, rest, RIR, two swaps and a coaching note for each exercise, plus how hard to push each week and a glossary of every term.</p></article>
       <article class="card"><h3>A spreadsheet for each version</h3><p>Log your weights and reps, pick your swaps from a drop down, and watch your best lifts climb on the Progress tab.</p></article>
     </div>
   </div>
@@ -425,7 +437,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
 </section>
 <script>
 (function () {
-  var V = [{"d":2,"l":"Beginner","w":8,"m":40,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"]]},{"d":2,"l":"Intermediate","w":10,"m":65,"b":[[1,null],[6,null]],"p":1,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"]]},{"d":2,"l":"Advanced","w":8,"m":80,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"]]},{"d":3,"l":"Beginner","w":8,"m":40,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"]]},{"d":3,"l":"Intermediate","w":10,"m":65,"b":[[1,null],[6,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"]]},{"d":3,"l":"Advanced","w":8,"m":80,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"]]},{"d":4,"l":"Beginner","w":8,"m":40,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"],["Dumbbell Upper B","Incline press, pullover and arms"]]},{"d":4,"l":"Intermediate","w":10,"m":60,"b":[[1,null],[6,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"],["Dumbbell Upper B","Incline press, pullover and arms"]]},{"d":4,"l":"Advanced","w":8,"m":75,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"],["Dumbbell Upper B","Incline press, pullover and arms"]]},{"d":5,"l":"Beginner","w":8,"m":40,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"],["Dumbbell Shoulders and Arms","Shoulders, then arm supersets"],["Dumbbell Lower C","Glutes and hamstrings"]]},{"d":5,"l":"Intermediate","w":10,"m":60,"b":[[1,null],[6,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"],["Dumbbell Shoulders and Arms","Shoulders, then arm supersets"],["Dumbbell Lower C","Glutes and hamstrings"]]},{"d":5,"l":"Advanced","w":8,"m":70,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"],["Dumbbell Shoulders and Arms","Shoulders, then arm supersets"],["Dumbbell Lower C","Glutes and hamstrings"]]}], PROG = ["add a rep each week while reps stay in range, then add weight and start again. Sets marked Failure go until you can't do another clean rep. Write down your reps and try to beat them next week.", "add a rep each week while reps stay in range, then add weight and start again."];
+  var V = [{"d":2,"l":"Beginner","w":8,"m":40,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"]],"k":["lift","isolation"],"r":[[3,3],[3,3],[2,2],[2,2],[3,3],[3,3],[2,2],[4,4]],"f":true},{"d":2,"l":"Intermediate","w":10,"m":65,"b":[[1,null],[6,null]],"p":1,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"]],"k":["lift","isolation"],"r":[[3,2],[3,2],[2,1],[2,1],[1,0],[3,2],[2,1],[2,1],[1,0],[4,4]],"f":false},{"d":2,"l":"Advanced","w":8,"m":80,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"]],"k":["lift","isolation"],"r":[[3,2],[2,1],[2,1],[1,0],[3,2],[2,1],[1,0],[4,4]],"f":true},{"d":3,"l":"Beginner","w":8,"m":40,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"]],"k":["lift","isolation"],"r":[[3,3],[3,3],[2,2],[2,2],[3,3],[3,3],[2,2],[4,4]],"f":true},{"d":3,"l":"Intermediate","w":10,"m":65,"b":[[1,null],[6,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"]],"k":["lift","isolation"],"r":[[3,2],[3,2],[2,1],[2,1],[1,0],[3,2],[2,1],[2,1],[1,0],[4,4]],"f":true},{"d":3,"l":"Advanced","w":8,"m":80,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"]],"k":["lift","isolation"],"r":[[3,2],[2,1],[2,1],[1,0],[3,2],[2,1],[1,0],[4,4]],"f":true},{"d":4,"l":"Beginner","w":8,"m":40,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"],["Dumbbell Upper B","Incline press, pullover and arms"]],"k":["lift","isolation"],"r":[[3,3],[3,3],[2,2],[2,2],[3,3],[3,3],[2,2],[4,4]],"f":true},{"d":4,"l":"Intermediate","w":10,"m":60,"b":[[1,null],[6,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"],["Dumbbell Upper B","Incline press, pullover and arms"]],"k":["lift","isolation"],"r":[[3,2],[3,2],[2,1],[2,1],[1,0],[3,2],[2,1],[2,1],[1,0],[4,4]],"f":true},{"d":4,"l":"Advanced","w":8,"m":75,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"],["Dumbbell Upper B","Incline press, pullover and arms"]],"k":["lift","isolation"],"r":[[3,2],[2,1],[2,1],[1,0],[3,2],[2,1],[1,0],[4,4]],"f":true},{"d":5,"l":"Beginner","w":8,"m":40,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"],["Dumbbell Shoulders and Arms","Shoulders, then arm supersets"],["Dumbbell Lower C","Glutes and hamstrings"]],"k":["lift","isolation"],"r":[[3,3],[3,3],[2,2],[2,2],[3,3],[3,3],[2,2],[4,4]],"f":true},{"d":5,"l":"Intermediate","w":10,"m":60,"b":[[1,null],[6,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"],["Dumbbell Shoulders and Arms","Shoulders, then arm supersets"],["Dumbbell Lower C","Glutes and hamstrings"]],"k":["lift","isolation"],"r":[[3,2],[3,2],[2,1],[2,1],[1,0],[3,2],[2,1],[2,1],[1,0],[4,4]],"f":true},{"d":5,"l":"Advanced","w":8,"m":70,"b":[[1,null],[5,null]],"p":0,"s":[["Dumbbell Glutes A","Hip thrust and squat"],["Dumbbell Upper A","Press and row"],["Dumbbell Glutes B","Deadlift, single leg and step-ups"],["Dumbbell Shoulders and Arms","Shoulders, then arm supersets"],["Dumbbell Lower C","Glutes and hamstrings"]],"k":["lift","isolation"],"r":[[3,2],[2,1],[2,1],[1,0],[3,2],[2,1],[1,0],[4,4]],"f":true}], PROG = ["add a rep each week while reps stay in range, then add weight and start again. Sets marked Failure go until you can't do another clean rep. Write down your reps and try to beat them next week.", "add a rep each week while reps stay in range, then add weight and start again."];
   var LAYOUT = {1: [1], 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 5, 6], 6: [1, 2, 3, 4, 5, 6], 7: [1, 2, 3, 4, 5, 6, 7]};
   var WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -455,6 +467,25 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
     document.getElementById('pdBlocks').innerHTML = b;
     var p = PROG[v.p];
     document.getElementById('pdProg').textContent = p.charAt(0).toUpperCase() + p.slice(1);
+    var LBL = { heavy: 'Heavy main lifts', lift: 'Other lifts', isolation: 'Isolation work', core: 'Core work' };
+    var t = '';
+    if (v.k && v.k.length && v.r && v.r.length) {
+      var head = '';
+      for (var wk = 1; wk <= v.w; wk++) head += '<th class="' + (wk === v.w ? 'light' : '') + '">Wk ' + wk + '</th>';
+      var rows = '';
+      v.k.forEach(function (k, j) {
+        var vals = v.r.map(function (r) { return r[j]; });
+        var low = Math.min.apply(null, vals.slice(0, -1).filter(function (x) { return x != null; }));
+        rows += '<tr><td>' + LBL[k] + '</td>' + vals.map(function (x, i) {
+          return '<td class="' + (i + 1 === v.w ? 'light' : (x === low ? 'hard' : '')) + '">' + (x == null ? '' : x) + '</td>';
+        }).join('') + '</tr>';
+      });
+      t = '<table><thead><tr><th>RIR</th>' + head + '</tr></thead><tbody>' + rows + '</tbody></table>';
+    } else {
+      t = '<p class="small muted">This version is all bodyweight sets to failure, timed holds and skill work, so there are no RIR targets.</p>';
+    }
+    document.getElementById('pdRir').innerHTML = t;
+    document.getElementById('pdFail').hidden = !v.f;
   }
   form.addEventListener('change', show);
 })();
