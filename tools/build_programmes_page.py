@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Builds programmes.html, the programme shop (28 Nov 2026), from data/programmes.json.
+"""Builds the programme shop: programmes.html and a Learn more page for each programme,
+programmes/<key>.html, from data/programmes.json and data/programme_versions.json.
+
+CHANGED (29 Nov 2026, Taj: "stop writing like a robot ... see how Jeff Nippard or Athlean-X write",
+"each one should have a learn more part", "the program filtering is terrible and it was meant to
+have a help me pick part like with the Totality pricing"): coach voice copy, filters by goal, kit
+and days, a Help me pick form, and a Learn more page per programme with a week you can build by
+days and level. data/programme_versions.json comes from tools/import_programme_data.py.
 
 Each programme is a zip of PDFs and spreadsheets (every version: days a week x level), sold for
 A$29.99 through a Stripe payment link. After paying, Stripe sends the buyer to
@@ -8,7 +15,7 @@ download link. The same function emails a 7 day link from the Stripe webhook.
 
 The shared header and footer are filled in afterwards by tools/apply_chrome.py.
 
-Usage: python3 tools/build_programmes_page.py && python3 tools/apply_chrome.py programmes.html
+Usage: python3 tools/build_programmes_page.py && python3 tools/apply_chrome.py programmes.html programmes/*.html
 """
 import html
 import json
@@ -16,18 +23,24 @@ import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "programmes.json").read_text())
-URL = "https://totality360.com.au/programmes.html"
-UPDATED = ("2026-11-28", "28 November 2026")
+VERS = json.loads((ROOT / "data" / "programme_versions.json").read_text())
+SITE = "https://totality360.com.au"
+URL = f"{SITE}/programmes.html"
 e = html.escape
 
 PRICE = DATA["price"]                       # "A$29.99"
 AMOUNT = PRICE.replace("A$", "")
-ITEMS = [i for g in DATA["groups"] for i in g["items"]]
-VERSIONS = sum(i["versions"] for i in ITEMS)
+ITEMS = [dict(i, group=g["id"]) for g in DATA["groups"] for i in g["items"]]
+BY_KEY = {i["key"]: i for i in ITEMS}
+LEVELS = ["Beginner", "Intermediate", "Advanced"]
+KIT_ID = {"Full gym": "gym", "Dumbbells": "dumbbells", "No equipment": "none", "Bars and rings": "bars", "Kettlebells": "kettlebells"}
+WEEKDAY = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+# Which weekdays the sessions fall on, the same as the PDFs (Livewell scripts/programme-files/build.py).
+DAY_LAYOUT = {1: [1], 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 5, 6], 6: [1, 2, 3, 4, 5, 6], 7: [1, 2, 3, 4, 5, 6, 7]}
 
 TITLE = "Training programmes to download: PDFs and spreadsheets"
-DESC = (f"{len(ITEMS)} programmes from Totality Training as PDFs and spreadsheets. Each comes with every "
-        f"version, 2 to 6 days a week at three levels. {PRICE} each, ready to download as soon as you pay.")
+DESC = (f"{len(ITEMS)} training programmes for muscle, strength, fat loss and sport. Every version from 2 to 6 days "
+        f"a week, Beginner to Advanced, as a PDF and a spreadsheet. {PRICE} each, paid once.")
 
 PIXEL = """<!-- Meta Pixel Code -->
 <script>
@@ -45,120 +58,77 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->"""
 
 FAQ = [
+    ("Which programme should I pick?",
+     "Use Help me pick at the top of this page. As a rough guide: for size, Push Pull Legs, Upper Lower or New School "
+     "Bodybuilding. For strength, Strength, Powerlifting or Powerbuilding. To lean out, Lean and Fit, Dumbbell Burn or "
+     "Bodyweight Burn. New to lifting? Full Body at Beginner."),
+    ("Which level am I?",
+     "Beginner if you're new to lifting or coming back after a long break. Intermediate if you've trained consistently "
+     "for about 6 months to 2 years. Advanced after that. You get all three, so you can move up without paying again."),
     ("How do I get my programme?",
-     "Pay with Stripe and you come straight back to a page with your download button. We also email you a "
-     "link that works for 7 days. Save the zip to your phone, tablet or computer once it finishes."),
-    ("What is in the zip?",
-     "Two folders, PDF and Spreadsheets, with one PDF and one spreadsheet for every version of that programme. "
-     "The file names say which version is which, for example full-body-3-intermediate is 3 days a week at "
-     "Intermediate."),
-    ("Which version should I use?",
-     "You get them all, so start with the days you can train most weeks. Beginner suits you if you are new to "
-     "lifting or coming back after a long break. You can move to another version later without buying again."),
+     "Pay with Stripe and you come straight back to your download button. We also email you a link that works for 7 "
+     "days. It's a zip with a PDF and a spreadsheet for every version."),
     ("How long does each one run?",
-     "8 weeks at Beginner and Advanced, and 10 weeks at Intermediate. Each runs in 2 or 3 blocks and finishes "
-     "with a lighter week, so you recover before your next programme."),
+     "8 weeks at Beginner and Advanced, 10 weeks at Intermediate. Each one runs in blocks and finishes with a lighter "
+     "week, so you recover before your next programme."),
     ("Do I need a gym?",
-     "Each card says the kit. The home programmes need dumbbells and a bench, or nothing at all. Every exercise "
-     "also has two swaps, often with less kit, so you can work around a busy gym or a missing machine."),
-    ("Will the spreadsheets work on my phone or Mac?",
-     "Yes. They open in Excel, Google Sheets and Numbers. On an iPhone, open the zip in the Files app first. "
-     "The PDFs open on any phone, tablet or computer, and print on A4."),
+     "No. The home programmes use dumbbells and a bench, kettlebells, a pull-up bar, or nothing at all. Every "
+     "exercise also has two swaps, often with less kit."),
+    ("Will the spreadsheets work on my phone?",
+     "Yes. They open in Excel, Google Sheets and Numbers. On an iPhone, open the zip in the Files app first."),
     ("I lost my download link",
-     "Reply to the email we sent you, or write to admintotality@gmail.com from the email you paid with, and we "
-     "will send you a new link."),
+     "Reply to the email we sent you, or write to admintotality@gmail.com from the email you paid with, and we'll "
+     "send a new one."),
     ("Can I get a refund?",
-     "The download is yours as soon as you pay, so purchases are generally non-refundable. If a file does not "
-     "work or you were charged twice, email admintotality@gmail.com and we will fix it or refund you. Nothing "
-     "here limits your rights under the Australian Consumer Law."),
-    ("Who sells them?",
-     "Totality 360 Pty Ltd (ABN 58 698 902 975), the team behind Totality Training. Payments are taken by Stripe "
-     "in Australian dollars."),
+     "The download is yours as soon as you pay, so purchases are generally non-refundable. If a file doesn't work or "
+     "you were charged twice, email admintotality@gmail.com and we'll fix it or refund you. Nothing here limits your "
+     "rights under the Australian Consumer Law. Sold by Totality 360 Pty Ltd (ABN 58 698 902 975)."),
 ]
 
 
-def card(i):
-    days = e(i["days"])
-    return f"""      <article class="card card--accent prog" id="{e(i['key'])}">
-        <p class="prog-tags"><span class="pill">{e(i['kit'])}</span><span class="pill pill--quiet">{i['versions']} versions</span></p>
-        <h3>{e(i['name'])}</h3>
-        <p>{e(i['blurb'])}</p>
-        <p class="card-meta">{days} · Beginner, Intermediate and Advanced</p>
-        <div class="card-foot prog-buy">
-          <span class="prog-price">{e(PRICE)}</span>
-          <a class="btn btn--training" href="{e(i['link'])}" rel="noopener" aria-label="Buy {e(i['name'])} for {e(PRICE)}">Buy</a>
-        </div>
-      </article>"""
+def page_url(i):
+    return f"/programmes/{i['key']}.html"
 
 
-def group(g):
-    cards = "\n".join(card(i) for i in g["items"])
-    return f"""<section class="section{' section--tint' if g['id'] == 'home' else ''}" id="{e(g['id'])}">
-  <div class="container">
-    <div class="section-head">
-      <h2>{e(g['title'])}</h2>
-      <p class="section-sub">{e(g['sub'])}</p>
-    </div>
-    <div class="grid-3">
-{cards}
-    </div>
-  </div>
-</section>"""
+def minutes_range(k):
+    ms = [v["m"] for v in VERS[k]["versions"]]
+    return min(ms), max(ms)
 
 
-def schema():
-    crumbs = {
-        "@context": "https://schema.org", "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://totality360.com.au/"},
-            {"@type": "ListItem", "position": 2, "name": "Totality Training", "item": "https://totality360.com.au/training.html"},
-            {"@type": "ListItem", "position": 3, "name": "Programmes", "item": URL},
-        ],
-    }
-    products = {
-        "@context": "https://schema.org", "@type": "ItemList", "name": "Totality Training programmes",
-        "numberOfItems": len(ITEMS),
-        "itemListElement": [
-            {"@type": "ListItem", "position": n + 1, "item": {
-                "@type": "Product", "name": f"{i['name']} programme (PDF and spreadsheet)",
-                "description": f"{i['blurb']} {i['versions']} versions, {i['days']}, at Beginner, Intermediate and Advanced.",
-                "brand": {"@type": "Brand", "name": "Totality Training"},
-                "image": "https://totality360.com.au/img/programmes/full-body-cover.webp",
-                "offers": {"@type": "Offer", "price": AMOUNT, "priceCurrency": "AUD",
-                           "availability": "https://schema.org/InStock", "url": f"{URL}#{i['key']}"},
-            }} for n, i in enumerate(ITEMS)
-        ],
-    }
-    faq = {
-        "@context": "https://schema.org", "@type": "FAQPage",
-        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ],
-    }
-    return "\n".join(f'<script type="application/ld+json">\n{json.dumps(s, indent=1, ensure_ascii=False)}\n</script>' for s in (crumbs, products, faq))
+def days_text(days):
+    if len(days) == 1:
+        return f"{days[0]} days a week"
+    if len(days) == 2:
+        return f"{days[0]} or {days[1]} days a week"
+    return f"{days[0]} to {days[-1]} days a week"
 
 
-def page():
-    faq = "\n".join(f"      <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
-    groups = "\n\n".join(group(g) for g in DATA["groups"])
+def weeks_text(k):
+    ws = sorted({v["w"] for v in VERS[k]["versions"]})
+    return f"{ws[0]} weeks" if len(ws) == 1 else f"{ws[0]} to {ws[-1]} weeks"
+
+
+def head(title, desc, url, image, extra_css, schema_blocks):
     return f"""<!DOCTYPE html>
 <html lang="en-AU">
 <head>
 {PIXEL}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(TITLE)}</title>
-<meta name="description" content="{e(DESC)}">
-<link rel="canonical" href="{URL}">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Totality 360">
 <meta property="og:locale" content="en_AU">
-<meta property="og:title" content="{e(TITLE)}">
-<meta property="og:description" content="{e(DESC)}">
-<meta property="og:url" content="{URL}">
-<meta property="og:image" content="https://totality360.com.au/img/programmes/full-body-cover.webp">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{e(TITLE)}">
-<meta name="twitter:description" content="{e(DESC)}">
-<meta name="twitter:image" content="https://totality360.com.au/img/programmes/full-body-cover.webp">
+<meta name="twitter:title" content="{e(title)}">
+<meta name="twitter:description" content="{e(desc)}">
+<meta name="twitter:image" content="{image}">
 <link rel="icon" href="/favicon-96.png" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
@@ -166,9 +136,9 @@ def page():
 <!-- chrome:head -->
 <!-- /chrome:head -->
 <link rel="stylesheet" href="/css/site.css">
-{schema()}
+{schema_blocks}
 <style>
-/* Training red for this page */
+/* Training red */
 body[data-brand="training"] {{ --accent: #D92B2B; --accent-strong: #D92B2B; --accent-ink: #B32020; --accent-tint: #FCEBEA; --accent-tint-2: #F5C9C6; }}
 body[data-brand="training"] p.kicker {{ color: #B32020 !important; }}
 .pg-hero {{ display: grid; grid-template-columns: 1fr 1.05fr; gap: var(--s-7); align-items: center; }}
@@ -186,16 +156,26 @@ body[data-brand="training"] p.kicker {{ color: #B32020 !important; }}
 .pg-peek figcaption {{ margin-top: var(--s-3); font-size: var(--fs-sm); color: var(--ink-2); }}
 .pg-peek figcaption b {{ display: block; color: var(--ink); }}
 .prog h3 {{ font-size: 1.25rem; }}
+main .section .prog h3 a, .prog h3 a {{ color: var(--ink) !important; text-decoration: none; }}
+main .section .prog h3 a:hover {{ color: var(--accent-ink) !important; }}
 .prog-tags {{ display: flex; flex-wrap: wrap; gap: 6px; }}
-.prog .pill {{ background: var(--accent-tint); color: var(--accent-ink); padding: 6px 10px; border-radius: 999px; }}
+.prog .pill, .pd-goal {{ background: var(--accent-tint); color: var(--accent-ink); padding: 6px 10px; border-radius: 999px; }}
 .prog .pill--quiet {{ background: var(--surface); color: var(--ink-2); }}
-.prog-buy {{ display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }}
+.prog-buy {{ display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }}
 .prog-price {{ font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }}
-.prog-buy .btn {{ min-width: 96px; }}
-.pg-jump {{ display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-5); }}
+.prog-btns {{ display: flex; gap: 8px; }}
 .pg-app {{ display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-6); align-items: center; }}
 .pg-app > * {{ min-width: 0; }}
 .pg-app img {{ display: block; width: 100%; max-width: 260px; height: auto; margin-inline: auto; border-radius: 20px; box-shadow: var(--shadow-lg); }}
+.chips {{ display: flex; flex-wrap: wrap; gap: 8px; }}
+.chip {{ min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-weight: 700; font-size: var(--fs-sm); cursor: pointer; }}
+.chip:hover {{ border-color: var(--accent); }}
+.chip[aria-pressed="true"], .chip:has(input:checked) {{ background: var(--accent); border-color: var(--accent); color: #fff; }}
+.chip input {{ position: absolute; opacity: 0; pointer-events: none; }}
+label.chip {{ display: inline-flex; align-items: center; position: relative; }}
+label.chip:focus-within {{ outline: 3px solid var(--accent-tint-2); outline-offset: 2px; }}
+.prog[hidden], .pf-empty[hidden], .pk [hidden] {{ display: none !important; }}
+{extra_css}
 @media (max-width: 960px) {{ .pg-peek {{ grid-template-columns: 1fr 1fr; }} }}
 @media (max-width: 860px) {{ .pg-hero, .pg-app {{ grid-template-columns: 1fr; gap: var(--s-6); }} }}
 @media (max-width: 600px) {{ .pg-peek {{ grid-template-columns: 1fr; }} }}
@@ -206,23 +186,205 @@ body[data-brand="training"] p.kicker {{ color: #B32020 !important; }}
 <!-- chrome:header -->
 <!-- /chrome:header -->
 <main id="main">
-<section class="page-hero page-hero--tint">
+"""
+
+
+FOOT = """</main>
+<!-- chrome:footer -->
+<!-- /chrome:footer -->
+<script src="/js/nav.js" defer></script>
+</body>
+</html>
+"""
+
+
+def jsonld(*blocks):
+    return "\n".join(f'<script type="application/ld+json">\n{json.dumps(s, indent=1, ensure_ascii=False)}\n</script>' for s in blocks)
+
+
+# ---------------------------------------------------------------------------------------------
+# The shop page
+# ---------------------------------------------------------------------------------------------
+
+MAIN_CSS = """
+.pk {{ gap: var(--s-5); }}
+.pk fieldset {{ border: 0; padding: 0; margin: 0; min-width: 0; }}
+.pk legend, .pk .label {{ font-weight: 700; margin-bottom: var(--s-3); }}
+.pk select {{ max-width: 100%; }}
+.pk-result {{ border-top: 1px solid var(--line); padding-top: var(--s-5); }}
+.pk-result h3 {{ font-size: var(--fs-xl); }}
+.pk-ver {{ font-weight: 700; color: var(--accent-ink); margin-top: var(--s-2); }}
+.pf {{ display: grid; gap: var(--s-4); margin-top: var(--s-5); }}
+.pf-row {{ display: grid; grid-template-columns: 90px 1fr; gap: var(--s-3); align-items: center; }}
+.pf-row > span {{ font-weight: 700; font-size: var(--fs-sm); color: var(--ink-2); }}
+.pf-count {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-4); font-weight: 700; }}
+.pf-empty {{ text-align: center; padding: var(--s-7) 0; }}
+@media (max-width: 600px) {{ .pf-row {{ grid-template-columns: 1fr; gap: var(--s-2); }} }}
+""".replace("{{", "{").replace("}}", "}")
+
+GOAL_CHIPS = [("all", "All"), ("muscle", "Build muscle"), ("glutes", "Glutes"), ("strength", "Strength"),
+              ("fitness", "Fat loss and fitness"), ("style", "Sports and styles")]
+KIT_CHIPS = [("all", "Anywhere"), ("gym", "Gym"), ("dumbbells", "Dumbbells"), ("none", "No equipment"),
+             ("bars", "Bar or rings"), ("kettlebells", "Kettlebells")]
+DAY_CHIPS = [("all", "Any")] + [(str(d), str(d)) for d in range(2, 7)]
+
+
+def card(i):
+    k = i["key"]
+    lo, hi = minutes_range(k)
+    days = VERS[k]["days"]
+    return f"""      <article class="card card--accent prog" id="{e(k)}" data-goal="{' '.join(i['tags'])}" data-kit="{KIT_ID[i['kit']]}" data-days="{' '.join(map(str, days))}">
+        <p class="prog-tags"><span class="pill">{e(i['goal'])}</span><span class="pill pill--quiet">{e(i['kit'])}</span></p>
+        <h3><a href="{page_url(i)}">{e(i['name'])}</a></h3>
+        <p>{e(i['blurb'])}</p>
+        <p class="card-meta">{days_text(days)} · {lo} to {hi} min a workout</p>
+        <div class="card-foot prog-buy">
+          <span class="prog-price">{e(PRICE)}</span>
+          <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="{page_url(i)}">Learn more</a><a class="btn btn--training btn--sm" href="{e(i['link'])}" rel="noopener" aria-label="Buy {e(i['name'])} for {e(PRICE)}">Buy</a></span>
+        </div>
+      </article>"""
+
+
+def chips(group, opts):
+    return "".join(f'<button class="chip" type="button" data-f="{group}" data-v="{v}" aria-pressed="{"true" if v == "all" else "false"}">{e(t)}</button>' for v, t in opts)
+
+
+def radio_chips(name, opts, checked):
+    return "".join(f'<label class="chip"><input type="radio" name="{name}" value="{e(v)}"{" checked" if v == checked else ""}>{e(t)}</label>' for v, t in opts)
+
+
+def picker_data():
+    out = {}
+    for i in ITEMS:
+        k = i["key"]
+        out[k] = {"n": i["name"], "b": i["blurb"], "l": i["link"], "d": VERS[k]["days"],
+                  "v": {f"{v['d']}{v['l'][0]}": [v["w"], v["m"]] for v in VERS[k]["versions"]}}
+    return json.dumps(out, separators=(",", ":"), ensure_ascii=False)
+
+
+PICKER_JS = r"""
+(function () {
+  var P = __DATA__, PRICE = '__PRICE__';
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // Filters
+  var cards = [].slice.call(document.querySelectorAll('.prog'));
+  var state = { goal: 'all', kit: 'all', days: 'all' };
+  var count = document.getElementById('pfCount'), empty = document.getElementById('pfEmpty');
+  function apply() {
+    var n = 0;
+    cards.forEach(function (c) {
+      var ok = (state.goal === 'all' || c.dataset.goal.split(' ').indexOf(state.goal) > -1) &&
+               (state.kit === 'all' || c.dataset.kit === state.kit) &&
+               (state.days === 'all' || c.dataset.days.split(' ').indexOf(state.days) > -1);
+      c.hidden = !ok; if (ok) n++;
+    });
+    count.textContent = n === cards.length ? 'All ' + n + ' programmes' : n + (n === 1 ? ' programme' : ' programmes');
+    empty.hidden = n > 0;
+  }
+  function set(f, v) {
+    state[f] = v;
+    [].forEach.call(document.querySelectorAll('.chip[data-f="' + f + '"]'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
+    apply();
+  }
+  [].forEach.call(document.querySelectorAll('.chip[data-f]'), function (b) { b.addEventListener('click', function () { set(b.dataset.f, b.dataset.v); }); });
+  [].forEach.call(document.querySelectorAll('[data-clear]'), function (b) { b.addEventListener('click', function () { set('goal', 'all'); set('kit', 'all'); set('days', 'all'); }); });
+  apply();
+
+  // Help me pick. First choice, then the next best for the same answers.
+  var REC = {
+    muscle: {
+      gym: function (d, l) { return d <= 2 ? ['full-body', 'upper-lower'] : d === 3 ? (l === 'B' ? ['full-body', 'new-school-bodybuilding'] : ['new-school-bodybuilding', 'full-body']) : d === 4 ? ['upper-lower', 'new-school-bodybuilding'] : d === 5 ? (l === 'B' ? ['upper-lower', 'push-pull-legs'] : ['push-pull-legs', 'body-part']) : ['push-pull-legs', 'new-school-bodybuilding']; },
+      dumbbells: function (d) { return d <= 3 ? ['home-dumbbell', 'dumbbell-upper-lower'] : d === 4 ? ['dumbbell-upper-lower', 'dumbbell-ppl'] : ['dumbbell-ppl', 'dumbbell-upper-lower']; },
+      none: function () { return ['bodyweight-upper-lower', 'calisthenics']; }
+    },
+    glutes: {
+      gym: function (d) { return d <= 2 ? ['glutes-arms', 'lower-focus'] : ['lower-focus', 'glutes-arms']; },
+      dumbbells: function () { return ['dumbbell-glutes', 'dumbbell-upper-lower']; },
+      none: function () { return ['bodyweight-upper-lower', 'no-equipment']; }
+    },
+    strength: {
+      gym: function (d, l) { return d <= 4 || l === 'B' ? ['strength', 'powerbuilding'] : ['powerlifting', 'powerbuilding']; },
+      dumbbells: function () { return ['dumbbell-upper-lower', 'kettlebell']; },
+      none: function () { return ['bodyweight-upper-lower', 'calisthenics']; }
+    },
+    fitness: {
+      gym: function (d) { return d <= 4 ? ['lean', 'hybrid'] : ['hybrid', 'lean']; },
+      dumbbells: function () { return ['dumbbell-burn', 'kettlebell']; },
+      none: function () { return ['bodyweight-burn', 'no-equipment']; }
+    }
+  };
+  var NOTE = {
+    'glutes-none': 'Our glute programmes need dumbbells or a gym. With no kit, this one still trains your glutes and legs hard.',
+    'strength-dumbbells': 'Heavy strength work needs a barbell. With dumbbells, this is the best fit.',
+    'strength-none': 'With no equipment, this is the best fit. Got a pull-up bar? Look at Calisthenics too.'
+  };
+  var form = document.getElementById('pickForm');
+  var out = document.getElementById('pkResult');
+  var sportRow = document.getElementById('pkSport'), whereRow = document.getElementById('pkWhere');
+  var LV = { B: 'Beginner', I: 'Intermediate', A: 'Advanced' };
+  function closest(days, d) {
+    var best = days[0];
+    days.forEach(function (x) { if (x <= d) best = x; });
+    return best;
+  }
+  function pick() {
+    var goal = form.goal.value, where = form.where.value, d = parseInt(form.days.value, 10), l = form.level.value;
+    var sport = goal === 'style';
+    sportRow.hidden = !sport; whereRow.hidden = sport;
+    var list = sport ? [form.sport.value] : REC[goal][where](d, l);
+    var k = list[0], p = P[k], alt = list.slice(1).filter(function (x) { return x !== k; });
+    var dd = closest(p.d, d), v = p.v[dd + l];
+    var notes = [];
+    if (NOTE[goal + '-' + where]) notes.push(NOTE[goal + '-' + where]);
+    if (dd !== d) notes.push(p.n + ' goes up to ' + p.d[p.d.length - 1] + ' days a week, so we\'ve set you up on ' + dd + '. Use the extra day for a walk or some mobility work.');
+    out.innerHTML = '<p class="kicker">Start with</p><h3>' + esc(p.n) + '</h3>' +
+      '<p class="pk-ver">' + dd + ' days a week · ' + LV[l] + ' · ' + v[0] + ' weeks · about ' + v[1] + ' min a workout</p>' +
+      '<p class="mt-3">' + esc(p.b) + '</p>' +
+      notes.map(function (n) { return '<p class="small muted mt-3">' + esc(n) + '</p>'; }).join('') +
+      '<p class="small mt-3">You get every version, so you can change your days or level later without paying again.</p>' +
+      '<div class="btn-row mt-4"><a class="btn btn--training" href="' + esc(p.l) + '" rel="noopener">Buy for ' + PRICE + '</a>' +
+      '<a class="btn btn--ghost" href="/programmes/' + k + '.html">Learn more</a></div>' +
+      (alt.length ? '<p class="small mt-4">Also worth a look: ' + alt.map(function (a) { return '<a href="/programmes/' + a + '.html">' + esc(P[a].n) + '</a>'; }).join(' or ') + '</p>' : '');
+  }
+  form.addEventListener('change', pick);
+  form.addEventListener('submit', function (ev) { ev.preventDefault(); pick(); });
+  pick();
+})();
+"""
+
+
+def shop_page():
+    cards = "\n".join(card(i) for i in ITEMS)
+    styles = [i for i in ITEMS if "style" in i["tags"]]
+    sport_opts = "".join(f'<option value="{i["key"]}">{e(i["name"])}</option>' for i in styles)
+    faq = "\n".join(f"      <details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
+    schema = jsonld(
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Programmes", "item": URL}]},
+        {"@context": "https://schema.org", "@type": "ItemList", "name": "Totality Training programmes", "numberOfItems": len(ITEMS),
+         "itemListElement": [{"@type": "ListItem", "position": n + 1, "url": f"{SITE}{page_url(i)}", "name": i["name"]} for n, i in enumerate(ITEMS)]},
+        {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
+    )
+    js = PICKER_JS.replace("__DATA__", picker_data()).replace("__PRICE__", PRICE)
+    return head(TITLE, DESC, URL, f"{SITE}/img/programmes/full-body-cover.webp", MAIN_CSS, schema) + f"""<section class="page-hero page-hero--tint">
   <div class="container pg-hero">
     <div>
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/training.html">Totality Training</a> / Programmes</nav>
-      <p class="kicker">Totality Training programmes</p>
-      <h1>Programmes to print, or track in a spreadsheet</h1>
-      <p class="lead">The programmes from Totality Training as PDFs and spreadsheets you keep. Each one comes with every version, from 2 to 6 days a week at Beginner, Intermediate and Advanced. {e(PRICE)} each, paid once.</p>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Programmes</nav>
+      <p class="kicker">Training programmes</p>
+      <h1>Know exactly what to lift, every session</h1>
+      <p class="lead">{len(ITEMS)} programmes for muscle, strength, fat loss and sport. Buy one and you get every version of it, 2 to 6 days a week, Beginner to Advanced, as a PDF to follow and a spreadsheet to log your lifts. {e(PRICE)}, paid once.</p>
       <ul class="pg-facts">
-        <li>{len(ITEMS)} programmes</li>
-        <li>{VERSIONS} versions in all</li>
+        <li>Gym, home or no equipment</li>
+        <li>8 to 10 weeks</li>
         <li>Two swaps for every exercise</li>
       </ul>
       <div class="btn-row">
-        <a class="btn btn--training btn--lg" href="#gym">Pick a programme</a>
-        <a class="btn btn--ghost" href="/training.html">Or follow them in the app</a>
+        <a class="btn btn--training btn--lg" href="#pick">Help me pick</a>
+        <a class="btn btn--ghost" href="#shop">See every programme</a>
       </div>
-      <p class="small muted mt-5">Last updated <time datetime="{UPDATED[0]}">{UPDATED[1]}</time></p>
     </div>
     <figure class="pg-shot">
       <img class="pg-back" src="/img/programmes/full-body-cover.webp" alt="Cover of the Full Body programme PDF: 3 days a week, Intermediate, 10 weeks" width="1287" height="909">
@@ -231,19 +393,73 @@ body[data-brand="training"] p.kicker {{ color: #B32020 !important; }}
   </div>
 </section>
 
+<section class="section" id="pick">
+  <div class="container container--narrow">
+    <div class="section-head">
+      <h2>Help me pick</h2>
+      <p class="section-sub">Four quick questions and we'll point you to the right programme and version.</p>
+    </div>
+    <form class="card pk" id="pickForm" novalidate>
+      <fieldset>
+        <legend>What's your main goal?</legend>
+        <div class="chips">{radio_chips("goal", [("muscle", "Build muscle"), ("glutes", "Grow glutes and legs"), ("strength", "Get stronger"), ("fitness", "Lose fat and get fitter"), ("style", "A sport or style")], "muscle")}</div>
+      </fieldset>
+      <fieldset id="pkWhere">
+        <legend>Where do you train?</legend>
+        <div class="chips">{radio_chips("where", [("gym", "A gym"), ("dumbbells", "Home, with dumbbells"), ("none", "No equipment")], "gym")}</div>
+      </fieldset>
+      <div id="pkSport" hidden>
+        <label class="label" for="pkSportSel">Which one?</label>
+        <select class="input" id="pkSportSel" name="sport">{sport_opts}</select>
+      </div>
+      <fieldset>
+        <legend>How many days a week can you train?</legend>
+        <div class="chips">{radio_chips("days", [(str(d), str(d)) for d in range(2, 7)], "3")}</div>
+      </fieldset>
+      <fieldset>
+        <legend>How long have you been lifting?</legend>
+        <div class="chips">{radio_chips("level", [("B", "New, or back after a break"), ("I", "6 months to 2 years"), ("A", "More than 2 years")], "B")}</div>
+      </fieldset>
+      <div class="pk-result" id="pkResult" aria-live="polite"><noscript><p>Turn on JavaScript to get a suggestion, or browse every programme below.</p></noscript></div>
+    </form>
+  </div>
+</section>
+
+<section class="section section--tint" id="shop">
+  <div class="container">
+    <div class="section-head">
+      <h2>Every programme</h2>
+      <p class="section-sub">{e(PRICE)} each, with every version from Beginner to Advanced. Tap Learn more to see how the week runs.</p>
+    </div>
+    <div class="pf" role="group" aria-label="Filter programmes">
+      <div class="pf-row"><span>Goal</span><div class="chips">{chips("goal", GOAL_CHIPS)}</div></div>
+      <div class="pf-row"><span>Where</span><div class="chips">{chips("kit", KIT_CHIPS)}</div></div>
+      <div class="pf-row"><span>Days a week</span><div class="chips">{chips("days", DAY_CHIPS)}</div></div>
+    </div>
+    <div class="pf-count"><span id="pfCount" aria-live="polite">All {len(ITEMS)} programmes</span><button class="btn btn--ghost btn--sm" type="button" data-clear>Clear filters</button></div>
+    <div class="grid-3 mt-5">
+{cards}
+    </div>
+    <div class="pf-empty" id="pfEmpty" hidden>
+      <p>Nothing matches all of those. Try another day count or where you train.</p>
+      <div class="btn-row mt-4" style="justify-content:center"><button class="btn btn--training" type="button" data-clear>Clear filters</button></div>
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="container">
     <div class="section-head">
       <h2>What you get</h2>
-      <p class="section-sub">One zip per programme, ready to download as soon as you pay.</p>
+      <p class="section-sub">One download, with everything you need to run the programme.</p>
     </div>
     <div class="grid-3">
-      <article class="card"><h3>Every version</h3><p>The zip has every version of that programme. Upper Lower, for example, has 15: 2, 3, 4, 5 and 6 days a week at each of the three levels.</p></article>
-      <article class="card"><h3>A PDF for each version</h3><p>Week by week tables with sets, reps, rest, two swaps for every exercise and a coaching note for each one. Plus your week at a glance, how the blocks run, how to progress and how to warm up.</p></article>
-      <article class="card"><h3>A spreadsheet for each version</h3><p>Every week on its own tab. Pick your swap from a drop down, write in your weights and reps, and the Progress tab shows your heaviest weight each week. Opens in Excel, Google Sheets or Numbers.</p></article>
-      <article class="card"><h3>Blocks that change</h3><p>8 weeks at Beginner and Advanced, 10 at Intermediate, in 2 or 3 blocks with a lighter week at the end. In the second half most exercises change to a different variation, and the staple lifts stay and get heavier.</p></article>
-      <article class="card"><h3>Volume checked</h3><p>We checked the weekly sets for each muscle in every version against the research on training volume, and set them for each level, with sessions kept to a sensible length.</p></article>
-      <article class="card"><h3>Yours to keep</h3><p>Paid once, no subscription. We also email you a download link that works for 7 days, so you can get it on another device.</p></article>
+      <article class="card"><h3>Every version</h3><p>2 to 6 days a week at Beginner, Intermediate and Advanced. Train 3 days now and 5 later, or move up a level, and you already have it.</p></article>
+      <article class="card"><h3>A PDF to follow</h3><p>Every workout laid out week by week, with sets, reps, rest and a coaching note for each exercise. Print it or keep it on your phone.</p></article>
+      <article class="card"><h3>A spreadsheet to log your lifts</h3><p>Write in your weights and reps as you go, and the Progress tab shows your best lift each week. Opens in Excel, Google Sheets and Numbers.</p></article>
+      <article class="card"><h3>Blocks that keep you moving</h3><p>8 to 10 weeks in blocks. Most exercises change halfway so you don't go stale, your main lifts stay and get heavier, and the last week is lighter so you finish fresh.</p></article>
+      <article class="card"><h3>The right amount of work</h3><p>Weekly sets for each muscle are set for your level, so beginners aren't buried and advanced lifters get enough to keep growing.</p></article>
+      <article class="card"><h3>Two swaps for every exercise</h3><p>Machine taken, no cable stack or a sore shoulder? Every exercise has two swaps, so a busy gym never stops your session.</p></article>
     </div>
   </div>
 </section>
@@ -252,35 +468,21 @@ body[data-brand="training"] p.kicker {{ color: #B32020 !important; }}
   <div class="container">
     <div class="section-head">
       <h2>See inside</h2>
-      <p class="section-sub">Real pages from the Full Body PDF, 3 days a week at Intermediate.</p>
+      <p class="section-sub">Real pages from Full Body, 3 days a week at Intermediate.</p>
     </div>
     <div class="pg-peek">
       <figure><img src="/img/programmes/full-body-cover.webp" alt="The cover, with days a week, weeks, workout length and kit" width="1287" height="909" loading="lazy"><figcaption><b>The cover</b>Days a week, how many weeks, how long a workout takes and the kit you need.</figcaption></figure>
-      <figure><img src="/img/programmes/full-body-how-to.webp" alt="The how to use it page: warm up, swaps, reading the tables and the spreadsheet" width="1287" height="909" loading="lazy"><figcaption><b>How to use it</b>Warming up, picking a swap, reading the tables and tracking in the spreadsheet.</figcaption></figure>
+      <figure><img src="/img/programmes/full-body-plan.webp" alt="The plan page: your week, how the weeks run and how to progress" width="1287" height="909" loading="lazy"><figcaption><b>The plan</b>Your week, how the blocks run and exactly how to progress.</figcaption></figure>
       <figure><img src="/img/programmes/full-body-week-1.webp" alt="Week 1 with each exercise, sets, reps, rest, two swaps and a note" width="1287" height="909" loading="lazy"><figcaption><b>Every week</b>Each workout with sets, reps, rest, two swaps and a note on how to do it.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="section section--tight" id="shop">
-  <div class="container">
-    <div class="section-head">
-      <h2>Pick your programme</h2>
-      <p class="section-sub">{e(PRICE)} each. Checkout is with Stripe, and you come straight back here to download.</p>
-    </div>
-    <nav class="pg-jump" aria-label="Programme groups">
-{chr(10).join(f'      <a class="btn btn--ghost btn--sm" href="#{e(g["id"])}">{e(g["title"])}</a>' for g in DATA["groups"])}
-    </nav>
-  </div>
-</section>
-
-{groups}
-
 <section class="section section--accent">
   <div class="container pg-app">
     <div>
       <h2>Rather train from your phone?</h2>
-      <p class="section-sub">These programmes are also in Totality Training, which fills in your weights and tells you when to go up. Strength Foundations and the Health Guidelines programmes are free on its Free plan, and the rest come with a Training plan.</p>
+      <p class="section-sub">Every one of these programmes is in Totality Training, which fills in your weights and tells you when to go up. Strength Foundations and the Health Guidelines programmes are free, and the rest come with a Training plan.</p>
       <div class="btn-row mt-5">
         <a class="btn btn--training" href="/get-training.html">Get Totality Training</a>
         <a class="btn btn--ghost" href="/training.html#pricing">See Training plans</a>
@@ -290,7 +492,7 @@ body[data-brand="training"] p.kicker {{ color: #B32020 !important; }}
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="faq">
   <div class="container container--narrow">
     <div class="section-head">
       <h2>Questions</h2>
@@ -301,16 +503,269 @@ body[data-brand="training"] p.kicker {{ color: #B32020 !important; }}
     <p class="small muted mt-6">If you have an injury or a health condition, check with your doctor or physio before you start, and stop any exercise that causes sharp pain.</p>
   </div>
 </section>
-</main>
-<!-- chrome:footer -->
-<!-- /chrome:footer -->
-<script src="/js/nav.js" defer></script>
-</body>
-</html>
+<script>{js}</script>
+""" + FOOT
+
+
+# ---------------------------------------------------------------------------------------------
+# A Learn more page for each programme
+# ---------------------------------------------------------------------------------------------
+
+DETAIL_CSS = """
+.pd-specs {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin: var(--s-5) 0 0; }}
+.pd-specs div {{ background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }}
+.pd-specs dt {{ font-size: var(--fs-xs); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }}
+.pd-specs dd {{ margin: 2px 0 0; font-weight: 700; }}
+.pd-buy {{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-top: var(--s-5); }}
+.pd-buy .prog-price {{ font-size: 1.5rem; }}
+.pd-fit {{ display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-5); }}
+.pd-fit > * {{ min-width: 0; }}
+.pd-week {{ display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: var(--s-4); }}
+.pd-day {{ border: 1.5px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; min-width: 0; }}
+.pd-day b {{ display: block; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }}
+.pd-day strong {{ display: block; margin-top: 4px; line-height: 1.25; overflow-wrap: anywhere; }}
+.pd-day span {{ display: block; margin-top: 4px; font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.35; }}
+.pd-day.on {{ border-color: var(--accent); background: var(--accent-tint); }}
+.pd-day.on b {{ color: var(--accent-ink); }}
+.pd-blocks {{ display: flex; gap: 6px; margin-top: var(--s-4); }}
+.pd-blocks div {{ background: var(--accent-tint); border-radius: 10px; padding: 8px 10px; min-width: 0; }}
+.pd-blocks div.light {{ background: var(--surface); }}
+.pd-blocks b {{ display: block; font-size: var(--fs-sm); }}
+.pd-blocks span {{ font-size: var(--fs-xs); color: var(--ink-2); }}
+.pd-sum {{ font-weight: 700; color: var(--accent-ink); }}
+.pd-controls {{ display: grid; gap: var(--s-4); }}
+.pd-controls fieldset {{ border: 0; padding: 0; margin: 0; min-width: 0; }}
+.pd-controls .chips {{ margin-top: var(--s-2); }}
+@media (max-width: 860px) {{ .pd-fit {{ grid-template-columns: 1fr; }} .pd-week {{ grid-template-columns: 1fr; }} .pd-day:not(.on) {{ display: none; }} .pd-specs {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} .pd-blocks {{ flex-direction: column; }} }}
+""".replace("{{", "{").replace("}}", "}")
+
+
+def week_html(v):
+    days = DAY_LAYOUT.get(len(v["s"]), DAY_LAYOUT[7])
+    by_day = dict(zip(days, v["s"]))
+    out = []
+    for d in range(1, 8):
+        s = by_day.get(d)
+        if s:
+            out.append(f'<div class="pd-day on"><b>{WEEKDAY[d - 1]}</b><strong>{e(s[0])}</strong><span>{e(s[1])}</span></div>')
+        else:
+            out.append(f'<div class="pd-day"><b>{WEEKDAY[d - 1]}</b><span>Rest</span></div>')
+    return "".join(out)
+
+
+def blocks_html(v):
+    total = v["w"]
+    bs = v["b"]
+    out = []
+    for n, (frm, label) in enumerate(bs):
+        to = (bs[n + 1][0] - 1) if n + 1 < len(bs) else total - 1
+        if to < frm:
+            continue
+        name = label or ("First half" if frm == 1 else "Second half")
+        out.append(f'<div style="flex:{to - frm + 1}"><b>{e(name)}</b><span>{"Week " + str(frm) if frm == to else f"Weeks {frm} to {to}"}</span></div>')
+    out.append(f'<div class="light" style="flex:1"><b>Lighter week</b><span>Week {total}</span></div>')
+    return "".join(out)
+
+
+def cap(s):
+    return s[0].upper() + s[1:] if s else s
+
+
+DETAIL_JS = r"""
+(function () {
+  var V = __VERS__, PROG = __PROGS__;
+  var LAYOUT = {1: [1], 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 5, 6], 6: [1, 2, 3, 4, 5, 6], 7: [1, 2, 3, 4, 5, 6, 7]};
+  var WD = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var form = document.getElementById('pdForm');
+  function show() {
+    var d = parseInt(form.days.value, 10), l = form.level.value;
+    var v = V.filter(function (x) { return x.d === d && x.l === l; })[0];
+    if (!v) return;
+    document.getElementById('pdSum').textContent = d + ' days a week · ' + l + ' · ' + v.w + ' weeks · about ' + v.m + ' min a workout';
+    var days = LAYOUT[v.s.length] || LAYOUT[7], by = {};
+    days.forEach(function (x, i) { by[x] = v.s[i]; });
+    var w = '';
+    for (var i = 1; i <= 7; i++) {
+      var s = by[i];
+      w += s ? '<div class="pd-day on"><b>' + WD[i - 1] + '</b><strong>' + esc(s[0]) + '</strong><span>' + esc(s[1]) + '</span></div>'
+             : '<div class="pd-day"><b>' + WD[i - 1] + '</b><span>Rest</span></div>';
+    }
+    document.getElementById('pdWeek').innerHTML = w;
+    var b = '', bs = v.b;
+    bs.forEach(function (x, n) {
+      var to = n + 1 < bs.length ? bs[n + 1][0] - 1 : v.w - 1;
+      if (to < x[0]) return;
+      var name = x[1] || (x[0] === 1 ? 'First half' : 'Second half');
+      b += '<div style="flex:' + (to - x[0] + 1) + '"><b>' + esc(name) + '</b><span>' + (x[0] === to ? 'Week ' + to : 'Weeks ' + x[0] + ' to ' + to) + '</span></div>';
+    });
+    b += '<div class="light" style="flex:1"><b>Lighter week</b><span>Week ' + v.w + '</span></div>';
+    document.getElementById('pdBlocks').innerHTML = b;
+    var p = PROG[v.p];
+    document.getElementById('pdProg').textContent = p.charAt(0).toUpperCase() + p.slice(1);
+  }
+  form.addEventListener('change', show);
+})();
 """
 
 
+def related(i):
+    keys = [i["alt"]["key"]] + [x["key"] for x in ITEMS if x["group"] == i["group"] and x["key"] not in (i["key"], i["alt"]["key"])]
+    return [BY_KEY[k] for k in keys[:3]]
+
+
+def detail_page(i):
+    k = i["key"]
+    V = VERS[k]
+    days = V["days"]
+    sample = next(v for v in V["versions"] if v["d"] == V["sample"] and v["l"] == "Intermediate")
+    lo, hi = minutes_range(k)
+    url = f"{SITE}{page_url(i)}"
+    title = f"{i['name']} programme: PDF and spreadsheet"
+    desc = f"{i['blurb']} {days_text(days)}, Beginner to Advanced. {PRICE}, paid once."
+    specs = [("Goal", i["goal"]), ("Days a week", days_text(days).replace(" days a week", "")), ("Level", "Beginner to Advanced"),
+             ("Length", weeks_text(k)), ("Workouts", f"{lo} to {hi} min"), ("Kit", i["kit"])]
+    alt = BY_KEY[i["alt"]["key"]]
+    rel = "\n".join(card(r) for r in related(i))
+    vers = json.dumps([{"d": v["d"], "l": v["l"], "w": v["w"], "m": v["m"], "b": v["b"], "p": v["p"], "s": v["s"]} for v in V["versions"]],
+                      separators=(",", ":"), ensure_ascii=False)
+    js = DETAIL_JS.replace("__VERS__", vers).replace("__PROGS__", json.dumps(V["progressions"], ensure_ascii=False))
+    img = f"/img/programmes/{k}"
+    schema = jsonld(
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Programmes", "item": URL},
+            {"@type": "ListItem", "position": 3, "name": i["name"], "item": url}]},
+        {"@context": "https://schema.org", "@type": "Product", "name": f"{i['name']} programme (PDF and spreadsheet)",
+         "description": i["lead"], "brand": {"@type": "Brand", "name": "Totality Training"},
+         "image": f"{SITE}{img}-cover.webp",
+         "offers": {"@type": "Offer", "price": AMOUNT, "priceCurrency": "AUD", "availability": "https://schema.org/InStock", "url": url}},
+    )
+    day_chips = radio_chips("days", [(str(d), str(d)) for d in days], str(sample["d"]))
+    lvl_chips = radio_chips("level", [(l, l) for l in LEVELS], "Intermediate")
+    return head(title, desc, url, f"{SITE}{img}-cover.webp", DETAIL_CSS, schema) + f"""<section class="page-hero page-hero--tint">
+  <div class="container pg-hero">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/programmes.html">Programmes</a> / {e(i['name'])}</nav>
+      <p class="kicker">{e(i['goal'])}</p>
+      <h1>{e(i['name'])}</h1>
+      <p class="lead">{e(i['lead'])}</p>
+      <dl class="pd-specs">
+        {''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in specs)}
+      </dl>
+      <div class="pd-buy">
+        <span class="prog-price">{e(PRICE)}</span>
+        <a class="btn btn--training btn--lg" href="{e(i['link'])}" rel="noopener">Buy {e(i['name'])}</a>
+      </div>
+      <p class="small muted mt-3">Every version included. Pay once, download straight away.</p>
+    </div>
+    <figure class="pg-shot">
+      <img class="pg-back" src="{img}-cover.webp" alt="Cover of the {e(i['name'])} PDF" width="1287" height="909">
+      <img class="pg-front" src="{img}-plan.webp" alt="The plan page of the {e(i['name'])} PDF: the week, the blocks and how to progress" width="1287" height="909">
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="pd-fit">
+      <div class="card">
+        <h2 class="h3">This is for you if</h2>
+        <ul class="ticks mt-4">
+          {''.join(f'<li>{e(t)}</li>' for t in i['for'])}
+        </ul>
+      </div>
+      <div class="card">
+        <h2 class="h3">Not quite right?</h2>
+        <p class="mt-3">{e(i['alt']['text'])}</p>
+        <div class="btn-row mt-4"><a class="btn btn--ghost" href="{page_url(alt)}">See {e(alt['name'])}</a><a class="btn btn--ghost" href="/programmes.html#pick">Help me pick</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="week">
+  <div class="container">
+    <div class="section-head">
+      <h2>How your week runs</h2>
+      <p class="section-sub">Pick your days and level to see the week, the blocks and how you progress.</p>
+    </div>
+    <form class="card pd-controls" id="pdForm" onsubmit="return false">
+      <fieldset><legend class="label">Days a week</legend><div class="chips">{day_chips}</div></fieldset>
+      <fieldset><legend class="label">Level</legend><div class="chips">{lvl_chips}</div></fieldset>
+      <div>
+        <p class="pd-sum" id="pdSum" aria-live="polite">{sample['d']} days a week · Intermediate · {sample['w']} weeks · about {sample['m']} min a workout</p>
+        <div class="pd-week" id="pdWeek">{week_html(sample)}</div>
+        <h3 class="mt-5">The blocks</h3>
+        <div class="pd-blocks" id="pdBlocks">{blocks_html(sample)}</div>
+        <p class="small muted mt-3">Most exercises change for a close variation in the second half. Your staple lifts stay and get heavier.</p>
+        <h3 class="mt-5">How you progress</h3>
+        <p class="mt-2" id="pdProg">{e(cap(V['progressions'][sample['p']]))}</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>See inside</h2>
+      <p class="section-sub">Real pages from {e(i['name'])}, {V['sample']} days a week at Intermediate.</p>
+    </div>
+    <div class="pg-peek">
+      <figure><img src="{img}-cover.webp" alt="The cover of {e(i['name'])}" width="1287" height="909" loading="lazy"><figcaption><b>The cover</b>Days a week, weeks, workout length and kit.</figcaption></figure>
+      <figure><img src="{img}-plan.webp" alt="The plan page of {e(i['name'])}" width="1287" height="909" loading="lazy"><figcaption><b>The plan</b>Your week, the blocks and how to progress.</figcaption></figure>
+      <figure><img src="{img}-week-1.webp" alt="Week 1 of {e(i['name'])}" width="1287" height="909" loading="lazy"><figcaption><b>Week 1</b>Every exercise with sets, reps, rest, two swaps and a coaching note.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="container">
+    <div class="section-head">
+      <h2>What's in the download</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card"><h3>Every version</h3><p>{days_text(days).capitalize()} at Beginner, Intermediate and Advanced. Change your days or move up a level whenever you like.</p></article>
+      <article class="card"><h3>A PDF for each version</h3><p>Every week laid out with sets, reps, rest, two swaps and a coaching note for each exercise, plus a warm up and how to progress.</p></article>
+      <article class="card"><h3>A spreadsheet for each version</h3><p>Log your weights and reps, pick your swaps from a drop down, and watch your best lifts climb on the Progress tab.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--accent">
+  <div class="container pg-app">
+    <div>
+      <h2>Start {e(i['name'])} today</h2>
+      <p class="section-sub">{e(PRICE)}, paid once. You come straight back to your download, and we email you a link too.</p>
+      <div class="btn-row mt-5">
+        <a class="btn btn--training btn--lg" href="{e(i['link'])}" rel="noopener">Buy {e(i['name'])}</a>
+        <a class="btn btn--ghost" href="/get-training.html">Or follow it in the app</a>
+      </div>
+    </div>
+    <img src="/img/app/tr_programme.webp" alt="A programme in the Totality Training app" width="585" height="1266" loading="lazy">
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>More programmes</h2>
+    </div>
+    <div class="grid-3">
+{rel}
+    </div>
+    <p class="mt-5"><a href="/programmes.html#shop">See all {len(ITEMS)} programmes</a> · <a href="/programmes.html#faq">Questions</a></p>
+    <p class="small muted mt-4">If you have an injury or a health condition, check with your doctor or physio before you start, and stop any exercise that causes sharp pain.</p>
+  </div>
+</section>
+<script>{js}</script>
+""" + FOOT
+
+
 if __name__ == "__main__":
-    out = ROOT / "programmes.html"
-    out.write_text(page(), encoding="utf-8")
-    print(f"wrote {out.relative_to(ROOT)}: {len(ITEMS)} programmes, {VERSIONS} versions")
+    (ROOT / "programmes.html").write_text(shop_page(), encoding="utf-8")
+    (ROOT / "programmes").mkdir(exist_ok=True)
+    for i in ITEMS:
+        (ROOT / "programmes" / f"{i['key']}.html").write_text(detail_page(i), encoding="utf-8")
+    print(f"wrote programmes.html and {len(ITEMS)} Learn more pages")
