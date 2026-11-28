@@ -484,6 +484,17 @@ a.card:hover { border-color: var(--line-strong); transform: translateY(-2px); }
 }
 @media (min-width: 1021px) {
   .site-nav__list { margin-left: var(--s-3); }
+  .site-nav__end .btn { white-space: nowrap; }
+}
+/* ADDED (29 Nov 2026): Programmes joined the top menu, so laptops tighten the links to keep it on one line. */
+@media (min-width: 1021px) and (max-width: 1260px) {
+  .site-nav__list { margin-left: var(--s-2); gap: 0; }
+  .site-nav a.site-nav__link, .nav-dd > summary { padding: 8px 7px; font-size: 0.875rem; gap: 4px; }
+  .site-nav__end { gap: 4px; }
+  .site-nav__end .btn { white-space: nowrap; padding-inline: 14px; }
+}
+@media (min-width: 1261px) {
+  .site-nav a.site-nav__link, .nav-dd > summary { padding: 8px 10px; }
 }
 
 .site-footer { background: var(--ink); color: var(--on-dark); padding: var(--s-8) var(--gutter) var(--s-6); margin: 0; text-align: left; }

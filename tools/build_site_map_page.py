@@ -10,7 +10,9 @@ so run this again after adding pages, then run tools/apply_chrome.py to fill the
 
 Usage: python3 tools/build_site_map_page.py
 """
-import html, json, pathlib, re
+import html
+import pathlib
+import json, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -80,6 +82,11 @@ def build() -> str:
             ("/training.html#pricing", "Plans and the Nutrition bundle"), ("/programmes.html", "Training programmes to download"),
             ("/training-teams.html", "Training for teams and workplaces"), ("/get-training.html", "Get Totality Training"),
         ]),
+        # ADDED (29 Nov 2026): a Learn more page for each programme in the shop.
+        group("Training programmes", [("/programmes.html", "All programmes")] + [
+            (f"/programmes/{i['key']}.html", i["name"])
+            for g in json.loads((pathlib.Path(__file__).resolve().parent.parent / "data" / "programmes.json").read_text())["groups"]
+            for i in g["items"]], cls="sm-wide"),
         group("Tali AI and prices", [
             ("/tali-ai.html", "Tali AI in the apps"), ("/pricing.html", "Pricing for every app"),
             ("/pricing.html#training", "Totality Training plans"), ("/whats-new.html", "What's new"),

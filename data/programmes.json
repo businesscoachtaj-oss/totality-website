@@ -13,8 +13,23 @@
      "kit": "Full gym",
      "days": "2 to 4 days a week",
      "versions": 9,
-     "blurb": "Full body sessions, so every main lift comes round more than once a week.",
-     "link": "https://buy.stripe.com/aFadRb8Ss311cjh6NX5c404"
+     "blurb": "Your whole body every session, built on the squat, deadlift, bench press, overhead press and rows. The best place to start.",
+     "link": "https://buy.stripe.com/aFadRb8Ss311cjh6NX5c404",
+     "goal": "Muscle and strength",
+     "tags": [
+      "muscle",
+      "strength"
+     ],
+     "lead": "Every workout trains your whole body, so you get plenty of practice on the big lifts and every muscle is worked more than once a week. It runs on 2 to 4 days a week, which makes it the one to pick if you're new, coming back after time off, or short on time.",
+     "for": [
+      "You're new to lifting, or getting back into it",
+      "You can train 2 to 4 days a week",
+      "You want to build muscle and get stronger at the same time"
+     ],
+     "alt": {
+      "key": "upper-lower",
+      "text": "Training 5 or 6 days a week? Upper Lower gives you more room."
+     }
     },
     {
      "key": "upper-lower",
@@ -22,8 +37,23 @@
      "kit": "Full gym",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Upper body and lower body days in turn, heavy compound lifts first.",
-     "link": "https://buy.stripe.com/eVqdRb9Ww5990Az6NX5c405"
+     "blurb": "Upper body one day, lower body the next, with the heavy compound lifts first. Runs on anything from 2 to 6 days a week.",
+     "link": "https://buy.stripe.com/eVqdRb9Ww5990Az6NX5c405",
+     "goal": "Muscle and strength",
+     "tags": [
+      "muscle",
+      "strength"
+     ],
+     "lead": "Splitting your upper and lower body lets you train each half hard and still recover. Every session starts with a heavy compound lift, then the work that builds size around it. It fits 2 days a week, or 6.",
+     "for": [
+      "You've got the basics down and want more out of each session",
+      "You want strength and size together",
+      "Your week changes and you need a plan that can change with it"
+     ],
+     "alt": {
+      "key": "full-body",
+      "text": "Brand new to lifting? Start with Full Body."
+     }
     },
     {
      "key": "push-pull-legs",
@@ -31,8 +61,22 @@
      "kit": "Full gym",
      "days": "3 to 6 days a week",
      "versions": 12,
-     "blurb": "Pushing, pulling and leg days, with every muscle trained hard.",
-     "link": "https://buy.stripe.com/cNi14pfgQ7hh5UTfkt5c406"
+     "blurb": "Push, pull and leg days, with plenty of volume for every muscle. Built for size.",
+     "link": "https://buy.stripe.com/cNi14pfgQ7hh5UTfkt5c406",
+     "goal": "Muscle",
+     "tags": [
+      "muscle"
+     ],
+     "lead": "Chest, shoulders and triceps on push days, back and biceps on pull days, and a full day for your legs. Each muscle gets a hard, focused session, and on 6 days you run the whole cycle twice a week.",
+     "for": [
+      "Your main goal is building muscle",
+      "You can train 3 to 6 days a week",
+      "You like knowing exactly which muscles you're training each day"
+     ],
+     "alt": {
+      "key": "upper-lower",
+      "text": "Only 2 days a week? Go with Upper Lower."
+     }
     },
     {
      "key": "glutes-arms",
@@ -40,8 +84,23 @@
      "kit": "Full gym",
      "days": "2 to 5 days a week",
      "versions": 12,
-     "blurb": "Glute days plus shoulder and arm work.",
-     "link": "https://buy.stripe.com/00waEZ8SscBB1ED7S15c407"
+     "blurb": "Glute days built on hip thrusts, squats and deadlifts, with upper days for your back, shoulders and arms.",
+     "link": "https://buy.stripe.com/00waEZ8SscBB1ED7S15c407",
+     "goal": "Glutes and arms",
+     "tags": [
+      "glutes",
+      "muscle"
+     ],
+     "lead": "Most of your work goes into the glutes, with hip thrusts, squats, deadlifts and single leg work. Your upper days keep your back and shoulders strong, with arm supersets on top.",
+     "for": [
+      "You want to grow your glutes and build your arms",
+      "You can train 2 to 5 days a week",
+      "You still want a strong, balanced upper body"
+     ],
+     "alt": {
+      "key": "lower-focus",
+      "text": "Want even more lower body work? Try Glutes and Legs Focus."
+     }
     },
     {
      "key": "lower-focus",
@@ -49,8 +108,23 @@
      "kit": "Full gym",
      "days": "3 to 5 days a week",
      "versions": 9,
-     "blurb": "Extra lower body work, with upper days to keep things balanced.",
-     "link": "https://buy.stripe.com/5kQdRbd8IgRRab90pz5c408"
+     "blurb": "Two or three lower body days with extra glute work, plus upper days to keep you balanced.",
+     "link": "https://buy.stripe.com/5kQdRbd8IgRRab90pz5c408",
+     "goal": "Glutes and legs",
+     "tags": [
+      "glutes",
+      "muscle"
+     ],
+     "lead": "Built for bigger, stronger glutes and legs. You get two lower body days, or three when you train 5 days, packed with hip thrusts, squats, deadlifts and single leg work, plus upper days so nothing gets left behind.",
+     "for": [
+      "Glutes and legs are your priority",
+      "You can train 3 to 5 days a week",
+      "You want an upper body that keeps up"
+     ],
+     "alt": {
+      "key": "glutes-arms",
+      "text": "Only 2 days a week, or want more arm work? Look at Glutes and Arms."
+     }
     },
     {
      "key": "body-part",
@@ -58,8 +132,22 @@
      "kit": "Full gym",
      "days": "5 or 6 days a week",
      "versions": 6,
-     "blurb": "One or two muscle groups a day, five or six days a week.",
-     "link": "https://buy.stripe.com/4gM14pd8IcBB2IH4FP5c409"
+     "blurb": "One area a day, five or six days a week. A big, focused session for each muscle.",
+     "link": "https://buy.stripe.com/4gM14pd8IcBB2IH4FP5c409",
+     "goal": "Muscle",
+     "tags": [
+      "muscle"
+     ],
+     "lead": "The classic gym split. Chest, back, legs, shoulders and arms each get their own day, and on 6 days you add a glute and hamstring day. Lots of sets for one area, then a full week to recover.",
+     "for": [
+      "You love training and can get in 5 or 6 days a week",
+      "You want to bring up a specific muscle",
+      "You enjoy long sessions on one area"
+     ],
+     "alt": {
+      "key": "push-pull-legs",
+      "text": "Want every muscle trained twice a week? Push Pull Legs does that on 6 days."
+     }
     },
     {
      "key": "strength",
@@ -67,8 +155,22 @@
      "kit": "Full gym",
      "days": "2 to 4 days a week",
      "versions": 9,
-     "blurb": "Built around the squat, bench press, deadlift and overhead press.",
-     "link": "https://buy.stripe.com/4gMeVf7Oobxxdnl6NX5c40a"
+     "blurb": "Get strong on the squat, bench press, deadlift and overhead press, with chin-ups, rows and carries behind them.",
+     "link": "https://buy.stripe.com/4gMeVf7Oobxxdnl6NX5c40a",
+     "goal": "Strength",
+     "tags": [
+      "strength"
+     ],
+     "lead": "A straightforward strength plan built on the four big lifts: the squat, bench press, deadlift and overhead press. Chin-ups, rows, single leg work and carries round it out. Beat your reps each week, then add weight.",
+     "for": [
+      "You want to get stronger on the big lifts",
+      "You can train 2 to 4 days a week",
+      "You want a simple plan with clear numbers to beat"
+     ],
+     "alt": {
+      "key": "powerlifting",
+      "text": "Want to compete, or test your total? Powerlifting is built for that."
+     }
     },
     {
      "key": "lean",
@@ -76,8 +178,22 @@
      "kit": "Full gym",
      "days": "2 to 4 days a week",
      "versions": 9,
-     "blurb": "Lifting with conditioning work, to get fitter and leaner.",
-     "link": "https://buy.stripe.com/9B68wRb0A8ll9756NX5c40b"
+     "blurb": "Lift to keep your muscle, then finish with a short circuit or cardio. Pair it with a calorie deficit to get lean.",
+     "link": "https://buy.stripe.com/9B68wRb0A8ll9756NX5c40b",
+     "goal": "Fat loss and fitness",
+     "tags": [
+      "fitness"
+     ],
+     "lead": "When you're cutting, your training's job is to hold on to muscle while the fat comes off. Each session starts with strength work, then finishes with a short circuit or steady cardio to build your fitness.",
+     "for": [
+      "You want to lose fat and keep your muscle",
+      "You want to get fitter as well as stronger",
+      "You can train 2 to 4 days a week in a gym"
+     ],
+     "alt": {
+      "key": "hybrid",
+      "text": "Want running in the mix? Look at Hybrid."
+     }
     }
    ]
   },
@@ -92,8 +208,22 @@
      "kit": "Dumbbells",
      "days": "2 to 4 days a week",
      "versions": 9,
-     "blurb": "Full body sessions with a pair of dumbbells and a bench.",
-     "link": "https://buy.stripe.com/dRm00lb0A311gzx8W55c40c"
+     "blurb": "Full body sessions with a pair of dumbbells and a bench. Built for a spare room or a garage.",
+     "link": "https://buy.stripe.com/dRm00lb0A311gzx8W55c40c",
+     "goal": "Muscle",
+     "tags": [
+      "muscle"
+     ],
+     "lead": "Everything you need to build muscle at home with a set of dumbbells and a bench. Each workout trains your whole body with squats, presses, rows, hinges and lunges, 2 to 4 days a week.",
+     "for": [
+      "You train at home with dumbbells and a bench",
+      "You can train 2 to 4 days a week",
+      "You want muscle and strength without a gym membership"
+     ],
+     "alt": {
+      "key": "dumbbell-upper-lower",
+      "text": "Training more than 4 days a week? Try Dumbbell Upper Lower."
+     }
     },
     {
      "key": "no-equipment",
@@ -101,8 +231,22 @@
      "kit": "No equipment",
      "days": "2 to 4 days a week",
      "versions": 9,
-     "blurb": "Full body sessions with no equipment at all.",
-     "link": "https://buy.stripe.com/5kQdRb2u47hh975b4d5c40d"
+     "blurb": "Full body bodyweight sessions you can do anywhere. Harder versions come in as you level up.",
+     "link": "https://buy.stripe.com/5kQdRb2u47hh975b4d5c40d",
+     "goal": "Fitness",
+     "tags": [
+      "fitness"
+     ],
+     "lead": "No gym and no kit. Each session trains your whole body with squats, lunges, push-ups and core work, and every level swaps in harder versions so you keep getting challenged.",
+     "for": [
+      "You want to train at home, in a park or while you travel",
+      "You're getting started, or want to get fitter",
+      "You can train 2 to 4 days a week"
+     ],
+     "alt": {
+      "key": "bodyweight-upper-lower",
+      "text": "Want to build more muscle with no kit? Bodyweight Upper Lower pushes harder."
+     }
     },
     {
      "key": "dumbbell-upper-lower",
@@ -110,8 +254,23 @@
      "kit": "Dumbbells",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Upper and lower days with dumbbells and a bench.",
-     "link": "https://buy.stripe.com/fZufZjb0AdFFdnl3BL5c40e"
+     "blurb": "Upper and lower days with dumbbells and a bench, from 2 to 6 days a week.",
+     "link": "https://buy.stripe.com/fZufZjb0AdFFdnl3BL5c40e",
+     "goal": "Muscle and strength",
+     "tags": [
+      "muscle",
+      "strength"
+     ],
+     "lead": "The upper lower split, built for a home setup. Upper days hit your chest, back and shoulders, and lower days hit your quads, hamstrings and glutes, all with dumbbells and a bench.",
+     "for": [
+      "You train at home with dumbbells and a bench",
+      "You want more training days than a full body plan gives you",
+      "You want strength and size together"
+     ],
+     "alt": {
+      "key": "home-dumbbell",
+      "text": "New to it, or training 2 or 3 days? Home Dumbbell is simpler."
+     }
     },
     {
      "key": "dumbbell-ppl",
@@ -119,8 +278,22 @@
      "kit": "Dumbbells",
      "days": "3 to 6 days a week",
      "versions": 12,
-     "blurb": "Push, pull and leg days with dumbbells and a bench.",
-     "link": "https://buy.stripe.com/bJeaEZ2u40ST4QPfkt5c40f"
+     "blurb": "Push, pull and leg days with just dumbbells and a bench. Built for size at home.",
+     "link": "https://buy.stripe.com/bJeaEZ2u40ST4QPfkt5c40f",
+     "goal": "Muscle",
+     "tags": [
+      "muscle"
+     ],
+     "lead": "Push, pull and leg days, all with dumbbells and a bench. Each muscle gets a focused session with plenty of volume, so you can build size without a gym.",
+     "for": [
+      "You train at home and your goal is muscle",
+      "You can train 3 to 6 days a week",
+      "You like a clear focus for each day"
+     ],
+     "alt": {
+      "key": "dumbbell-upper-lower",
+      "text": "Only 2 days a week? Dumbbell Upper Lower fits better."
+     }
     },
     {
      "key": "dumbbell-glutes",
@@ -128,8 +301,23 @@
      "kit": "Dumbbells",
      "days": "2 to 5 days a week",
      "versions": 12,
-     "blurb": "Extra glute and leg work with dumbbells.",
-     "link": "https://buy.stripe.com/aFafZjecM9ppbfda095c40g"
+     "blurb": "Lower days built around your glutes, plus upper days to keep you balanced. All with dumbbells and a bench.",
+     "link": "https://buy.stripe.com/aFafZjecM9ppbfda095c40g",
+     "goal": "Glutes and legs",
+     "tags": [
+      "glutes",
+      "muscle"
+     ],
+     "lead": "Glute training for home. Single leg hip thrusts, goblet squats, Romanian deadlifts, split squats and step-ups do the work, with upper days to keep your back and shoulders strong.",
+     "for": [
+      "You want to grow your glutes and legs at home",
+      "You have dumbbells and a bench",
+      "You can train 2 to 5 days a week"
+     ],
+     "alt": {
+      "key": "lower-focus",
+      "text": "Got a gym? Glutes and Legs Focus uses the full gym."
+     }
     },
     {
      "key": "dumbbell-burn",
@@ -137,8 +325,22 @@
      "kit": "Dumbbells",
      "days": "2 to 5 days a week",
      "versions": 12,
-     "blurb": "Dumbbell lifting and circuits for fitness and fat loss.",
-     "link": "https://buy.stripe.com/bJeaEZfgQ8ll9756NX5c40h"
+     "blurb": "Dumbbell strength work to keep your muscle, then a short circuit to finish. Get fitter and leaner at home.",
+     "link": "https://buy.stripe.com/bJeaEZfgQ8ll9756NX5c40h",
+     "goal": "Fat loss and fitness",
+     "tags": [
+      "fitness"
+     ],
+     "lead": "Strength work with dumbbells first, so you keep your muscle, then a short circuit to get your heart rate up. Pair it with a calorie deficit and it's a solid way to get lean at home.",
+     "for": [
+      "You want to lose fat and get fitter at home",
+      "You have a set of dumbbells",
+      "You can train 2 to 5 days a week"
+     ],
+     "alt": {
+      "key": "bodyweight-burn",
+      "text": "No dumbbells? Bodyweight Burn needs nothing."
+     }
     },
     {
      "key": "bodyweight-upper-lower",
@@ -146,8 +348,23 @@
      "kit": "No equipment",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Upper and lower days with your own bodyweight.",
-     "link": "https://buy.stripe.com/8x29AV1q0bxxab9dcl5c40i"
+     "blurb": "Upper and lower days with no kit at all. AMRAP, myo rep and rest-pause sets keep it hard without weights.",
+     "link": "https://buy.stripe.com/8x29AV1q0bxxab9dcl5c40i",
+     "goal": "Muscle and strength",
+     "tags": [
+      "muscle",
+      "strength"
+     ],
+     "lead": "Building muscle with no equipment comes down to making every set count. Harder variations come in at each level, and AMRAP, myo rep and rest-pause sets take you close to your limit, all with your own bodyweight.",
+     "for": [
+      "You have no equipment but want real muscle and strength",
+      "You can train 2 to 6 days a week",
+      "You're past the basics and want more of a challenge"
+     ],
+     "alt": {
+      "key": "calisthenics",
+      "text": "Got a pull-up bar? Calisthenics adds pull-ups, dips and the muscle-up."
+     }
     },
     {
      "key": "bodyweight-burn",
@@ -155,8 +372,22 @@
      "kit": "No equipment",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Bodyweight circuits for fitness and fat loss.",
-     "link": "https://buy.stripe.com/5kQeVfc4Ebxx3MLb4d5c40j"
+     "blurb": "Bodyweight strength work, then a short circuit. Anywhere, no equipment.",
+     "link": "https://buy.stripe.com/5kQeVfc4Ebxx3MLb4d5c40j",
+     "goal": "Fat loss and fitness",
+     "tags": [
+      "fitness"
+     ],
+     "lead": "A fat loss plan you can do anywhere. Bodyweight strength work comes first to keep your muscle, then a short circuit to finish. Pair it with a calorie deficit.",
+     "for": [
+      "You want to lose fat and get fitter",
+      "You have no equipment, or you travel a lot",
+      "You can train 2 to 6 days a week"
+     ],
+     "alt": {
+      "key": "lean",
+      "text": "Got a gym? Lean and Fit uses weights and cardio."
+     }
     }
    ]
   },
@@ -171,8 +402,23 @@
      "kit": "Full gym",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Squat, bench press and deadlift, with the variations powerlifters use.",
-     "link": "https://buy.stripe.com/fZu4gB8Ss8ll6YX8W55c40k"
+     "blurb": "Squat, bench press and deadlift, with the variations powerlifters use to push them up.",
+     "link": "https://buy.stripe.com/fZu4gB8Ss8ll6YX8W55c40k",
+     "goal": "Strength",
+     "tags": [
+      "strength",
+      "style"
+     ],
+     "lead": "Built around the squat, bench press and deadlift, with paused reps, close grip bench and the other variations powerlifters use to bring them up. Add 2.5 kg when you finish every set with good form. At Intermediate and Advanced the weeks run through volume, strength and peak blocks.",
+     "for": [
+      "You want a bigger squat, bench and deadlift",
+      "You're thinking about competing, or just want to test your total",
+      "You can train 2 to 6 days a week"
+     ],
+     "alt": {
+      "key": "strength",
+      "text": "Want general strength without the competition focus? Strength is simpler."
+     }
     },
     {
      "key": "street-lifting",
@@ -180,8 +426,23 @@
      "kit": "Full gym",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Weighted pull-ups, weighted dips, muscle-ups and the back squat.",
-     "link": "https://buy.stripe.com/dRmaEZc4E8llfvtfkt5c40l"
+     "blurb": "Weighted pull-ups, weighted dips, muscle-ups and the back squat. Beginners build to bodyweight reps first.",
+     "link": "https://buy.stripe.com/dRmaEZc4E8llfvtfkt5c40l",
+     "goal": "Strength",
+     "tags": [
+      "strength",
+      "style"
+     ],
+     "lead": "Street lifting comes down to four lifts: the weighted pull-up, the weighted dip, the muscle-up and the back squat. Beginners build up to solid bodyweight reps first, then the dip belt comes out and you start adding weight.",
+     "for": [
+      "You want a big weighted pull-up and dip",
+      "You're chasing your first muscle-up, or more of them",
+      "You can train 2 to 6 days a week"
+     ],
+     "alt": {
+      "key": "calisthenics",
+      "text": "Training without added weight? Calisthenics is all bodyweight."
+     }
     },
     {
      "key": "olympic",
@@ -190,7 +451,22 @@
      "days": "2 to 6 days a week",
      "versions": 15,
      "blurb": "The snatch and the clean and jerk, with the squats and pulls behind them.",
-     "link": "https://buy.stripe.com/bJe3cxecMfNN6YXfkt5c40m"
+     "link": "https://buy.stripe.com/bJe3cxecMfNN6YXfkt5c40m",
+     "goal": "Power",
+     "tags": [
+      "strength",
+      "style"
+     ],
+     "lead": "Built around the snatch and the clean and jerk, with the squats, pulls and presses that make them stronger. Beginners learn the positions with dumbbells and hang cleans first, and the full lifts come in at Intermediate. A coach checking your technique helps a lot.",
+     "for": [
+      "You want to learn or improve the Olympic lifts",
+      "You want to be fast and powerful",
+      "You train in a gym where you can drop the bar safely"
+     ],
+     "alt": {
+      "key": "athletic",
+      "text": "Want power for sport without the technical lifts? Athletic Performance."
+     }
     },
     {
      "key": "bodybuilding",
@@ -198,8 +474,23 @@
      "kit": "Full gym",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "One or two areas a day, the classic split.",
-     "link": "https://buy.stripe.com/00wcN74Ccatt3MLdcl5c40n"
+     "blurb": "The classic bodybuilding split. One or two areas a day, compound lifts first, then isolation work.",
+     "link": "https://buy.stripe.com/00wcN74Ccatt3MLdcl5c40n",
+     "goal": "Muscle",
+     "tags": [
+      "muscle",
+      "style"
+     ],
+     "lead": "Old school bodybuilding. Each day focuses on one or two areas, starting with heavy compound lifts and finishing with isolation work to chase the pump.",
+     "for": [
+      "You want size and you love the gym",
+      "You enjoy long, focused sessions",
+      "You can train 2 to 6 days a week"
+     ],
+     "alt": {
+      "key": "new-school-bodybuilding",
+      "text": "Want every muscle trained twice a week? New School Bodybuilding."
+     }
     },
     {
      "key": "new-school-bodybuilding",
@@ -207,8 +498,23 @@
      "kit": "Full gym",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Every muscle at least twice a week, with a plan for how hard each week goes.",
-     "link": "https://buy.stripe.com/6oUdRb9WwgRR4QP5JT5c40o"
+     "blurb": "Every muscle at least twice a week, with each week planned for how close to failure you go.",
+     "link": "https://buy.stripe.com/6oUdRb9WwgRR4QP5JT5c40o",
+     "goal": "Muscle",
+     "tags": [
+      "muscle",
+      "style"
+     ],
+     "lead": "Every muscle is trained at least twice a week. Each half of the programme starts about 3 reps short of failure and gets harder every week, until the last set of each isolation exercise goes to failure. Each workout tells you how hard to push that week.",
+     "for": [
+      "You want to build as much muscle as you can",
+      "You like a plan that tells you how hard to push",
+      "You can train 2 to 6 days a week"
+     ],
+     "alt": {
+      "key": "bodybuilding",
+      "text": "Prefer one area a day? Classic Bodybuilding."
+     }
     },
     {
      "key": "powerbuilding",
@@ -216,8 +522,24 @@
      "kit": "Full gym",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Heavy lifts first, then work for size.",
-     "link": "https://buy.stripe.com/00w4gB3y8att5UT0pz5c40p"
+     "blurb": "A heavy squat, bench press, deadlift or press first, then bodybuilding work for size.",
+     "link": "https://buy.stripe.com/00w4gB3y8att5UT0pz5c40p",
+     "goal": "Strength and muscle",
+     "tags": [
+      "strength",
+      "muscle",
+      "style"
+     ],
+     "lead": "Strength and size in the same plan. Every session opens with a heavy squat, bench press, deadlift or overhead press, then moves into bodybuilding work. Your legs and upper body are each trained at least twice a week.",
+     "for": [
+      "You want to be strong and look like it",
+      "You like heavy lifting but want size too",
+      "You can train 2 to 6 days a week"
+     ],
+     "alt": {
+      "key": "powerlifting",
+      "text": "Only care about your total? Powerlifting."
+     }
     },
     {
      "key": "strongman",
@@ -225,8 +547,23 @@
      "kit": "Full gym",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Log, yoke, stones and carries, with the strength to back them.",
-     "link": "https://buy.stripe.com/6oUaEZgkUeJJbfdgox5c40q"
+     "blurb": "Log and axle presses, yoke, stones, sleds and carries, with heavy deadlifts behind them.",
+     "link": "https://buy.stripe.com/6oUaEZgkUeJJbfdgox5c40q",
+     "goal": "Strength",
+     "tags": [
+      "strength",
+      "style"
+     ],
+     "lead": "Train like a strongman: log and axle presses, heavy deadlifts, yoke, stones, sleds and carries. Beginners start with sandbags, farmer's carries and the trap bar, and the strongman gear comes in as you go.",
+     "for": [
+      "You want big, all round strength",
+      "You train at a gym with strongman gear, or you're working towards it",
+      "You can train 2 to 6 days a week"
+     ],
+     "alt": {
+      "key": "circus-strongman",
+      "text": "Prefer old-time lifts and grip work? Circus Strongman."
+     }
     },
     {
      "key": "circus-strongman",
@@ -234,8 +571,23 @@
      "kit": "Full gym",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Old-time one arm lifts and grip work.",
-     "link": "https://buy.stripe.com/4gMcN71q0att831gox5c40r"
+     "blurb": "Old-time strongman training: one arm presses and snatches, odd lifts, carries and grip work.",
+     "link": "https://buy.stripe.com/4gMcN71q0att831gox5c40r",
+     "goal": "Strength",
+     "tags": [
+      "strength",
+      "style"
+     ],
+     "lead": "The lifts of the old-time strongmen. One arm presses and snatches, get-ups, Zercher and Jefferson lifts, carries and serious grip work, built for all round strength.",
+     "for": [
+      "You want strength that works in every direction",
+      "You love grip work and odd lifts",
+      "You can train 2 to 6 days a week"
+     ],
+     "alt": {
+      "key": "strongman",
+      "text": "Want modern strongman events? Strongman."
+     }
     },
     {
      "key": "gymnastics",
@@ -243,8 +595,23 @@
      "kit": "Bars and rings",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Handstands, rings and levers.",
-     "link": "https://buy.stripe.com/dRm9AV4CceJJgzxa095c40s"
+     "blurb": "Handstands, rings, levers, planche work, L-sits and pistols. Skills first while you're fresh.",
+     "link": "https://buy.stripe.com/dRm9AV4CceJJgzxa095c40s",
+     "goal": "Skills and strength",
+     "tags": [
+      "strength",
+      "style"
+     ],
+     "lead": "Gymnastic strength for adults. Handstands, ring work, lever pulls, planche work, L-sits and pistols, with skills done first while you're fresh and strength work after.",
+     "for": [
+      "You want to hold a handstand, a lever or an L-sit",
+      "You want serious bodyweight strength",
+      "You have a pull-up bar, and ideally rings"
+     ],
+     "alt": {
+      "key": "calisthenics",
+      "text": "Want pull-ups, dips and the muscle-up? Calisthenics."
+     }
     },
     {
      "key": "calisthenics",
@@ -252,8 +619,24 @@
      "kit": "Bars and rings",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Bodyweight strength on a bar and the floor.",
-     "link": "https://buy.stripe.com/7sYbJ3d8IeJJ6YX1tD5c40t"
+     "blurb": "Pull-ups, dips, push-up progressions, pistols and the muscle-up. There's always a harder version to work towards.",
+     "link": "https://buy.stripe.com/7sYbJ3d8IeJJ6YX1tD5c40t",
+     "goal": "Bodyweight strength",
+     "tags": [
+      "strength",
+      "muscle",
+      "style"
+     ],
+     "lead": "Bodyweight strength on a bar and the floor. Pull-ups, dips, push-up progressions, pistols and the muscle-up, with each level swapping in a harder version so there's always a next step.",
+     "for": [
+      "You want to train with your bodyweight and a bar",
+      "You're chasing pull-up, dip or muscle-up goals",
+      "You can train 2 to 6 days a week"
+     ],
+     "alt": {
+      "key": "street-lifting",
+      "text": "Want to add weight to your pull-ups and dips? Street Lifting."
+     }
     },
     {
      "key": "kettlebell",
@@ -261,8 +644,24 @@
      "kit": "Kettlebells",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Swings, cleans, presses and get-ups.",
-     "link": "https://buy.stripe.com/dRm7sN3y8eJJ2IHb4d5c40u"
+     "blurb": "Swings, cleans, presses, snatches, get-ups and carries. Strength and fitness with one or two bells.",
+     "link": "https://buy.stripe.com/dRm7sN3y8eJJ2IHb4d5c40u",
+     "goal": "Strength and fitness",
+     "tags": [
+      "strength",
+      "fitness",
+      "style"
+     ],
+     "lead": "Kettlebell training builds strength and fitness at the same time. Swings, cleans, presses, snatches, get-ups and carries, with one or two kettlebells.",
+     "for": [
+      "You want strength and conditioning in one plan",
+      "You train at home or in a small space",
+      "You own one or two kettlebells"
+     ],
+     "alt": {
+      "key": "dumbbell-burn",
+      "text": "Have dumbbells instead? Dumbbell Burn."
+     }
     },
     {
      "key": "athletic",
@@ -270,8 +669,24 @@
      "kit": "Full gym",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Strength, jumps and sprints for sport.",
-     "link": "https://buy.stripe.com/4gM7sN3y80STfvt7S15c40v"
+     "blurb": "Jumps, throws, sprints and strength for sport. Power work first while you're fresh.",
+     "link": "https://buy.stripe.com/4gM7sN3y80STfvt7S15c40v",
+     "goal": "Speed and power",
+     "tags": [
+      "strength",
+      "fitness",
+      "style"
+     ],
+     "lead": "Training for athletes. Jumps, throws and sprints come first while you're fresh, then strength work, with single leg and trunk work to keep you robust. Built to make you faster and more powerful.",
+     "for": [
+      "You play a sport and want to be faster and more powerful",
+      "You want to jump higher and move better",
+      "You can train 2 to 6 days a week"
+     ],
+     "alt": {
+      "key": "olympic",
+      "text": "Want the Olympic lifts? Olympic Lifting."
+     }
     },
     {
      "key": "hybrid",
@@ -279,8 +694,24 @@
      "kit": "Full gym",
      "days": "2 to 6 days a week",
      "versions": 15,
-     "blurb": "Lifting and running in one plan.",
-     "link": "https://buy.stripe.com/8x28wR7Oo7hh1EDfkt5c40w"
+     "blurb": "Lifting and running in one plan. Your runs build week to week, and most of them stay easy.",
+     "link": "https://buy.stripe.com/8x28wR7Oo7hh1EDfkt5c40w",
+     "goal": "Strength and running",
+     "tags": [
+      "strength",
+      "fitness",
+      "style"
+     ],
+     "lead": "Strength and running together. You lift to stay strong, and your runs build about 10% a week with an easier week every fourth week. Most of your running stays easy, so you recover for your lifts.",
+     "for": [
+      "You want to be strong and fit",
+      "You run, or want to start running, as well as lift",
+      "You can train 2 to 6 days a week"
+     ],
+     "alt": {
+      "key": "lean",
+      "text": "Prefer circuits to running? Lean and Fit."
+     }
     }
    ]
   }
