@@ -18,7 +18,8 @@
      "goal": "Muscle and strength",
      "tags": [
       "muscle",
-      "strength"
+      "strength",
+      "fitness"
      ],
      "lead": "Every workout trains your whole body, so you get plenty of practice on the big lifts and every muscle is worked more than once a week. It runs on 2 to 4 days a week, which makes it the one to pick if you're new, coming back after time off, or short on time.",
      "for": [
@@ -88,8 +89,8 @@
      "link": "https://buy.stripe.com/00waEZ8SscBB1ED7S15c407",
      "goal": "Glutes and arms",
      "tags": [
-      "glutes",
-      "muscle"
+      "muscle",
+      "glutes"
      ],
      "lead": "Most of your work goes into the glutes, with hip thrusts, squats, deadlifts and single leg work. Your upper days keep your back and shoulders strong, with arm supersets on top.",
      "for": [
@@ -112,8 +113,8 @@
      "link": "https://buy.stripe.com/5kQdRbd8IgRRab90pz5c408",
      "goal": "Glutes and legs",
      "tags": [
-      "glutes",
-      "muscle"
+      "muscle",
+      "glutes"
      ],
      "lead": "Built for bigger, stronger glutes and legs. You get two lower body days, or three when you train 5 days, packed with hip thrusts, squats, deadlifts and single leg work, plus upper days so nothing gets left behind.",
      "for": [
@@ -182,6 +183,7 @@
      "link": "https://buy.stripe.com/9B68wRb0A8ll9756NX5c40b",
      "goal": "Fat loss and fitness",
      "tags": [
+      "fatloss",
       "fitness"
      ],
      "lead": "When you're cutting, your training's job is to hold on to muscle while the fat comes off. Each session starts with strength work, then finishes with a short circuit or steady cardio to build your fitness.",
@@ -212,7 +214,8 @@
      "link": "https://buy.stripe.com/dRm00lb0A311gzx8W55c40c",
      "goal": "Muscle",
      "tags": [
-      "muscle"
+      "muscle",
+      "fitness"
      ],
      "lead": "Everything you need to build muscle at home with a set of dumbbells and a bench. Each workout trains your whole body with squats, presses, rows, hinges and lunges, 2 to 4 days a week.",
      "for": [
@@ -235,7 +238,8 @@
      "link": "https://buy.stripe.com/5kQdRb2u47hh975b4d5c40d",
      "goal": "Fitness",
      "tags": [
-      "fitness"
+      "fitness",
+      "fatloss"
      ],
      "lead": "No gym and no kit. Each session trains your whole body with squats, lunges, push-ups and core work, and every level swaps in harder versions so you keep getting challenged.",
      "for": [
@@ -305,8 +309,8 @@
      "link": "https://buy.stripe.com/aFafZjecM9ppbfda095c40g",
      "goal": "Glutes and legs",
      "tags": [
-      "glutes",
-      "muscle"
+      "muscle",
+      "glutes"
      ],
      "lead": "Glute training for home. Single leg hip thrusts, goblet squats, Romanian deadlifts, split squats and step-ups do the work, with upper days to keep your back and shoulders strong.",
      "for": [
@@ -329,6 +333,7 @@
      "link": "https://buy.stripe.com/bJeaEZfgQ8ll9756NX5c40h",
      "goal": "Fat loss and fitness",
      "tags": [
+      "fatloss",
       "fitness"
      ],
      "lead": "Strength work with dumbbells first, so you keep your muscle, then a short circuit to get your heart rate up. Pair it with a calorie deficit and it's a solid way to get lean at home.",
@@ -353,7 +358,8 @@
      "goal": "Muscle and strength",
      "tags": [
       "muscle",
-      "strength"
+      "strength",
+      "fitness"
      ],
      "lead": "Building muscle with no equipment comes down to making every set count. Harder variations come in at each level, and AMRAP, myo rep and rest-pause sets take you close to your limit, all with your own bodyweight.",
      "for": [
@@ -376,6 +382,7 @@
      "link": "https://buy.stripe.com/5kQeVfc4Ebxx3MLb4d5c40j",
      "goal": "Fat loss and fitness",
      "tags": [
+      "fatloss",
       "fitness"
      ],
      "lead": "A fat loss plan you can do anywhere. Bodyweight strength work comes first to keep your muscle, then a short circuit to finish. Pair it with a calorie deficit.",
@@ -600,6 +607,7 @@
      "goal": "Skills and strength",
      "tags": [
       "strength",
+      "fitness",
       "style"
      ],
      "lead": "Gymnastic strength for adults. Handstands, ring work, lever pulls, planche work, L-sits and pistols, with skills done first while you're fresh and strength work after.",
@@ -625,6 +633,7 @@
      "tags": [
       "strength",
       "muscle",
+      "fitness",
       "style"
      ],
      "lead": "Bodyweight strength on a bar and the floor. Pull-ups, dips, push-up progressions, pistols and the muscle-up, with each level swapping in a harder version so there's always a next step.",
@@ -648,8 +657,9 @@
      "link": "https://buy.stripe.com/dRm7sN3y8eJJ2IHb4d5c40u",
      "goal": "Strength and fitness",
      "tags": [
-      "strength",
       "fitness",
+      "strength",
+      "fatloss",
       "style"
      ],
      "lead": "Kettlebell training builds strength and fitness at the same time. Swings, cleans, presses, snatches, get-ups and carries, with one or two kettlebells.",
@@ -673,8 +683,8 @@
      "link": "https://buy.stripe.com/4gM7sN3y80STfvt7S15c40v",
      "goal": "Speed and power",
      "tags": [
-      "strength",
       "fitness",
+      "strength",
       "style"
      ],
      "lead": "Training for athletes. Jumps, throws and sprints come first while you're fresh, then strength work, with single leg and trunk work to keep you robust. Built to make you faster and more powerful.",
@@ -698,8 +708,8 @@
      "link": "https://buy.stripe.com/8x28wR7Oo7hh1EDfkt5c40w",
      "goal": "Strength and running",
      "tags": [
-      "strength",
       "fitness",
+      "strength",
       "style"
      ],
      "lead": "Strength and running together. You lift to stay strong, and your runs build about 10% a week with an easier week every fourth week. Most of your running stays easy, so you recover for your lifts.",
