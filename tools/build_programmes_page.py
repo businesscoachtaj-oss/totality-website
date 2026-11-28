@@ -61,7 +61,8 @@ FAQ = [
     ("Which programme should I pick?",
      "Use Help me pick at the top of this page. As a rough guide: for size, Push Pull Legs, Upper Lower or New School "
      "Bodybuilding. For strength, Strength, Powerlifting or Powerbuilding. To lean out, Lean and Fit, Dumbbell Burn or "
-     "Bodyweight Burn. New to lifting? Full Body at Beginner."),
+     "Bodyweight Burn. Muscle and strength together, Upper Lower or Powerbuilding. Building muscle while you lose fat, "
+     "Full Body or Upper Lower with a small calorie deficit. New to lifting? Full Body at Beginner."),
     ("Which level am I?",
      "Beginner if you're new to lifting or coming back after a long break. Intermediate if you've trained consistently "
      "for about 6 months to 2 years. Advanced after that. You get all three, so you can move up without paying again."),
@@ -174,7 +175,7 @@ main .section .prog h3 a:hover {{ color: var(--accent-ink) !important; }}
 .chip input {{ position: absolute; opacity: 0; pointer-events: none; }}
 label.chip {{ display: inline-flex; align-items: center; position: relative; }}
 label.chip:focus-within {{ outline: 3px solid var(--accent-tint-2); outline-offset: 2px; }}
-.prog[hidden], .pf-empty[hidden], .pk [hidden], #pdFail[hidden] {{ display: none !important; }}
+.prog[hidden], .pf-empty[hidden], .pf-note[hidden], .pk [hidden], #pdFail[hidden] {{ display: none !important; }}
 {extra_css}
 @media (max-width: 960px) {{ .pg-peek {{ grid-template-columns: 1fr 1fr; }} }}
 @media (max-width: 860px) {{ .pg-hero, .pg-app {{ grid-template-columns: 1fr; gap: var(--s-6); }} }}
@@ -217,13 +218,18 @@ MAIN_CSS = """
 .pf {{ display: grid; gap: var(--s-4); margin-top: var(--s-5); }}
 .pf-row {{ display: grid; grid-template-columns: 90px 1fr; gap: var(--s-3); align-items: center; }}
 .pf-row > span {{ font-weight: 700; font-size: var(--fs-sm); color: var(--ink-2); }}
+.pf-row > span small {{ display: block; font-weight: 600; color: var(--muted); }}
+.pf-note {{ margin-top: var(--s-3); padding: var(--s-3) var(--s-4); border-radius: 12px; background: var(--accent-tint); color: var(--ink); font-size: var(--fs-sm); }}
 .pf-count {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-4); font-weight: 700; }}
 .pf-empty {{ text-align: center; padding: var(--s-7) 0; }}
 @media (max-width: 600px) {{ .pf-row {{ grid-template-columns: 1fr; gap: var(--s-2); }} }}
 """.replace("{{", "{").replace("}}", "}")
 
-GOAL_CHIPS = [("all", "All"), ("muscle", "Build muscle"), ("glutes", "Glutes"), ("strength", "Strength"),
-              ("fitness", "Fat loss and fitness"), ("style", "Sports and styles")]
+# CHANGED (29 Nov 2026, Taj: "what if they want to build muscle and strength, or build muscle and lose fat"):
+# goals are multi-select. The tags are the app's own goals for each programme (lib/trainingLibrary.ts), plus
+# glutes and sports and styles.
+GOAL_CHIPS = [("all", "All"), ("muscle", "Build muscle"), ("strength", "Get stronger"), ("fatloss", "Lose fat"),
+              ("fitness", "Get fitter"), ("glutes", "Glutes"), ("style", "Sports and styles")]
 KIT_CHIPS = [("all", "Anywhere"), ("gym", "Gym"), ("dumbbells", "Dumbbells"), ("none", "No equipment"),
              ("bars", "Bar or rings"), ("kettlebells", "Kettlebells")]
 DAY_CHIPS = [("all", "Any")] + [(str(d), str(d)) for d in range(2, 7)]
@@ -267,28 +273,60 @@ PICKER_JS = r"""
   var P = __DATA__, PRICE = '__PRICE__';
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
-  // Filters
+  // Filters. Goals are multi-select: a programme must have every goal picked. When none has them all,
+  // the closest ones show (those with the most of them), with a note.
   var cards = [].slice.call(document.querySelectorAll('.prog'));
-  var state = { goal: 'all', kit: 'all', days: 'all' };
-  var count = document.getElementById('pfCount'), empty = document.getElementById('pfEmpty');
+  var state = { goals: [], kit: 'all', days: 'all' };
+  var count = document.getElementById('pfCount'), empty = document.getElementById('pfEmpty'), note = document.getElementById('pfNote');
+  var NAMES = { muscle: 'muscle', strength: 'strength', fatloss: 'fat loss', fitness: 'fitness', glutes: 'glutes', style: 'a sport or style' };
+  // Building muscle while losing fat: the efficient muscle programmes, and the fat loss ones that keep your muscle.
+  var RECOMP = ['full-body', 'upper-lower', 'home-dumbbell', 'dumbbell-upper-lower', 'bodyweight-upper-lower', 'lean', 'dumbbell-burn', 'bodyweight-burn', 'kettlebell'];
+  function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
   function apply() {
-    var n = 0;
-    cards.forEach(function (c) {
-      var ok = (state.goal === 'all' || c.dataset.goal.split(' ').indexOf(state.goal) > -1) &&
-               (state.kit === 'all' || c.dataset.kit === state.kit) &&
-               (state.days === 'all' || c.dataset.days.split(' ').indexOf(state.days) > -1);
-      c.hidden = !ok; if (ok) n++;
+    var g = state.goals;
+    var base = cards.filter(function (c) {
+      return (state.kit === 'all' || c.dataset.kit === state.kit) && (state.days === 'all' || c.dataset.days.split(' ').indexOf(state.days) > -1);
     });
-    count.textContent = n === cards.length ? 'All ' + n + ' programmes' : n + (n === 1 ? ' programme' : ' programmes');
+    var recomp = g.indexOf('muscle') > -1 && g.indexOf('fatloss') > -1;
+    var hits = function (c) {
+      var t = c.dataset.goal.split(' ');
+      if (recomp && RECOMP.indexOf(c.id) > -1) t = t.concat(['muscle', 'fatloss']);
+      return g.filter(function (x) { return t.indexOf(x) > -1; }).length;
+    };
+    var shown = base.filter(function (c) { return hits(c) === g.length; });
+    var closest = false;
+    if (!shown.length && g.length > 1) {
+      var best = Math.max.apply(null, base.map(hits).concat(0));
+      if (best > 0) { shown = base.filter(function (c) { return hits(c) === best; }); closest = true; }
+    }
+    cards.forEach(function (c) { c.hidden = shown.indexOf(c) < 0; });
+    var n = shown.length;
+    count.textContent = closest ? n + ' closest ' + (n === 1 ? 'match' : 'matches')
+      : n === cards.length ? 'All ' + n + ' programmes' : n + (n === 1 ? ' programme' : ' programmes');
+    var msg = '';
+    if (recomp && !closest) {
+      msg = 'Losing fat comes mostly from eating in a small calorie deficit with plenty of protein, so train for muscle with any of these and let your food do the rest. <a href="/nutrition.html">Totality Nutrition</a> sets your numbers.';
+    } else if (closest) {
+      msg = 'No single programme covers ' + list(g.map(function (x) { return NAMES[x]; })) + ', so these are the closest.';
+    }
+    note.innerHTML = msg; note.hidden = !msg;
     empty.hidden = n > 0;
   }
+  function press(f) {
+    [].forEach.call(document.querySelectorAll('.chip[data-f="' + f + '"]'), function (b) {
+      var on = f === 'goal' ? (b.dataset.v === 'all' ? !state.goals.length : state.goals.indexOf(b.dataset.v) > -1) : b.dataset.v === state[f];
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
   function set(f, v) {
-    state[f] = v;
-    [].forEach.call(document.querySelectorAll('.chip[data-f="' + f + '"]'), function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); });
-    apply();
+    if (f === 'goal') {
+      if (v === 'all') state.goals = [];
+      else { var i = state.goals.indexOf(v); if (i > -1) state.goals.splice(i, 1); else state.goals.push(v); }
+    } else state[f] = v;
+    press(f); apply();
   }
   [].forEach.call(document.querySelectorAll('.chip[data-f]'), function (b) { b.addEventListener('click', function () { set(b.dataset.f, b.dataset.v); }); });
-  [].forEach.call(document.querySelectorAll('[data-clear]'), function (b) { b.addEventListener('click', function () { set('goal', 'all'); set('kit', 'all'); set('days', 'all'); }); });
+  [].forEach.call(document.querySelectorAll('[data-clear]'), function (b) { b.addEventListener('click', function () { state.goals = []; state.kit = 'all'; state.days = 'all'; press('goal'); press('kit'); press('days'); apply(); }); });
   apply();
 
   // Help me pick. First choice, then the next best for the same answers.
@@ -307,6 +345,17 @@ PICKER_JS = r"""
       gym: function (d, l) { return d <= 4 || l === 'B' ? ['strength', 'powerbuilding'] : ['powerlifting', 'powerbuilding']; },
       dumbbells: function () { return ['dumbbell-upper-lower', 'kettlebell']; },
       none: function () { return ['bodyweight-upper-lower', 'calisthenics']; }
+    },
+    // ADDED (29 Nov 2026): goals together.
+    muscle_strength: {
+      gym: function (d, l) { return d <= 3 ? ['full-body', 'upper-lower'] : d === 4 ? ['upper-lower', 'powerbuilding'] : l === 'B' ? ['upper-lower', 'powerbuilding'] : ['powerbuilding', 'upper-lower']; },
+      dumbbells: function (d) { return d <= 3 ? ['home-dumbbell', 'dumbbell-upper-lower'] : ['dumbbell-upper-lower', 'home-dumbbell']; },
+      none: function () { return ['bodyweight-upper-lower', 'calisthenics']; }
+    },
+    muscle_fatloss: {
+      gym: function (d) { return d <= 3 ? ['full-body', 'lean'] : ['upper-lower', 'lean']; },
+      dumbbells: function (d) { return d <= 3 ? ['home-dumbbell', 'dumbbell-burn'] : ['dumbbell-upper-lower', 'dumbbell-burn']; },
+      none: function () { return ['bodyweight-upper-lower', 'bodyweight-burn']; }
     },
     fitness: {
       gym: function (d) { return d <= 4 ? ['lean', 'hybrid'] : ['hybrid', 'lean']; },
@@ -337,11 +386,13 @@ PICKER_JS = r"""
     var dd = closest(p.d, d), v = p.v[dd + l];
     var notes = [];
     if (NOTE[goal + '-' + where]) notes.push(NOTE[goal + '-' + where]);
+    if (goal === 'muscle_strength' && where !== 'gym') notes.push('Heavy strength work needs a barbell, so this builds muscle and strength with what you have.');
     if (dd !== d) notes.push(p.n + ' goes up to ' + p.d[p.d.length - 1] + ' days a week, so we\'ve set you up on ' + dd + '. Use the extra day for a walk or some mobility work.');
     out.innerHTML = '<p class="kicker">Start with</p><h3>' + esc(p.n) + '</h3>' +
       '<p class="pk-ver">' + dd + ' days a week · ' + LV[l] + ' · ' + v[0] + ' weeks · about ' + v[1] + ' min a workout</p>' +
       '<p class="mt-3">' + esc(p.b) + '</p>' +
       notes.map(function (n) { return '<p class="small muted mt-3">' + esc(n) + '</p>'; }).join('') +
+      (goal === 'muscle_fatloss' ? '<p class="small mt-3">Losing fat comes mostly from eating in a small calorie deficit with plenty of protein. Train for muscle with this, and <a href="/nutrition.html">Totality Nutrition</a> sets your numbers.</p>' : '') +
       '<p class="small mt-3">You get every version, so you can change your days or level later without paying again.</p>' +
       '<div class="btn-row mt-4"><a class="btn btn--training" href="' + esc(p.l) + '" rel="noopener">Buy for ' + PRICE + '</a>' +
       '<a class="btn btn--ghost" href="/programmes/' + k + '.html">Learn more</a></div>' +
@@ -402,7 +453,7 @@ def shop_page():
     <form class="card pk" id="pickForm" novalidate>
       <fieldset>
         <legend>What's your main goal?</legend>
-        <div class="chips">{radio_chips("goal", [("muscle", "Build muscle"), ("glutes", "Grow glutes and legs"), ("strength", "Get stronger"), ("fitness", "Lose fat and get fitter"), ("style", "A sport or style")], "muscle")}</div>
+        <div class="chips">{radio_chips("goal", [("muscle", "Build muscle"), ("muscle_strength", "Muscle and strength"), ("muscle_fatloss", "Build muscle and lose fat"), ("strength", "Get stronger"), ("glutes", "Grow glutes and legs"), ("fitness", "Lose fat and get fitter"), ("style", "A sport or style")], "muscle")}</div>
       </fieldset>
       <fieldset id="pkWhere">
         <legend>Where do you train?</legend>
@@ -432,11 +483,12 @@ def shop_page():
       <p class="section-sub">{e(PRICE)} each, with every version from Beginner to Advanced. Tap Learn more to see how the week runs.</p>
     </div>
     <div class="pf" role="group" aria-label="Filter programmes">
-      <div class="pf-row"><span>Goal</span><div class="chips">{chips("goal", GOAL_CHIPS)}</div></div>
+      <div class="pf-row"><span>Goal<small>Pick one or more</small></span><div class="chips">{chips("goal", GOAL_CHIPS)}</div></div>
       <div class="pf-row"><span>Where</span><div class="chips">{chips("kit", KIT_CHIPS)}</div></div>
       <div class="pf-row"><span>Days a week</span><div class="chips">{chips("days", DAY_CHIPS)}</div></div>
     </div>
     <div class="pf-count"><span id="pfCount" aria-live="polite">All {len(ITEMS)} programmes</span><button class="btn btn--ghost btn--sm" type="button" data-clear>Clear filters</button></div>
+    <p class="pf-note" id="pfNote" hidden></p>
     <div class="grid-3 mt-5">
 {cards}
     </div>
