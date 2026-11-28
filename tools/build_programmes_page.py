@@ -174,7 +174,7 @@ main .section .prog h3 a:hover {{ color: var(--accent-ink) !important; }}
 .chip input {{ position: absolute; opacity: 0; pointer-events: none; }}
 label.chip {{ display: inline-flex; align-items: center; position: relative; }}
 label.chip:focus-within {{ outline: 3px solid var(--accent-tint-2); outline-offset: 2px; }}
-.prog[hidden], .pf-empty[hidden], .pk [hidden] {{ display: none !important; }}
+.prog[hidden], .pf-empty[hidden], .pk [hidden], #pdFail[hidden] {{ display: none !important; }}
 {extra_css}
 @media (max-width: 960px) {{ .pg-peek {{ grid-template-columns: 1fr 1fr; }} }}
 @media (max-width: 860px) {{ .pg-hero, .pg-app {{ grid-template-columns: 1fr; gap: var(--s-6); }} }}
@@ -455,7 +455,7 @@ def shop_page():
     </div>
     <div class="grid-3">
       <article class="card"><h3>Every version</h3><p>2 to 6 days a week at Beginner, Intermediate and Advanced. Train 3 days now and 5 later, or move up a level, and you already have it.</p></article>
-      <article class="card"><h3>A PDF to follow</h3><p>Every workout laid out week by week, with sets, reps, rest and a coaching note for each exercise. Print it or keep it on your phone.</p></article>
+      <article class="card"><h3>A PDF to follow</h3><p>Every workout laid out week by week, with sets, reps, rest, how many reps to leave in the tank (RIR) and a coaching note for each exercise. Plus a glossary of every term.</p></article>
       <article class="card"><h3>A spreadsheet to log your lifts</h3><p>Write in your weights and reps as you go, and the Progress tab shows your best lift each week. Opens in Excel, Google Sheets and Numbers.</p></article>
       <article class="card"><h3>Blocks that keep you moving</h3><p>8 to 10 weeks in blocks. Most exercises change halfway so you don't go stale, your main lifts stay and get heavier, and the last week is lighter so you finish fresh.</p></article>
       <article class="card"><h3>The right amount of work</h3><p>Weekly sets for each muscle are set for your level, so beginners aren't buried and advanced lifters get enough to keep growing.</p></article>
@@ -533,8 +533,16 @@ DETAIL_CSS = """
 .pd-blocks b {{ display: block; font-size: var(--fs-sm); }}
 .pd-blocks span {{ font-size: var(--fs-xs); color: var(--ink-2); }}
 .pd-sum {{ font-weight: 700; color: var(--accent-ink); }}
+.pd-rir {{ overflow-x: auto; margin-top: var(--s-3); }}
+.pd-rir table {{ border-collapse: collapse; min-width: 100%; font-size: var(--fs-sm); }}
+.pd-rir th, .pd-rir td {{ border: 1px solid var(--line); padding: 6px 8px; text-align: center; white-space: nowrap; }}
+.pd-rir th {{ background: var(--surface); font-size: var(--fs-xs); }}
+.pd-rir th:first-child, .pd-rir td:first-child {{ text-align: left; }}
+.pd-rir td.hard {{ color: var(--accent-ink); font-weight: 800; }}
+.pd-rir td.light, .pd-rir th.light {{ background: var(--accent-tint); }}
 .pd-controls {{ display: grid; gap: var(--s-4); }}
 .pd-controls fieldset {{ border: 0; padding: 0; margin: 0; min-width: 0; }}
+.pd-controls > * {{ min-width: 0; }}
 .pd-controls .chips {{ margin-top: var(--s-2); }}
 @media (max-width: 860px) {{ .pd-fit {{ grid-template-columns: 1fr; }} .pd-week {{ grid-template-columns: 1fr; }} .pd-day:not(.on) {{ display: none; }} .pd-specs {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} .pd-blocks {{ flex-direction: column; }} }}
 """.replace("{{", "{").replace("}}", "}")
@@ -565,6 +573,23 @@ def blocks_html(v):
         out.append(f'<div style="flex:{to - frm + 1}"><b>{e(name)}</b><span>{"Week " + str(frm) if frm == to else f"Weeks {frm} to {to}"}</span></div>')
     out.append(f'<div class="light" style="flex:1"><b>Lighter week</b><span>Week {total}</span></div>')
     return "".join(out)
+
+
+RIR_LABEL = {"heavy": "Heavy main lifts", "lift": "Other lifts", "isolation": "Isolation work", "core": "Core work"}
+
+
+def rir_html(v):
+    if not v.get("k") or not v.get("r"):
+        return '<p class="small muted">This version is all bodyweight sets to failure, timed holds and skill work, so there are no RIR targets.</p>'
+    w = v["w"]
+    head = "".join(f'<th class="{"light" if i == w else ""}">Wk {i}</th>' for i in range(1, w + 1))
+    rows = ""
+    for j, k in enumerate(v["k"]):
+        vals = [r[j] for r in v["r"]]
+        low = min(x for x in vals[:-1] if x is not None)
+        rows += f'<tr><td>{RIR_LABEL[k]}</td>' + "".join(
+            f'<td class="{"light" if i == w else ("hard" if x == low else "")}">{"" if x is None else x}</td>' for i, x in enumerate(vals, 1)) + "</tr>"
+    return f'<table><thead><tr><th>RIR</th>{head}</tr></thead><tbody>{rows}</tbody></table>'
 
 
 def cap(s):
@@ -603,6 +628,25 @@ DETAIL_JS = r"""
     document.getElementById('pdBlocks').innerHTML = b;
     var p = PROG[v.p];
     document.getElementById('pdProg').textContent = p.charAt(0).toUpperCase() + p.slice(1);
+    var LBL = { heavy: 'Heavy main lifts', lift: 'Other lifts', isolation: 'Isolation work', core: 'Core work' };
+    var t = '';
+    if (v.k && v.k.length && v.r && v.r.length) {
+      var head = '';
+      for (var wk = 1; wk <= v.w; wk++) head += '<th class="' + (wk === v.w ? 'light' : '') + '">Wk ' + wk + '</th>';
+      var rows = '';
+      v.k.forEach(function (k, j) {
+        var vals = v.r.map(function (r) { return r[j]; });
+        var low = Math.min.apply(null, vals.slice(0, -1).filter(function (x) { return x != null; }));
+        rows += '<tr><td>' + LBL[k] + '</td>' + vals.map(function (x, i) {
+          return '<td class="' + (i + 1 === v.w ? 'light' : (x === low ? 'hard' : '')) + '">' + (x == null ? '' : x) + '</td>';
+        }).join('') + '</tr>';
+      });
+      t = '<table><thead><tr><th>RIR</th>' + head + '</tr></thead><tbody>' + rows + '</tbody></table>';
+    } else {
+      t = '<p class="small muted">This version is all bodyweight sets to failure, timed holds and skill work, so there are no RIR targets.</p>';
+    }
+    document.getElementById('pdRir').innerHTML = t;
+    document.getElementById('pdFail').hidden = !v.f;
   }
   form.addEventListener('change', show);
 })();
@@ -627,7 +671,7 @@ def detail_page(i):
              ("Length", weeks_text(k)), ("Workouts", f"{lo} to {hi} min"), ("Kit", i["kit"])]
     alt = BY_KEY[i["alt"]["key"]]
     rel = "\n".join(card(r) for r in related(i))
-    vers = json.dumps([{"d": v["d"], "l": v["l"], "w": v["w"], "m": v["m"], "b": v["b"], "p": v["p"], "s": v["s"]} for v in V["versions"]],
+    vers = json.dumps([{"d": v["d"], "l": v["l"], "w": v["w"], "m": v["m"], "b": v["b"], "p": v["p"], "s": v["s"], "k": v.get("k", []), "r": v.get("r", []), "f": v.get("f", False)} for v in V["versions"]],
                       separators=(",", ":"), ensure_ascii=False)
     js = DETAIL_JS.replace("__VERS__", vers).replace("__PROGS__", json.dumps(V["progressions"], ensure_ascii=False))
     img = f"/img/programmes/{k}"
@@ -701,6 +745,10 @@ def detail_page(i):
         <p class="small muted mt-3">Most exercises change for a close variation in the second half. Your staple lifts stay and get heavier.</p>
         <h3 class="mt-5">How you progress</h3>
         <p class="mt-2" id="pdProg">{e(cap(V['progressions'][sample['p']]))}</p>
+        <h3 class="mt-5">How hard you push</h3>
+        <p class="mt-2">RIR is reps in reserve: the good reps to leave in the tank on each set. Each block starts easier and gets harder, and the hardest week is in red. Every exercise in the PDF shows its own RIR.</p>
+        <div class="pd-rir" id="pdRir">{rir_html(sample)}</div>
+        <p class="small muted mt-3" id="pdFail"{'' if sample.get('f') else ' hidden'}>Bodyweight sets marked Failure go to failure every week.</p>
       </div>
     </form>
   </div>
@@ -727,7 +775,7 @@ def detail_page(i):
     </div>
     <div class="grid-3">
       <article class="card"><h3>Every version</h3><p>{days_text(days).capitalize()} at Beginner, Intermediate and Advanced. Change your days or move up a level whenever you like.</p></article>
-      <article class="card"><h3>A PDF for each version</h3><p>Every week laid out with sets, reps, rest, two swaps and a coaching note for each exercise, plus a warm up and how to progress.</p></article>
+      <article class="card"><h3>A PDF for each version</h3><p>Every week laid out with sets, reps, rest, RIR, two swaps and a coaching note for each exercise, plus how hard to push each week and a glossary of every term.</p></article>
       <article class="card"><h3>A spreadsheet for each version</h3><p>Log your weights and reps, pick your swaps from a drop down, and watch your best lifts climb on the Progress tab.</p></article>
     </div>
   </div>
