@@ -70,8 +70,10 @@ FAQ = [
      "Pay with Stripe and you come straight back to your download button. We also email you a link that works for 7 "
      "days. It's a zip with a PDF and a spreadsheet for every version."),
     ("How long does each one run?",
-     "8 weeks at Beginner and Advanced, 10 weeks at Intermediate. Each one runs in blocks and finishes with a lighter "
-     "week, so you recover before your next programme."),
+     "Most run 8 weeks at Beginner and Advanced and 10 at Intermediate. Advanced Powerlifting, Olympic Lifting, "
+     "Strongman, Street Lifting and Strength, and Gymnastics and Calisthenics from Intermediate, run 12 weeks, as they "
+     "need longer to build and peak. Each one runs in blocks and finishes with a lighter week, so you recover before "
+     "your next programme."),
     ("Do I need a gym?",
      "No. The home programmes use dumbbells and a bench, kettlebells, a pull-up bar, or nothing at all. Every "
      "exercise also has two swaps, often with less kit."),
@@ -429,7 +431,7 @@ def shop_page():
       <p class="lead">{len(ITEMS)} programmes for muscle, strength, fat loss and sport. Buy one and you get every version of it, 2 to 6 days a week, Beginner to Advanced, as a PDF to follow and a spreadsheet to log your lifts. {e(PRICE)}, paid once.</p>
       <ul class="pg-facts">
         <li>Gym, home or no equipment</li>
-        <li>8 to 10 weeks</li>
+        <li>8 to 12 weeks</li>
         <li>Two swaps for every exercise</li>
       </ul>
       <div class="btn-row">
@@ -509,7 +511,7 @@ def shop_page():
       <article class="card"><h3>Every version</h3><p>2 to 6 days a week at Beginner, Intermediate and Advanced. Train 3 days now and 5 later, or move up a level, and you already have it.</p></article>
       <article class="card"><h3>A PDF to follow</h3><p>Every workout laid out week by week, with sets, reps, rest, how many reps to leave in the tank (RIR) and a coaching note for each exercise. Plus a glossary of every term.</p></article>
       <article class="card"><h3>A spreadsheet to log your lifts</h3><p>Write in your weights and reps as you go, and the Progress tab shows your best lift each week. Opens in Excel, Google Sheets and Numbers.</p></article>
-      <article class="card"><h3>Blocks that keep you moving</h3><p>8 to 10 weeks in blocks. Most exercises change halfway so you don't go stale, your main lifts stay and get heavier, and the last week is lighter so you finish fresh.</p></article>
+      <article class="card"><h3>Blocks that keep you moving</h3><p>8 to 12 weeks in blocks. Most exercises change halfway so you don't go stale, your main lifts stay and get heavier, and the last week is lighter so you finish fresh.</p></article>
       <article class="card"><h3>The right amount of work</h3><p>Weekly sets for each muscle are set for your level, so beginners aren't buried and advanced lifters get enough to keep growing.</p></article>
       <article class="card"><h3>Two swaps for every exercise</h3><p>Machine taken, no cable stack or a sore shoulder? Every exercise has two swaps, so a busy gym never stops your session.</p></article>
     </div>
