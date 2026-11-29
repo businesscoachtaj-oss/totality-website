@@ -113,6 +113,12 @@ main .section .prog h3 a:hover { color: var(--accent-ink) !important; }
 .prog-buy { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
 .prog-price { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
 .prog-btns { display: flex; gap: 8px; }
+/* ADDED (29 Nov 2026, Taj: "Make sure people know very visibly they get 3 downloads") */
+.dl3 { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-tint); color: var(--accent-ink); border: 1.5px solid var(--accent); border-radius: 999px; padding: 6px 14px 6px 8px; font-weight: 700; font-size: var(--fs-sm); line-height: 1.3; max-width: 100%; }
+.dl3 b { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.95rem; }
+.dl3-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: var(--s-4); }
+.dl3-wrap .small { margin: 0; }
+.prog-dl { display: block; font-size: var(--fs-xs); font-weight: 700; color: var(--accent-ink); }
 .pg-app { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-6); align-items: center; }
 .pg-app > * { min-width: 0; }
 .pg-app img { display: block; width: 100%; max-width: 260px; height: auto; margin-inline: auto; border-radius: 20px; box-shadow: var(--shadow-lg); }
@@ -301,6 +307,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <a class="btn btn--training btn--lg" href="https://buy.stripe.com/aFadRb8Ss311cjh6NX5c404" rel="noopener">Buy Full Body</a>
       </div>
       <p class="small muted mt-3">Every version included. Pay once, download straight away.</p>
+      <div class="dl3-wrap"><span class="dl3"><b>3</b>downloads per purchase</span><span class="small muted">Save the zip the first time. Your copy has your email on every page, for your use only.</span></div>
     </div>
     <figure class="pg-shot">
       <img class="pg-back" src="/img/programmes/full-body-cover.webp" alt="Cover of the Full Body PDF" width="1287" height="909">
@@ -385,6 +392,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
     <div>
       <h2>Start Full Body today</h2>
       <p class="section-sub">A$29.99, paid once. You come straight back to your download, and we email you a link too.</p>
+      <div class="dl3-wrap"><span class="dl3"><b>3</b>downloads per purchase</span><span class="small muted">Save the zip the first time. Your copy has your email on every page, for your use only.</span></div>
       <div class="btn-row mt-5">
         <a class="btn btn--training btn--lg" href="https://buy.stripe.com/aFadRb8Ss311cjh6NX5c404" rel="noopener">Buy Full Body</a>
         <a class="btn btn--ghost" href="/get-training.html">Or follow it in the app</a>
@@ -406,7 +414,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Upper body one day, lower body the next, with the heavy compound lifts first. Runs on anything from 2 to 6 days a week.</p>
         <p class="card-meta">2 to 6 days a week · 35 to 80 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/upper-lower.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/eVqdRb9Ww5990Az6NX5c405" rel="noopener" aria-label="Buy Upper Lower for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -416,7 +424,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Push, pull and leg days, with plenty of volume for every muscle. Built for size.</p>
         <p class="card-meta">3 to 6 days a week · 35 to 75 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/push-pull-legs.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/cNi14pfgQ7hh5UTfkt5c406" rel="noopener" aria-label="Buy Push Pull Legs for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -426,7 +434,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Glute days built on hip thrusts, squats and deadlifts, with upper days for your back, shoulders and arms.</p>
         <p class="card-meta">2 to 5 days a week · 40 to 90 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/glutes-arms.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/00waEZ8SscBB1ED7S15c407" rel="noopener" aria-label="Buy Glutes and Arms for A$29.99">Buy</a></span>
         </div>
       </article>

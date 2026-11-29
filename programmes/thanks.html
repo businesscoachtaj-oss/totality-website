@@ -12,8 +12,11 @@
 <!--
   Programme shop thank-you page (28 Nov 2026). The 29 Stripe payment links on /programmes.html
   send buyers here with ?session_id={CHECKOUT_SESSION_ID}. The page asks the guide-delivery edge
-  function (Livewell Supabase) for a fresh 1 hour download link. That function re-fetches the
-  session from Stripe, checks it was paid, and emails the 7 day link if the webhook has not.
+  function (Livewell Supabase) about the order. That function re-fetches the session from Stripe,
+  checks it was paid, and emails a link back to this page if the webhook has not.
+  CHANGED (29 Nov 2026, Taj): 3 downloads per purchase, shown big. ?check=1 builds the buyer's own
+  copy (their email on every page) and reports downloads left without counting one. Only the
+  Download button counts a download (&download=1) and gets a 5 minute link.
   Not in the sitemap (tools/build_sitemap.py EXCLUDE).
 -->
 <!-- chrome:head -->
@@ -34,6 +37,19 @@ body[data-brand="training"] p.kicker { color: #B32020 !important; } /* hybrid.cs
 @keyframes dl-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .dl-spin { animation: none; } }
 .dl-mail { font-weight: 700; word-break: break-all; }
+/* ADDED (29 Nov 2026): the 3 downloads counter */
+.dl-count { display: flex; align-items: center; gap: var(--s-4); text-align: left; margin: var(--s-6) auto 0; max-width: 520px; padding: var(--s-4) var(--s-5); border: 2px solid var(--accent); background: var(--accent-tint); border-radius: 16px; }
+.dl-count__n { flex: 0 0 auto; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 999px; background: var(--accent); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 2rem; line-height: 1; }
+.dl-count__t { min-width: 0; }
+.dl-count__t strong { display: block; font-size: 1.125rem; color: var(--ink); }
+.dl-count__t span { display: block; color: var(--ink-2); font-size: var(--fs-sm); margin-top: 2px; }
+.dl-count__t .dl-dots { display: flex; gap: 6px; margin-top: 8px; }
+.dl-dots i { display: block; width: 22px; height: 8px; border-radius: 999px; background: var(--accent); }
+.dl-dots i.used { background: var(--accent-tint-2); }
+.dl-prep { margin-top: var(--s-5); color: var(--ink-2); }
+.dl-prep progress { width: 100%; max-width: 320px; height: 8px; accent-color: var(--accent); display: block; margin: 8px auto 0; }
+.dl-order { font-variant-numeric: tabular-nums; font-weight: 700; }
+#dl-link[disabled] { opacity: 0.55; pointer-events: none; }
 </style>
 <link rel="stylesheet" href="/css/hybrid.css?v=5">
 </head>
@@ -171,10 +187,15 @@ body[data-brand="training"] p.kicker { color: #B32020 !important; } /* hybrid.cs
       <p class="kicker">Payment received</p>
       <h1>Your programme is ready</h1>
       <p class="lead"><span id="dl-title">Your programme</span> is a zip file with a PDF and a spreadsheet for every version.</p>
-      <div class="btn-row">
-        <a class="btn btn--training btn--lg" id="dl-link" href="#" rel="noopener">Download the zip</a>
+      <div class="dl-count" role="status" aria-live="polite">
+        <span class="dl-count__n" id="dl-left">3</span>
+        <span class="dl-count__t"><strong id="dl-left-text">3 of 3 downloads left</strong><span>You get 3 downloads per purchase. Each tap of Download uses one, so save the zip somewhere safe the first time.</span><span class="dl-dots" id="dl-dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
       </div>
-      <p class="small muted mt-5">This button works for the next hour. <span id="dl-emailed">We have also emailed you a link that works for 7 days.</span></p>
+      <p class="dl-prep" id="dl-prep" hidden>Adding your email to every page of your copy<progress id="dl-prog" max="1" value="0"></progress></p>
+      <div class="btn-row">
+        <button class="btn btn--training btn--lg" id="dl-link" type="button" disabled>Download the zip</button>
+      </div>
+      <p class="small muted mt-5">Order <span class="dl-order" id="dl-order"></span>. <span id="dl-emailed">We have also emailed you a link to this page.</span> Your copy has your email and order number on every page and is for your use only.</p>
       <div class="dl-steps">
         <article class="card"><h2>Open the zip</h2><p>On a computer, double click it. On an iPhone or iPad, open it in the Files app. On Android, open it in Files by Google or your file manager.</p></article>
         <article class="card"><h2>Pick your version</h2><p>The file names say the days a week and the level, for example full-body-3-intermediate. Start with the days you can train most weeks.</p></article>
@@ -182,9 +203,18 @@ body[data-brand="training"] p.kicker { color: #B32020 !important; } /* hybrid.cs
       </div>
     </div>
 
+    <div id="dl-limit" hidden>
+      <div class="dl-count" style="margin-top:0;margin-bottom:var(--s-6)"><span class="dl-count__n">0</span><span class="dl-count__t"><strong>0 of 3 downloads left</strong><span>You've used all 3 downloads for this order.</span></span></div>
+      <h1>You've used your 3 downloads</h1>
+      <p class="lead">Each purchase comes with 3 downloads. If you've lost your copy or a download didn't finish, email <span class="dl-mail">admintotality@gmail.com</span> from the email you paid with and quote order <span class="dl-order" id="dl-order-limit"></span>. We'll sort it out.</p>
+      <div class="btn-row">
+        <a class="btn btn--ghost" href="/programmes.html">Back to the programmes</a>
+      </div>
+    </div>
+
     <div id="dl-wait" hidden>
       <h1>We could not find your order yet</h1>
-      <p class="lead">If you have just paid, it can take a moment to come through. Try again in a minute. Your download link is also on its way to your email.</p>
+      <p class="lead">If you have just paid, it can take a moment to come through. Try again in a minute. A link to this page is also on its way to your email.</p>
       <div class="btn-row">
         <button class="btn btn--training" type="button" data-retry>Try again</button>
         <a class="btn btn--ghost" href="/programmes.html">Back to the programmes</a>
@@ -194,7 +224,7 @@ body[data-brand="training"] p.kicker { color: #B32020 !important; } /* hybrid.cs
 
     <div id="dl-error" hidden>
       <h1>Your payment went through</h1>
-      <p class="lead">We could not get your download just now. Try again in a minute, or use the link in the email we sent you.</p>
+      <p class="lead">We could not get your download just now. Try again in a minute, or use the link in the email we sent you. A failed try doesn't use one of your 3 downloads.</p>
       <div class="btn-row">
         <button class="btn btn--training" type="button" data-retry>Try again</button>
       </div>
@@ -351,48 +381,99 @@ body[data-brand="training"] p.kicker { color: #B32020 !important; } /* hybrid.cs
 (function () {
   'use strict';
   var FN = 'https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/guide-delivery';
-  var states = ['dl-loading', 'dl-ready', 'dl-wait', 'dl-error', 'dl-none'];
+  var states = ['dl-loading', 'dl-ready', 'dl-limit', 'dl-wait', 'dl-error', 'dl-none'];
   function show(id) { states.forEach(function (s) { document.getElementById(s).hidden = s !== id; }); }
+  function $(id) { return document.getElementById(id); }
 
   var id = new URLSearchParams(location.search).get('session_id') || '';
   if (!/^cs_[A-Za-z0-9_]+$/.test(id)) { show('dl-none'); return; }
 
-  var tries = 0;
-  function load() {
-    show('dl-loading');
-    tries++;
-    fetch(FN + '?session_id=' + encodeURIComponent(id))
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { status: r.status, body: b }; }); })
-      .then(function (res) {
-        var b = res.body || {};
-        if (res.status === 200 && b.url) {
-          var title = (b.title || 'your programme').replace(/^the /i, '');
-          document.getElementById('dl-title').textContent = 'The ' + title;
-          document.getElementById('dl-link').href = b.url;
-          document.getElementById('dl-emailed').textContent = b.email
-            ? 'We have also emailed a link that works for 7 days to ' + b.email + '.'
-            : 'We have also emailed you a link that works for 7 days.';
-          show('dl-ready');
-          return;
-        }
-        // Stripe sends buyers here once the payment is done, so a missing order is rare.
-        // Give it a couple of quiet retries before asking them to try again.
-        if (b.error === 'order_not_found') {
-          if (tries < 3) { setTimeout(load, 3000); return; }
-          show('dl-wait');
-          return;
-        }
-        show('dl-error');
-      })
-      .catch(function () {
-        if (tries < 2) { setTimeout(load, 3000); return; }
-        show('dl-error');
-      });
+  function call(extra) {
+    return fetch(FN + '?session_id=' + encodeURIComponent(id) + extra)
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (b) { return { status: r.status, body: b }; }); });
   }
-  document.querySelectorAll('[data-retry]').forEach(function (btn) {
-    btn.addEventListener('click', function () { tries = 0; load(); });
+
+  // Shows how many of the 3 downloads are left.
+  function counter(b) {
+    var limit = b.limit || 3, left = Math.max(0, typeof b.remaining === 'number' ? b.remaining : limit);
+    $('dl-left').textContent = left;
+    $('dl-left-text').textContent = left + ' of ' + limit + ' downloads left';
+    var dots = '';
+    for (var i = 0; i < limit; i++) dots += '<i' + (i < limit - left ? ' class="used"' : '') + '></i>';
+    $('dl-dots').innerHTML = dots;
+    $('dl-link').textContent = left > 0 ? 'Download the zip (' + left + ' left)' : 'No downloads left';
+  }
+
+  function fill(b) {
+    var title = (b.title || 'your programme').replace(/^the /i, '');
+    $('dl-title').textContent = 'The ' + title;
+    $('dl-order').textContent = b.order_code || '';
+    $('dl-order-limit').textContent = b.order_code || '';
+    $('dl-emailed').textContent = b.email
+      ? 'We have also emailed a link to this page to ' + b.email + '.'
+      : 'We have also emailed you a link to this page.';
+  }
+
+  // Your own copy is made on the first visit (about 10 seconds). Keep asking until it's ready.
+  function preparing(b) {
+    $('dl-prep').hidden = false;
+    $('dl-link').disabled = true;
+    if (b.total) { $('dl-prog').max = b.total; $('dl-prog').value = b.done || 0; }
+    setTimeout(check, 1500);
+  }
+
+  var tries = 0;
+  function check() {
+    tries++;
+    call('&check=1').then(function (res) {
+      var b = res.body || {};
+      if (b.order_code) fill(b);
+      if (b.error === 'download_limit') { show('dl-limit'); return; }
+      if (res.status === 200) {
+        counter(b);
+        show('dl-ready');
+        if (b.ready) { $('dl-prep').hidden = true; $('dl-link').disabled = false; }
+        else preparing(b);
+        return;
+      }
+      // Stripe sends buyers here once the payment is done, so a missing order is rare.
+      // Give it a couple of quiet retries before asking them to try again.
+      if (b.error === 'order_not_found') {
+        if (tries < 3) { setTimeout(check, 3000); return; }
+        show('dl-wait');
+        return;
+      }
+      if (tries < 3) { setTimeout(check, 3000); return; }
+      show('dl-error');
+    }).catch(function () {
+      if (tries < 3) { setTimeout(check, 3000); return; }
+      show('dl-error');
+    });
+  }
+
+  $('dl-link').addEventListener('click', function () {
+    var btn = $('dl-link');
+    btn.disabled = true;
+    btn.textContent = 'Starting your download';
+    call('&download=1').then(function (res) {
+      var b = res.body || {};
+      if (res.status === 200 && b.url) {
+        counter(b);
+        btn.disabled = b.remaining <= 0;
+        location.href = b.url;
+        return;
+      }
+      if (b.error === 'download_limit') { show('dl-limit'); return; }
+      if (res.status === 202) { counter(b); preparing(b); return; }
+      show('dl-error');
+    }).catch(function () { show('dl-error'); });
   });
-  load();
+
+  document.querySelectorAll('[data-retry]').forEach(function (btn) {
+    btn.addEventListener('click', function () { tries = 0; show('dl-loading'); check(); });
+  });
+  show('dl-loading');
+  check();
 })();
 </script>
 <script src="/js/nav.js" defer></script>

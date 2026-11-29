@@ -113,6 +113,12 @@ main .section .prog h3 a:hover { color: var(--accent-ink) !important; }
 .prog-buy { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
 .prog-price { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
 .prog-btns { display: flex; gap: 8px; }
+/* ADDED (29 Nov 2026, Taj: "Make sure people know very visibly they get 3 downloads") */
+.dl3 { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-tint); color: var(--accent-ink); border: 1.5px solid var(--accent); border-radius: 999px; padding: 6px 14px 6px 8px; font-weight: 700; font-size: var(--fs-sm); line-height: 1.3; max-width: 100%; }
+.dl3 b { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.95rem; }
+.dl3-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: var(--s-4); }
+.dl3-wrap .small { margin: 0; }
+.prog-dl { display: block; font-size: var(--fs-xs); font-weight: 700; color: var(--accent-ink); }
 .pg-app { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-6); align-items: center; }
 .pg-app > * { min-width: 0; }
 .pg-app img { display: block; width: 100%; max-width: 260px; height: auto; margin-inline: auto; border-radius: 20px; box-shadow: var(--shadow-lg); }
@@ -301,6 +307,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <a class="btn btn--training btn--lg" href="https://buy.stripe.com/dRm00lb0A311gzx8W55c40c" rel="noopener">Buy Home Dumbbell</a>
       </div>
       <p class="small muted mt-3">Every version included. Pay once, download straight away.</p>
+      <div class="dl3-wrap"><span class="dl3"><b>3</b>downloads per purchase</span><span class="small muted">Save the zip the first time. Your copy has your email on every page, for your use only.</span></div>
     </div>
     <figure class="pg-shot">
       <img class="pg-back" src="/img/programmes/home-dumbbell-cover.webp" alt="Cover of the Home Dumbbell PDF" width="1287" height="909">
@@ -385,6 +392,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
     <div>
       <h2>Start Home Dumbbell today</h2>
       <p class="section-sub">A$29.99, paid once. You come straight back to your download, and we email you a link too.</p>
+      <div class="dl3-wrap"><span class="dl3"><b>3</b>downloads per purchase</span><span class="small muted">Save the zip the first time. Your copy has your email on every page, for your use only.</span></div>
       <div class="btn-row mt-5">
         <a class="btn btn--training btn--lg" href="https://buy.stripe.com/dRm00lb0A311gzx8W55c40c" rel="noopener">Buy Home Dumbbell</a>
         <a class="btn btn--ghost" href="/get-training.html">Or follow it in the app</a>
@@ -406,7 +414,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Upper and lower days with dumbbells and a bench, from 2 to 6 days a week.</p>
         <p class="card-meta">2 to 6 days a week · 40 to 85 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/dumbbell-upper-lower.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/fZufZjb0AdFFdnl3BL5c40e" rel="noopener" aria-label="Buy Dumbbell Upper Lower for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -416,7 +424,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Full body bodyweight sessions you can do anywhere. Harder versions come in as you level up.</p>
         <p class="card-meta">2 to 4 days a week · 40 to 75 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/no-equipment.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/5kQdRb2u47hh975b4d5c40d" rel="noopener" aria-label="Buy No Equipment for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -426,7 +434,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Push, pull and leg days with just dumbbells and a bench. Built for size at home.</p>
         <p class="card-meta">3 to 6 days a week · 40 to 80 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/dumbbell-ppl.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/bJeaEZ2u40ST4QPfkt5c40f" rel="noopener" aria-label="Buy Dumbbell Push Pull Legs for A$29.99">Buy</a></span>
         </div>
       </article>
