@@ -422,13 +422,22 @@ body[data-brand="training"] p.kicker { color: #B32020 !important; } /* hybrid.cs
     setTimeout(check, 1500);
   }
 
-  var tries = 0;
+  var tries = 0, legacyUrl = '';
   function check() {
     tries++;
     call('&check=1').then(function (res) {
       var b = res.body || {};
       if (b.order_code) fill(b);
       if (b.error === 'download_limit') { show('dl-limit'); return; }
+      // Until the new guide-delivery is deployed, the old one answers with a link straight away
+      // (and no "ready"). Use that link as is so buyers are never stuck waiting.
+      if (res.status === 200 && b.url && typeof b.ready === 'undefined') {
+        legacyUrl = b.url;
+        counter({ limit: 3, remaining: 3 });
+        show('dl-ready');
+        $('dl-prep').hidden = true; $('dl-link').disabled = false;
+        return;
+      }
       if (res.status === 200) {
         counter(b);
         show('dl-ready');
@@ -453,6 +462,7 @@ body[data-brand="training"] p.kicker { color: #B32020 !important; } /* hybrid.cs
 
   $('dl-link').addEventListener('click', function () {
     var btn = $('dl-link');
+    if (legacyUrl) { location.href = legacyUrl; return; }
     btn.disabled = true;
     btn.textContent = 'Starting your download';
     call('&download=1').then(function (res) {
