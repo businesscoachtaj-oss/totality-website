@@ -270,7 +270,15 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
    "name": "How do I get my programme?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Pay with Stripe and you come straight back to your download button. We also email you a link that works for 7 days. It's a zip with a PDF and a spreadsheet for every version."
+    "text": "Pay with Stripe and you come straight back to your download button. We also email you a link to the same page. It's a zip with a PDF and a spreadsheet for every version."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many times can I download it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "3 times per purchase. Each download uses one, and your download page shows how many you have left, so save the zip to your phone or computer the first time. Your copy has your email and order number on every page and is for your use only. If you run out, email admintotality@gmail.com from the email you paid with."
    }
   },
   {
@@ -302,7 +310,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
    "name": "I lost my download link",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Reply to the email we sent you, or write to admintotality@gmail.com from the email you paid with, and we'll send a new one."
+    "text": "Use the link in the email we sent you: it opens your download page while you have downloads left. Otherwise write to admintotality@gmail.com from the email you paid with."
    }
   },
   {
@@ -343,6 +351,12 @@ main .section .prog h3 a:hover { color: var(--accent-ink) !important; }
 .prog-buy { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }
 .prog-price { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
 .prog-btns { display: flex; gap: 8px; }
+/* ADDED (29 Nov 2026, Taj: "Make sure people know very visibly they get 3 downloads") */
+.dl3 { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-tint); color: var(--accent-ink); border: 1.5px solid var(--accent); border-radius: 999px; padding: 6px 14px 6px 8px; font-weight: 700; font-size: var(--fs-sm); line-height: 1.3; max-width: 100%; }
+.dl3 b { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.95rem; }
+.dl3-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: var(--s-4); }
+.dl3-wrap .small { margin: 0; }
+.prog-dl { display: block; font-size: var(--fs-xs); font-weight: 700; color: var(--accent-ink); }
 .pg-app { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-6); align-items: center; }
 .pg-app > * { min-width: 0; }
 .pg-app img { display: block; width: 100%; max-width: 260px; height: auto; margin-inline: auto; border-radius: 20px; box-shadow: var(--shadow-lg); }
@@ -505,6 +519,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
       <p class="kicker">Training programmes</p>
       <h1>Know exactly what to lift, every session</h1>
       <p class="lead">29 programmes for muscle, strength, fat loss and sport. Buy one and you get every version of it, 2 to 6 days a week, Beginner to Advanced, as a PDF to follow and a spreadsheet to log your lifts. A$29.99, paid once.</p>
+      <div class="dl3-wrap"><span class="dl3"><b>3</b>downloads per purchase</span><span class="small muted">Save the zip the first time. Your copy has your email on every page, for your use only.</span></div>
       <ul class="pg-facts">
         <li>Gym, home or no equipment</li>
         <li>8 to 12 weeks</li>
@@ -559,6 +574,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
     <div class="section-head">
       <h2>Every programme</h2>
       <p class="section-sub">A$29.99 each, with every version from Beginner to Advanced. Tap Learn more to see how the week runs.</p>
+      <div class="dl3-wrap"><span class="dl3"><b>3</b>downloads per purchase</span><span class="small muted">Save the zip the first time. Your copy has your email on every page, for your use only.</span></div>
     </div>
     <div class="pf" role="group" aria-label="Filter programmes">
       <div class="pf-row"><span>Goal<small>Pick one or more</small></span><div class="chips"><button class="chip" type="button" data-f="goal" data-v="all" aria-pressed="true">All</button><button class="chip" type="button" data-f="goal" data-v="muscle" aria-pressed="false">Build muscle</button><button class="chip" type="button" data-f="goal" data-v="strength" aria-pressed="false">Get stronger</button><button class="chip" type="button" data-f="goal" data-v="fatloss" aria-pressed="false">Lose fat</button><button class="chip" type="button" data-f="goal" data-v="fitness" aria-pressed="false">Get fitter</button><button class="chip" type="button" data-f="goal" data-v="glutes" aria-pressed="false">Glutes</button><button class="chip" type="button" data-f="goal" data-v="style" aria-pressed="false">Sports and styles</button></div></div>
@@ -574,7 +590,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Your whole body every session, built on the squat, deadlift, bench press, overhead press and rows. The best place to start.</p>
         <p class="card-meta">2 to 4 days a week · 45 to 80 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/full-body.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/aFadRb8Ss311cjh6NX5c404" rel="noopener" aria-label="Buy Full Body for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -584,7 +600,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Upper body one day, lower body the next, with the heavy compound lifts first. Runs on anything from 2 to 6 days a week.</p>
         <p class="card-meta">2 to 6 days a week · 35 to 80 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/upper-lower.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/eVqdRb9Ww5990Az6NX5c405" rel="noopener" aria-label="Buy Upper Lower for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -594,7 +610,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Push, pull and leg days, with plenty of volume for every muscle. Built for size.</p>
         <p class="card-meta">3 to 6 days a week · 35 to 75 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/push-pull-legs.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/cNi14pfgQ7hh5UTfkt5c406" rel="noopener" aria-label="Buy Push Pull Legs for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -604,7 +620,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Glute days built on hip thrusts, squats and deadlifts, with upper days for your back, shoulders and arms.</p>
         <p class="card-meta">2 to 5 days a week · 40 to 90 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/glutes-arms.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/00waEZ8SscBB1ED7S15c407" rel="noopener" aria-label="Buy Glutes and Arms for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -614,7 +630,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Two or three lower body days with extra glute work, plus upper days to keep you balanced.</p>
         <p class="card-meta">3 to 5 days a week · 40 to 75 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/lower-focus.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/5kQdRbd8IgRRab90pz5c408" rel="noopener" aria-label="Buy Glutes and Legs Focus for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -624,7 +640,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>One area a day, five or six days a week. A big, focused session for each muscle.</p>
         <p class="card-meta">5 or 6 days a week · 40 to 75 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/body-part.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/4gM14pd8IcBB2IH4FP5c409" rel="noopener" aria-label="Buy Body Part Split for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -634,7 +650,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Get strong on the squat, bench press, deadlift and overhead press, with chin-ups, rows and carries behind them.</p>
         <p class="card-meta">2 to 4 days a week · 45 to 85 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/strength.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/4gMeVf7Oobxxdnl6NX5c40a" rel="noopener" aria-label="Buy Strength for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -644,7 +660,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Lift to keep your muscle, then finish with a short circuit or cardio. Pair it with a calorie deficit to get lean.</p>
         <p class="card-meta">2 to 4 days a week · 35 to 65 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/lean.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/9B68wRb0A8ll9756NX5c40b" rel="noopener" aria-label="Buy Lean and Fit for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -654,7 +670,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Full body sessions with a pair of dumbbells and a bench. Built for a spare room or a garage.</p>
         <p class="card-meta">2 to 4 days a week · 40 to 85 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/home-dumbbell.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/dRm00lb0A311gzx8W55c40c" rel="noopener" aria-label="Buy Home Dumbbell for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -664,7 +680,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Full body bodyweight sessions you can do anywhere. Harder versions come in as you level up.</p>
         <p class="card-meta">2 to 4 days a week · 40 to 75 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/no-equipment.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/5kQdRb2u47hh975b4d5c40d" rel="noopener" aria-label="Buy No Equipment for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -674,7 +690,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Upper and lower days with dumbbells and a bench, from 2 to 6 days a week.</p>
         <p class="card-meta">2 to 6 days a week · 40 to 85 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/dumbbell-upper-lower.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/fZufZjb0AdFFdnl3BL5c40e" rel="noopener" aria-label="Buy Dumbbell Upper Lower for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -684,7 +700,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Push, pull and leg days with just dumbbells and a bench. Built for size at home.</p>
         <p class="card-meta">3 to 6 days a week · 40 to 80 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/dumbbell-ppl.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/bJeaEZ2u40ST4QPfkt5c40f" rel="noopener" aria-label="Buy Dumbbell Push Pull Legs for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -694,7 +710,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Lower days built around your glutes, plus upper days to keep you balanced. All with dumbbells and a bench.</p>
         <p class="card-meta">2 to 5 days a week · 40 to 85 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/dumbbell-glutes.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/aFafZjecM9ppbfda095c40g" rel="noopener" aria-label="Buy Dumbbell Glutes and Legs for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -704,7 +720,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Dumbbell strength work to keep your muscle, then a short circuit to finish. Get fitter and leaner at home.</p>
         <p class="card-meta">2 to 5 days a week · 40 to 65 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/dumbbell-burn.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/bJeaEZfgQ8ll9756NX5c40h" rel="noopener" aria-label="Buy Dumbbell Burn for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -714,7 +730,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Upper and lower days with no kit at all. AMRAP, myo rep and rest-pause sets keep it hard without weights.</p>
         <p class="card-meta">2 to 6 days a week · 40 to 90 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/bodyweight-upper-lower.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/8x29AV1q0bxxab9dcl5c40i" rel="noopener" aria-label="Buy Bodyweight Upper Lower for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -724,7 +740,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Bodyweight strength work, then a short circuit. Anywhere, no equipment.</p>
         <p class="card-meta">2 to 6 days a week · 35 to 60 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/bodyweight-burn.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/5kQeVfc4Ebxx3MLb4d5c40j" rel="noopener" aria-label="Buy Bodyweight Burn for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -734,7 +750,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Squat, bench press and deadlift, with the variations powerlifters use to push them up.</p>
         <p class="card-meta">2 to 6 days a week · 45 to 90 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/powerlifting.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/fZu4gB8Ss8ll6YX8W55c40k" rel="noopener" aria-label="Buy Powerlifting for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -744,7 +760,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Weighted pull-ups, weighted dips, muscle-ups and the back squat. Beginners build to bodyweight reps first.</p>
         <p class="card-meta">2 to 6 days a week · 45 to 80 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/street-lifting.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/dRmaEZc4E8llfvtfkt5c40l" rel="noopener" aria-label="Buy Street Lifting for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -754,7 +770,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>The snatch and the clean and jerk, with the squats and pulls behind them.</p>
         <p class="card-meta">2 to 6 days a week · 55 to 90 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/olympic.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/bJe3cxecMfNN6YXfkt5c40m" rel="noopener" aria-label="Buy Olympic Lifting for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -764,7 +780,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>The classic bodybuilding split. One or two areas a day, compound lifts first, then isolation work.</p>
         <p class="card-meta">2 to 6 days a week · 40 to 85 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/bodybuilding.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/00wcN74Ccatt3MLdcl5c40n" rel="noopener" aria-label="Buy Classic Bodybuilding for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -774,7 +790,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Every muscle at least twice a week, with each week planned for how close to failure you go.</p>
         <p class="card-meta">2 to 6 days a week · 35 to 85 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/new-school-bodybuilding.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/6oUdRb9WwgRR4QP5JT5c40o" rel="noopener" aria-label="Buy New School Bodybuilding for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -784,7 +800,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>A heavy squat, bench press, deadlift or press first, then bodybuilding work for size.</p>
         <p class="card-meta">2 to 6 days a week · 40 to 95 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/powerbuilding.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/00w4gB3y8att5UT0pz5c40p" rel="noopener" aria-label="Buy Powerbuilding for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -794,7 +810,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Log and axle presses, yoke, stones, sleds and carries, with heavy deadlifts behind them.</p>
         <p class="card-meta">2 to 6 days a week · 45 to 100 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/strongman.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/6oUaEZgkUeJJbfdgox5c40q" rel="noopener" aria-label="Buy Strongman for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -804,7 +820,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Old-time strongman training: one arm presses and snatches, odd lifts, carries and grip work.</p>
         <p class="card-meta">2 to 6 days a week · 45 to 85 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/circus-strongman.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/4gMcN71q0att831gox5c40r" rel="noopener" aria-label="Buy Circus Strongman for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -814,7 +830,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Handstands, rings, levers, planche work, L-sits and pistols. Skills first while you&#x27;re fresh.</p>
         <p class="card-meta">2 to 6 days a week · 45 to 90 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/gymnastics.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/dRm9AV4CceJJgzxa095c40s" rel="noopener" aria-label="Buy Gymnastics Strength for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -824,7 +840,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Pull-ups, dips, push-up progressions, pistols and the muscle-up. There&#x27;s always a harder version to work towards.</p>
         <p class="card-meta">2 to 6 days a week · 45 to 95 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/calisthenics.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/7sYbJ3d8IeJJ6YX1tD5c40t" rel="noopener" aria-label="Buy Calisthenics for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -834,7 +850,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Swings, cleans, presses, snatches, get-ups and carries. Strength and fitness with one or two bells.</p>
         <p class="card-meta">2 to 6 days a week · 45 to 80 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/kettlebell.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/dRm7sN3y8eJJ2IHb4d5c40u" rel="noopener" aria-label="Buy Kettlebell for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -844,7 +860,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Jumps, throws, sprints and strength for sport. Power work first while you&#x27;re fresh.</p>
         <p class="card-meta">2 to 6 days a week · 50 to 80 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/athletic.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/4gM7sN3y80STfvt7S15c40v" rel="noopener" aria-label="Buy Athletic Performance for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -854,7 +870,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
         <p>Lifting and running in one plan. Your runs build week to week, and most of them stay easy.</p>
         <p class="card-meta">2 to 6 days a week · 40 to 80 min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">A$29.99</span>
+          <span><span class="prog-price">A$29.99</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="/programmes/hybrid.html">Learn more</a><a class="btn btn--training btn--sm" href="https://buy.stripe.com/8x28wR7Oo7hh1EDfkt5c40w" rel="noopener" aria-label="Buy Hybrid for A$29.99">Buy</a></span>
         </div>
       </article>
@@ -919,11 +935,12 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
     <div class="faq">
       <details><summary>Which programme should I pick?</summary><p>Use Help me pick at the top of this page. As a rough guide: for size, Push Pull Legs, Upper Lower or New School Bodybuilding. For strength, Strength, Powerlifting or Powerbuilding. To lean out, Lean and Fit, Dumbbell Burn or Bodyweight Burn. Muscle and strength together, Upper Lower or Powerbuilding. Building muscle while you lose fat, Full Body or Upper Lower with a small calorie deficit. New to lifting? Full Body at Beginner.</p></details>
       <details><summary>Which level am I?</summary><p>Beginner if you&#x27;re new to lifting or coming back after a long break. Intermediate if you&#x27;ve trained consistently for about 6 months to 2 years. Advanced after that. You get all three, so you can move up without paying again.</p></details>
-      <details><summary>How do I get my programme?</summary><p>Pay with Stripe and you come straight back to your download button. We also email you a link that works for 7 days. It&#x27;s a zip with a PDF and a spreadsheet for every version.</p></details>
+      <details><summary>How do I get my programme?</summary><p>Pay with Stripe and you come straight back to your download button. We also email you a link to the same page. It&#x27;s a zip with a PDF and a spreadsheet for every version.</p></details>
+      <details><summary>How many times can I download it?</summary><p>3 times per purchase. Each download uses one, and your download page shows how many you have left, so save the zip to your phone or computer the first time. Your copy has your email and order number on every page and is for your use only. If you run out, email admintotality@gmail.com from the email you paid with.</p></details>
       <details><summary>How long does each one run?</summary><p>Most run 8 weeks at Beginner and Advanced and 10 at Intermediate. Advanced Powerlifting, Olympic Lifting, Strongman, Street Lifting and Strength, and Gymnastics and Calisthenics from Intermediate, run 12 weeks, as they need longer to build and peak. Each one runs in blocks and finishes with a lighter week, so you recover before your next programme.</p></details>
       <details><summary>Do I need a gym?</summary><p>No. The home programmes use dumbbells and a bench, kettlebells, a pull-up bar, or nothing at all. Every exercise also has two swaps, often with less kit.</p></details>
       <details><summary>Will the spreadsheets work on my phone?</summary><p>Yes. They open in Excel, Google Sheets and Numbers. On an iPhone, open the zip in the Files app first.</p></details>
-      <details><summary>I lost my download link</summary><p>Reply to the email we sent you, or write to admintotality@gmail.com from the email you paid with, and we&#x27;ll send a new one.</p></details>
+      <details><summary>I lost my download link</summary><p>Use the link in the email we sent you: it opens your download page while you have downloads left. Otherwise write to admintotality@gmail.com from the email you paid with.</p></details>
       <details><summary>Can I get a refund?</summary><p>The download is yours as soon as you pay, so purchases are generally non-refundable. If a file doesn&#x27;t work or you were charged twice, email admintotality@gmail.com and we&#x27;ll fix it or refund you. Nothing here limits your rights under the Australian Consumer Law. Sold by Totality 360 Pty Ltd (ABN 58 698 902 975).</p></details>
     </div>
     <p class="small muted mt-6">If you have an injury or a health condition, check with your doctor or physio before you start, and stop any exercise that causes sharp pain.</p>
@@ -1055,6 +1072,7 @@ label.chip:focus-within { outline: 3px solid var(--accent-tint-2); outline-offse
       notes.map(function (n) { return '<p class="small muted mt-3">' + esc(n) + '</p>'; }).join('') +
       (goal === 'muscle_fatloss' ? '<p class="small mt-3">Losing fat comes mostly from eating in a small calorie deficit with plenty of protein. Train for muscle with this, and <a href="/nutrition.html">Totality Nutrition</a> sets your numbers.</p>' : '') +
       '<p class="small mt-3">You get every version, so you can change your days or level later without paying again.</p>' +
+      '<p class="mt-3"><span class="dl3"><b>3</b>downloads per purchase</span></p>' +
       '<div class="btn-row mt-4"><a class="btn btn--training" href="' + esc(p.l) + '" rel="noopener">Buy for ' + PRICE + '</a>' +
       '<a class="btn btn--ghost" href="/programmes/' + k + '.html">Learn more</a></div>' +
       (alt.length ? '<p class="small mt-4">Also worth a look: ' + alt.map(function (a) { return '<a href="/programmes/' + a + '.html">' + esc(P[a].n) + '</a>'; }).join(' or ') + '</p>' : '');

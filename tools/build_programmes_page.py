@@ -67,8 +67,12 @@ FAQ = [
      "Beginner if you're new to lifting or coming back after a long break. Intermediate if you've trained consistently "
      "for about 6 months to 2 years. Advanced after that. You get all three, so you can move up without paying again."),
     ("How do I get my programme?",
-     "Pay with Stripe and you come straight back to your download button. We also email you a link that works for 7 "
-     "days. It's a zip with a PDF and a spreadsheet for every version."),
+     "Pay with Stripe and you come straight back to your download button. We also email you a link to the same page. "
+     "It's a zip with a PDF and a spreadsheet for every version."),
+    ("How many times can I download it?",
+     "3 times per purchase. Each download uses one, and your download page shows how many you have left, so save the "
+     "zip to your phone or computer the first time. Your copy has your email and order number on every page and is "
+     "for your use only. If you run out, email admintotality@gmail.com from the email you paid with."),
     ("How long does each one run?",
      "Most run 8 weeks at Beginner and Advanced and 10 at Intermediate. Advanced Powerlifting, Olympic Lifting, "
      "Strongman, Street Lifting and Strength, and Gymnastics and Calisthenics from Intermediate, run 12 weeks, as they "
@@ -80,8 +84,8 @@ FAQ = [
     ("Will the spreadsheets work on my phone?",
      "Yes. They open in Excel, Google Sheets and Numbers. On an iPhone, open the zip in the Files app first."),
     ("I lost my download link",
-     "Reply to the email we sent you, or write to admintotality@gmail.com from the email you paid with, and we'll "
-     "send a new one."),
+     "Use the link in the email we sent you: it opens your download page while you have downloads left. Otherwise "
+     "write to admintotality@gmail.com from the email you paid with."),
     ("Can I get a refund?",
      "The download is yours as soon as you pay, so purchases are generally non-refundable. If a file doesn't work or "
      "you were charged twice, email admintotality@gmail.com and we'll fix it or refund you. Nothing here limits your "
@@ -167,6 +171,12 @@ main .section .prog h3 a:hover {{ color: var(--accent-ink) !important; }}
 .prog-buy {{ display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); flex-wrap: wrap; }}
 .prog-price {{ font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }}
 .prog-btns {{ display: flex; gap: 8px; }}
+/* ADDED (29 Nov 2026, Taj: "Make sure people know very visibly they get 3 downloads") */
+.dl3 {{ display: inline-flex; align-items: center; gap: 8px; background: var(--accent-tint); color: var(--accent-ink); border: 1.5px solid var(--accent); border-radius: 999px; padding: 6px 14px 6px 8px; font-weight: 700; font-size: var(--fs-sm); line-height: 1.3; max-width: 100%; }}
+.dl3 b {{ display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.95rem; }}
+.dl3-wrap {{ display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: var(--s-4); }}
+.dl3-wrap .small {{ margin: 0; }}
+.prog-dl {{ display: block; font-size: var(--fs-xs); font-weight: 700; color: var(--accent-ink); }}
 .pg-app {{ display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-6); align-items: center; }}
 .pg-app > * {{ min-width: 0; }}
 .pg-app img {{ display: block; width: 100%; max-width: 260px; height: auto; margin-inline: auto; border-radius: 20px; box-shadow: var(--shadow-lg); }}
@@ -237,6 +247,10 @@ KIT_CHIPS = [("all", "Anywhere"), ("gym", "Gym"), ("dumbbells", "Dumbbells"), ("
 DAY_CHIPS = [("all", "Any")] + [(str(d), str(d)) for d in range(2, 7)]
 
 
+DL3 = ('<div class="dl3-wrap"><span class="dl3"><b>3</b>downloads per purchase</span>'
+       '<span class="small muted">Save the zip the first time. Your copy has your email on every page, for your use only.</span></div>')
+
+
 def card(i):
     k = i["key"]
     lo, hi = minutes_range(k)
@@ -247,7 +261,7 @@ def card(i):
         <p>{e(i['blurb'])}</p>
         <p class="card-meta">{days_text(days)} · {lo} to {hi} min a workout</p>
         <div class="card-foot prog-buy">
-          <span class="prog-price">{e(PRICE)}</span>
+          <span><span class="prog-price">{e(PRICE)}</span><span class="prog-dl">3 downloads</span></span>
           <span class="prog-btns"><a class="btn btn--ghost btn--sm" href="{page_url(i)}">Learn more</a><a class="btn btn--training btn--sm" href="{e(i['link'])}" rel="noopener" aria-label="Buy {e(i['name'])} for {e(PRICE)}">Buy</a></span>
         </div>
       </article>"""
@@ -396,6 +410,7 @@ PICKER_JS = r"""
       notes.map(function (n) { return '<p class="small muted mt-3">' + esc(n) + '</p>'; }).join('') +
       (goal === 'muscle_fatloss' ? '<p class="small mt-3">Losing fat comes mostly from eating in a small calorie deficit with plenty of protein. Train for muscle with this, and <a href="/nutrition.html">Totality Nutrition</a> sets your numbers.</p>' : '') +
       '<p class="small mt-3">You get every version, so you can change your days or level later without paying again.</p>' +
+      '<p class="mt-3"><span class="dl3"><b>3</b>downloads per purchase</span></p>' +
       '<div class="btn-row mt-4"><a class="btn btn--training" href="' + esc(p.l) + '" rel="noopener">Buy for ' + PRICE + '</a>' +
       '<a class="btn btn--ghost" href="/programmes/' + k + '.html">Learn more</a></div>' +
       (alt.length ? '<p class="small mt-4">Also worth a look: ' + alt.map(function (a) { return '<a href="/programmes/' + a + '.html">' + esc(P[a].n) + '</a>'; }).join(' or ') + '</p>' : '');
@@ -429,6 +444,7 @@ def shop_page():
       <p class="kicker">Training programmes</p>
       <h1>Know exactly what to lift, every session</h1>
       <p class="lead">{len(ITEMS)} programmes for muscle, strength, fat loss and sport. Buy one and you get every version of it, 2 to 6 days a week, Beginner to Advanced, as a PDF to follow and a spreadsheet to log your lifts. {e(PRICE)}, paid once.</p>
+      {DL3}
       <ul class="pg-facts">
         <li>Gym, home or no equipment</li>
         <li>8 to 12 weeks</li>
@@ -483,6 +499,7 @@ def shop_page():
     <div class="section-head">
       <h2>Every programme</h2>
       <p class="section-sub">{e(PRICE)} each, with every version from Beginner to Advanced. Tap Learn more to see how the week runs.</p>
+      {DL3}
     </div>
     <div class="pf" role="group" aria-label="Filter programmes">
       <div class="pf-row"><span>Goal<small>Pick one or more</small></span><div class="chips">{chips("goal", GOAL_CHIPS)}</div></div>
@@ -756,6 +773,7 @@ def detail_page(i):
         <a class="btn btn--training btn--lg" href="{e(i['link'])}" rel="noopener">Buy {e(i['name'])}</a>
       </div>
       <p class="small muted mt-3">Every version included. Pay once, download straight away.</p>
+      {DL3}
     </div>
     <figure class="pg-shot">
       <img class="pg-back" src="{img}-cover.webp" alt="Cover of the {e(i['name'])} PDF" width="1287" height="909">
@@ -840,6 +858,7 @@ def detail_page(i):
     <div>
       <h2>Start {e(i['name'])} today</h2>
       <p class="section-sub">{e(PRICE)}, paid once. You come straight back to your download, and we email you a link too.</p>
+      {DL3}
       <div class="btn-row mt-5">
         <a class="btn btn--training btn--lg" href="{e(i['link'])}" rel="noopener">Buy {e(i['name'])}</a>
         <a class="btn btn--ghost" href="/get-training.html">Or follow it in the app</a>
