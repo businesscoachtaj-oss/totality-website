@@ -59,10 +59,10 @@ def ours(ids, period):
     return round(total, 2), ' plus '.join(names)
 
 
-def rows_for(slug):
+def rows_for(slug, key='rows'):
     page = DATA['pages'][slug]
     out = []
-    for r in page['rows']:
+    for r in page.get(key, []):
         period = r.get('period', 'month')
         them_aud = round(r['them'] * AUD_PER_USD, 2) if page['currency'] == 'USD' else r['them']
         our_price, our_desc = ours(r['ours'], period)
@@ -70,12 +70,14 @@ def rows_for(slug):
         yearly = diff if period == 'year' else round(diff * 12, 2)
         out.append(dict(r, period=period, them_aud=them_aud, ours_price=our_price,
                         ours_desc=r.get('ours_desc', our_desc), diff=diff, yearly=yearly,
-                        addon=bool(r.get('ours_desc'))))
+                        addon=key == 'addons'))
     return out
 
 
 def them_cell(page, r):
     per = 'a year' if r['period'] == 'year' else 'a month'
+    if r['them'] == 0:
+        return f"<strong>Included</strong><br><span class=\"small muted\">{html.escape(r['them_desc'])}</span>"
     if page['currency'] == 'USD':
         sign = '$' if page.get('currency_note') else 'US$'
         main = f"{sign}{usd(r['them'])} {per} <strong>({money(r['them_aud'])})</strong>"
@@ -89,6 +91,8 @@ def save_cell(page, r):
     if r['diff'] > 0:
         extra = '' if r['period'] == 'year' else f"<br><span class=\"small muted\">{money(r['yearly'])} a year</span>"
         return f"<strong class=\"save\">{money(r['diff'])} {per}</strong>{extra}"
+    if r['diff'] < 0 and r['them'] == 0:
+        return f"Included with {html.escape(page['name'])}"
     if r['diff'] < 0:
         return f"{html.escape(page['name'])} costs {money(-r['diff'])} {per} less"
     return 'Same price'
@@ -97,7 +101,8 @@ def save_cell(page, r):
 def summary(page, rows):
     name = page['name']
     if page.get('summary'):
-        by = {r['label']: r for r in rows}
+        slug = next(k for k, v in DATA['pages'].items() if v is page)
+        by = {r['label']: r for r in rows + rows_for(slug, 'addons') + rows_for(slug, 'gym_rows')}
         return re.sub(r'\{([ym]):([^}]+)\}',
                       lambda m: money(abs(by[m.group(2)]['yearly' if m.group(1) == 'y' else 'diff'])), page['summary'])
     best = max((r for r in rows if r['diff'] > 0), key=lambda r: r['yearly'], default=None)
@@ -113,7 +118,7 @@ def summary(page, rows):
 
 def headline(slug):
     rows = rows_for(slug)
-    best = max((r for r in rows if r['diff'] > 0 and not r['addon']), key=lambda r: r['yearly'], default=None)
+    best = max((r for r in rows if r['diff'] > 0), key=lambda r: r['yearly'], default=None)
     return best['yearly'] if best else None
 
 
@@ -137,23 +142,22 @@ def section(slug):
     if s:
         out.append(f'    <p class="lead">{s}</p>')
     if rows:
-        out += ['    <div class="table-wrap mt-4">', '      <table class="table cmp-table save-table">',
-                f'        <caption class="visually-hidden">Monthly cost of {html.escape(page["name"])} and {ours_name} in Australian dollars</caption>',
-                f'        <thead><tr><th scope="col">&nbsp;</th><th scope="col">{html.escape(page["name"])}</th><th scope="col">{ours_name}</th><th scope="col">You save</th></tr></thead>',
-                '        <tbody>']
-        for r in rows:
-            per = 'a year' if r['period'] == 'year' else 'a month'
-            them, us = html.escape(page['name'], quote=True), html.escape(ours_name, quote=True)
-            out.append(f"          <tr><th scope=\"row\">{html.escape(r['label'])}</th><td data-label=\"{them}\">{them_cell(page, r)}</td>"
-                       f"<td data-label=\"{us}\"><strong>{money(r['ours_price'])}</strong> {per}<br><span class=\"small muted\">{html.escape(r['ours_desc'])}</span></td>"
-                       f"<td data-label=\"You save\">{save_cell(page, r)}</td></tr>")
-        out += ['        </tbody>', '      </table>', '    </div>']
+        out += table(page, rows, ours_name, 'Monthly cost of')
     note = page['basis']
     if page['currency'] == 'USD':
         note += (f" {html.escape(page.get('currency_note', ''))} US dollars converted at the Reserve Bank of Australia rate on "
                  f"{DATA['rate']['date']} (US$1 = A${AUD_PER_USD:.4f}).").replace('  ', ' ')
     note += f" Prices checked {DATA['checked']}."
     out.append(f'    <p class="small muted mt-4">{note}</p>')
+    gyms = rows_for(slug, 'gym_rows')
+    if gyms:
+        out.append('    <h3 class="mt-5">Gyms and studios</h3>')
+        out += table(page, gyms, ours_name, 'Gym plan prices of')
+        out.append(f'    <p class="small muted mt-4">{html.escape(page.get("gym_note", ""))}</p>')
+    adds = rows_for(slug, 'addons')
+    if adds:
+        out.append('    <h3 class="mt-5">Add-ons compared</h3>')
+        out += table(page, adds, ours_name, 'Add-on prices of')
     ex = extras(slug, page)
     if ex:
         out += [f'    <h3 class="mt-5">{"What you get with" if nut else "Included with"} {ours_name}</h3>', '    <ul class="ticks ticks--orange">']
@@ -161,6 +165,21 @@ def section(slug):
         out.append('    </ul>')
     out += ['  </div>', '</section>', '<!-- savings:end -->']
     return '\n'.join(out)
+
+
+def table(page, rows, ours_name, cap):
+    out = ['    <div class="table-wrap mt-4">', '      <table class="table cmp-table save-table">',
+           f'        <caption class="visually-hidden">{cap} {html.escape(page["name"])} and {ours_name} in Australian dollars</caption>',
+           f'        <thead><tr><th scope="col">&nbsp;</th><th scope="col">{html.escape(page["name"])}</th><th scope="col">{ours_name}</th><th scope="col">You save</th></tr></thead>',
+           '        <tbody>']
+    for r in rows:
+        per = 'a year' if r['period'] == 'year' else 'a month'
+        them, us = html.escape(page['name'], quote=True), html.escape(ours_name, quote=True)
+        out.append(f"          <tr><th scope=\"row\">{html.escape(r['label'])}</th><td data-label=\"{them}\">{them_cell(page, r)}</td>"
+                   f"<td data-label=\"{us}\"><strong>{money(r['ours_price'])}</strong> {per}<br><span class=\"small muted\">{html.escape(r['ours_desc'])}</span></td>"
+                   f"<td data-label=\"You save\">{save_cell(page, r)}</td></tr>")
+    out += ['        </tbody>', '      </table>', '    </div>']
+    return out
 
 
 # The lookahead stops a shorter number matching inside an already converted one ("US$19.90 (A$...").
