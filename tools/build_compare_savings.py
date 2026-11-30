@@ -64,7 +64,11 @@ def rows_for(slug, key='rows'):
     out = []
     for r in page.get(key, []):
         period = r.get('period', 'month')
-        them_aud = round(r['them'] * AUD_PER_USD, 2) if page['currency'] == 'USD' else r['them']
+        if r.get('parts'):  # a coaching app plus gym software, each in its own currency
+            r = dict(r, them=round(sum(a * (AUD_PER_USD if c == 'USD' else 1) for _, a, c in r['parts']), 2))
+            them_aud = r['them']
+        else:
+            them_aud = round(r['them'] * AUD_PER_USD, 2) if page['currency'] == 'USD' else r['them']
         our_price, our_desc = ours(r['ours'], period)
         diff = round(them_aud - our_price, 2)
         yearly = diff if period == 'year' else round(diff * 12, 2)
@@ -76,6 +80,9 @@ def rows_for(slug, key='rows'):
 
 def them_cell(page, r):
     per = 'a year' if r['period'] == 'year' else 'a month'
+    if r.get('parts'):
+        bits = ' plus '.join(f"{n} {'US$' if c == 'USD' else 'A$'}{usd(a)}" for n, a, c in r['parts'])
+        return f"<strong>{money(r['them_aud'])}</strong> {per}<br><span class=\"small muted\">{html.escape(bits)}</span>"
     if r['them'] == 0:
         return f"<strong>Included</strong><br><span class=\"small muted\">{html.escape(r['them_desc'])}</span>"
     if page['currency'] == 'USD':
@@ -102,7 +109,7 @@ def summary(page, rows):
     name = page['name']
     if page.get('summary'):
         slug = next(k for k, v in DATA['pages'].items() if v is page)
-        by = {r['label']: r for r in rows + rows_for(slug, 'addons') + rows_for(slug, 'gym_rows')}
+        by = {r['label']: r for r in rows + rows_for(slug, 'addons') + rows_for(slug, 'gym_rows') + rows_for(slug, 'stack_rows')}
         return re.sub(r'\{([ym]):([^}]+)\}',
                       lambda m: money(abs(by[m.group(2)]['yearly' if m.group(1) == 'y' else 'diff'])), page['summary'])
     best = max((r for r in rows if r['diff'] > 0), key=lambda r: r['yearly'], default=None)
@@ -119,6 +126,8 @@ def summary(page, rows):
 def headline(slug):
     rows = rows_for(slug)
     best = max((r for r in rows if r['diff'] > 0), key=lambda r: r['yearly'], default=None)
+    if not best:  # gym software pages: the saving is running coaching and the gym in one app
+        best = max((r for r in rows_for(slug, 'stack_rows') if r['diff'] > 0), key=lambda r: r['yearly'], default=None)
     return best['yearly'] if best else None
 
 
@@ -154,6 +163,11 @@ def section(slug):
         out.append('    <h3 class="mt-5">Gyms and studios</h3>')
         out += table(page, gyms, ours_name, 'Gym plan prices of')
         out.append(f'    <p class="small muted mt-4">{html.escape(page.get("gym_note", ""))}</p>')
+    stacks = rows_for(slug, 'stack_rows')
+    if stacks:
+        out.append('    <h3 class="mt-5">Running a gym on a coaching app plus gym software</h3>')
+        out += table(page, stacks, ours_name, 'Coaching app plus gym software against')
+        out.append(f'    <p class="small muted mt-4">{html.escape(page.get("stack_note", ""))} US dollars converted at the Reserve Bank of Australia rate on {DATA["rate"]["date"]}.</p>')
     adds = rows_for(slug, 'addons')
     if adds:
         out.append('    <h3 class="mt-5">Add-ons compared</h3>')

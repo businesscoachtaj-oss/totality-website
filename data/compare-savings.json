@@ -105,7 +105,67 @@
         }
       ],
       "gym_note": "Gym plans, billed monthly. Trainerize Studio Plus includes its add-ons, including a custom branded app. Totality Studio covers up to 500 clients and Club up to 1,500, with unlimited trainers and payments included; your gym's own store app is A$99.99 a month on Studio and Club.",
-      "summary": "Switching from Trainerize saves a PT up to <strong>{y:100 clients} a year</strong> (100 clients). A gym with up to 500 clients saves {y:Gym, up to 500 clients} a year on Totality Studio. At 1,000 clients, Trainerize Studio Plus costs less than Totality Club."
+      "summary": "Switching from Trainerize saves a PT up to <strong>{y:100 clients} a year</strong> (100 clients). A gym with up to 500 clients saves {y:Gym, up to 500 clients} a year on Totality Studio. At 1,000 clients, Trainerize Studio Plus costs less than Totality Club. Running a gym on Trainerize plus gym software like Gymdesk? Totality Studio saves up to {y:Trainerize plus Gymdesk} a year.",
+      "stack_rows": [
+        {
+          "label": "Trainerize plus Mindbody",
+          "parts": [
+            [
+              "Trainerize Pro 200",
+              250,
+              "USD"
+            ],
+            [
+              "Mindbody Starter",
+              79,
+              "USD"
+            ]
+          ],
+          "them_desc": "Trainerize Pro 200 and Mindbody Starter",
+          "ours": [
+            "studio"
+          ]
+        },
+        {
+          "label": "Trainerize plus Gymdesk",
+          "parts": [
+            [
+              "Trainerize Pro 200",
+              250,
+              "USD"
+            ],
+            [
+              "Gymdesk Large (250 members)",
+              200,
+              "USD"
+            ]
+          ],
+          "them_desc": "Trainerize Pro 200 and Gymdesk Large (250 members)",
+          "ours": [
+            "studio"
+          ]
+        },
+        {
+          "label": "Trainerize plus GymMaster",
+          "parts": [
+            [
+              "Trainerize Pro 200",
+              250,
+              "USD"
+            ],
+            [
+              "GymMaster Advanced (400 members)",
+              179,
+              "AUD"
+            ]
+          ],
+          "them_desc": "Trainerize Pro 200 and GymMaster Advanced (400 members)",
+          "ours": [
+            "studio"
+          ]
+        }
+      ],
+      "stack_note": "A gym of about 200 clients and members running a coaching app and gym software side by side, both billed monthly, against Totality Studio (up to 500 clients, unlimited trainers, member billing, classes and payments in one app). Mindbody's Starter price is its North America and Asia price; its Australian price is by quote. GymMaster's prices exclude tax."
     },
     "truecoach": {
       "name": "TrueCoach",
@@ -400,7 +460,67 @@
         }
       ],
       "gym_note": "Gym plans, billed monthly, treated as US dollars. Totality Studio covers up to 500 clients with unlimited trainers and payments included.",
-      "summary": "Switching from Everfit saves a PT up to <strong>{y:200 clients} a year</strong> (200 clients). A gym with 300 to 500 clients saves up to {y:Gym, up to 500 clients} a year on Totality Studio. Up to 200 clients, Everfit Studio costs less."
+      "summary": "Switching from Everfit saves a PT up to <strong>{y:200 clients} a year</strong> (200 clients). A gym with 300 to 500 clients saves up to {y:Gym, up to 500 clients} a year on Totality Studio. Up to 200 clients, Everfit Studio costs less. Running a gym on Everfit plus gym software like Gymdesk? Totality Studio saves up to {y:Everfit plus Gymdesk} a year.",
+      "stack_rows": [
+        {
+          "label": "Everfit plus Mindbody",
+          "parts": [
+            [
+              "Everfit Studio 200",
+              249,
+              "USD"
+            ],
+            [
+              "Mindbody Starter",
+              79,
+              "USD"
+            ]
+          ],
+          "them_desc": "Everfit Studio 200 and Mindbody Starter",
+          "ours": [
+            "studio"
+          ]
+        },
+        {
+          "label": "Everfit plus Gymdesk",
+          "parts": [
+            [
+              "Everfit Studio 200",
+              249,
+              "USD"
+            ],
+            [
+              "Gymdesk Large (250 members)",
+              200,
+              "USD"
+            ]
+          ],
+          "them_desc": "Everfit Studio 200 and Gymdesk Large (250 members)",
+          "ours": [
+            "studio"
+          ]
+        },
+        {
+          "label": "Everfit plus GymMaster",
+          "parts": [
+            [
+              "Everfit Studio 200",
+              249,
+              "USD"
+            ],
+            [
+              "GymMaster Advanced (400 members)",
+              179,
+              "AUD"
+            ]
+          ],
+          "them_desc": "Everfit Studio 200 and GymMaster Advanced (400 members)",
+          "ours": [
+            "studio"
+          ]
+        }
+      ],
+      "stack_note": "A gym of about 200 clients and members running a coaching app and gym software side by side, both billed monthly, against Totality Studio (up to 500 clients, unlimited trainers, member billing, classes and payments in one app). Mindbody's Starter price is its North America and Asia price; its Australian price is by quote. GymMaster's prices exclude tax."
     },
     "gymdesk": {
       "name": "Gymdesk",
@@ -431,7 +551,7 @@
         "Prices in Australian dollars, so what you pay doesn't move with the exchange rate."
       ],
       "heading": "Gymdesk and Totality in Australian dollars",
-      "summary": "For gym software on its own, Gymdesk costs less than Totality Studio up to 250 members. Your gym's own app costs <strong>{y:Your gym's own app} a year less</strong> with Totality, and Studio adds PT coaching, unlimited trainers and room for up to 500 clients.",
+      "summary": "For gym software on its own, Gymdesk costs less than Totality Studio up to 250 members. Run Gymdesk alongside a coaching app like Trainerize and Totality Studio saves you up to <strong>{y:Trainerize plus Gymdesk} a year</strong>. Your gym's own app costs {y:Your gym's own app} a year less with Totality.",
       "addons": [
         {
           "label": "Your gym's own app",
@@ -442,7 +562,48 @@
           ],
           "ours_desc": "Store app add-on on Studio"
         }
-      ]
+      ],
+      "stack_rows": [
+        {
+          "label": "Trainerize plus Gymdesk",
+          "parts": [
+            [
+              "Trainerize Pro 200",
+              250,
+              "USD"
+            ],
+            [
+              "Gymdesk Large (250 members)",
+              200,
+              "USD"
+            ]
+          ],
+          "them_desc": "Trainerize Pro 200 and Gymdesk Large (250 members)",
+          "ours": [
+            "studio"
+          ]
+        },
+        {
+          "label": "Everfit plus Gymdesk",
+          "parts": [
+            [
+              "Everfit Studio 200",
+              249,
+              "USD"
+            ],
+            [
+              "Gymdesk Large (250 members)",
+              200,
+              "USD"
+            ]
+          ],
+          "them_desc": "Everfit Studio 200 and Gymdesk Large (250 members)",
+          "ours": [
+            "studio"
+          ]
+        }
+      ],
+      "stack_note": "A gym of about 200 clients and members running a coaching app and gym software side by side, both billed monthly, against Totality Studio (up to 500 clients, unlimited trainers, member billing, classes and payments in one app). Mindbody's Starter price is its North America and Asia price; its Australian price is by quote. GymMaster's prices exclude tax."
     },
     "gymmaster": {
       "name": "GymMaster",
@@ -481,7 +642,7 @@
         "Unlimited trainers, payroll summary, compliance hub, leads CRM, reports and a bookkeeping pack for your accountant."
       ],
       "heading": "GymMaster and Totality in Australian dollars",
-      "summary": "For gym software on its own, GymMaster costs less than Totality. Your gym's own app costs <strong>{y:Your gym's own app} a year less</strong> with Totality, with no A$600 setup fee, and Totality adds PT coaching and Tali AI in the same app.",
+      "summary": "For gym software on its own, GymMaster costs less than Totality. Run GymMaster alongside a coaching app like Trainerize and Totality Studio saves you up to <strong>{y:Trainerize plus GymMaster} a year</strong>. Your gym's own app costs {y:Your gym's own app} a year less with Totality, with no A$600 setup fee.",
       "addons": [
         {
           "label": "Your gym's own app",
@@ -492,7 +653,48 @@
           ],
           "ours_desc": "Store app add-on on Studio and Club"
         }
-      ]
+      ],
+      "stack_rows": [
+        {
+          "label": "Trainerize plus GymMaster",
+          "parts": [
+            [
+              "Trainerize Pro 200",
+              250,
+              "USD"
+            ],
+            [
+              "GymMaster Advanced (400 members)",
+              179,
+              "AUD"
+            ]
+          ],
+          "them_desc": "Trainerize Pro 200 and GymMaster Advanced (400 members)",
+          "ours": [
+            "studio"
+          ]
+        },
+        {
+          "label": "Everfit plus GymMaster",
+          "parts": [
+            [
+              "Everfit Studio 200",
+              249,
+              "USD"
+            ],
+            [
+              "GymMaster Advanced (400 members)",
+              179,
+              "AUD"
+            ]
+          ],
+          "them_desc": "Everfit Studio 200 and GymMaster Advanced (400 members)",
+          "ours": [
+            "studio"
+          ]
+        }
+      ],
+      "stack_note": "A gym of about 200 clients and members running a coaching app and gym software side by side, both billed monthly, against Totality Studio (up to 500 clients, unlimited trainers, member billing, classes and payments in one app). Mindbody's Starter price is its North America and Asia price; its Australian price is by quote. GymMaster's prices exclude tax."
     },
     "mindbody": {
       "name": "Mindbody",
@@ -515,7 +717,48 @@
         "Unlimited trainers, payroll summary, compliance hub, leads CRM, reports and a bookkeeping pack for your accountant."
       ],
       "heading": "Mindbody and Totality in Australian dollars",
-      "summary": "Mindbody's Starter plan costs less than Totality Studio. Mindbody doesn't publish its Australian prices or its other plans, so you'd need a quote from them to compare those."
+      "summary": "Mindbody's Starter plan costs less than Totality Studio on its own. Run Mindbody alongside a coaching app like Trainerize and Totality Studio saves you up to <strong>{y:Trainerize plus Mindbody} a year</strong>, with coaching and gym management in one app. Mindbody's other plans and Australian prices are by quote.",
+      "stack_rows": [
+        {
+          "label": "Trainerize plus Mindbody",
+          "parts": [
+            [
+              "Trainerize Pro 200",
+              250,
+              "USD"
+            ],
+            [
+              "Mindbody Starter",
+              79,
+              "USD"
+            ]
+          ],
+          "them_desc": "Trainerize Pro 200 and Mindbody Starter",
+          "ours": [
+            "studio"
+          ]
+        },
+        {
+          "label": "Everfit plus Mindbody",
+          "parts": [
+            [
+              "Everfit Studio 200",
+              249,
+              "USD"
+            ],
+            [
+              "Mindbody Starter",
+              79,
+              "USD"
+            ]
+          ],
+          "them_desc": "Everfit Studio 200 and Mindbody Starter",
+          "ours": [
+            "studio"
+          ]
+        }
+      ],
+      "stack_note": "A gym of about 200 clients and members running a coaching app and gym software side by side, both billed monthly, against Totality Studio (up to 500 clients, unlimited trainers, member billing, classes and payments in one app). Mindbody's Starter price is its North America and Asia price; its Australian price is by quote. GymMaster's prices exclude tax."
     },
     "myfitnesspal": {
       "name": "MyFitnessPal",
