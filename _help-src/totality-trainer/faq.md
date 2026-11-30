@@ -85,7 +85,7 @@ No. You book PT sessions. At a gym, clients can book classes.
 A session booked when the client had no credit. Cash it off once they have one. See [Credits](credits.html).
 
 ?? How do I take payments?
-With the POS add-on (A$9.99 a month on a Solo plan) and Stripe payouts set up. See [Getting paid](getting-paid.html).
+With the POS add-on (A$5.99 a month on a Solo plan) and Stripe payouts set up. See [Getting paid](getting-paid.html).
 
 ?? What fees are there?
 A 1.25% platform fee on payments your clients make in the app: PT packages, one-off charges, payment links and shop sales. It is taken from your payout and never added to what your client pays. Stripe's own card fee (1.65% + 30c for Australian cards) also comes out of your payout.

@@ -778,7 +778,7 @@ window.TOTALITY_PLANS = {
     {
       "id": "pos",
       "name": "POS add-on",
-      "price": "A$9.99",
+      "price": "A$5.99",
       "period": "month",
       "for": "Solo plans",
       "description": "Marketplace, client payments and the bookkeeping pack, through your own Stripe account. Included on Studio, Club and Enterprise.",
@@ -807,7 +807,7 @@ window.TOTALITY_PLANS = {
     {
       "id": "pos_ai_bundle",
       "name": "POS + AI bundle",
-      "price": "A$16.99",
+      "price": "A$12.99",
       "period": "month",
       "for": "Solo plans",
       "credits": 1000,
@@ -835,7 +835,7 @@ window.TOTALITY_PLANS = {
     {
       "id": "pos_ai_branding_bundle",
       "name": "POS + Tali + Branding (Solo)",
-      "price": "A$19.99",
+      "price": "A$15.99",
       "period": "month",
       "for": "Solo plans",
       "credits": 1000,
@@ -1117,9 +1117,18 @@ window.TOTALITY_PLANS = {
   },
   "extraLocation": {
     "note": "Half the plan it copies (27 Nov 2026). Each extra location gets the plan's full limits.",
-    "studio": { "monthly": "A$194.99", "yearly": "A$1,988.90" },
-    "club": { "monthly": "A$324.99", "yearly": "A$3,314.90" },
-    "enterprise": { "monthly": "A$499.99", "yearly": "A$5,099.90" },
+    "studio": {
+      "monthly": "A$194.99",
+      "yearly": "A$1,988.90"
+    },
+    "club": {
+      "monthly": "A$324.99",
+      "yearly": "A$3,314.90"
+    },
+    "enterprise": {
+      "monthly": "A$499.99",
+      "yearly": "A$5,099.90"
+    },
     "max": 20,
     "for": "Studio, Club and Enterprise"
   }

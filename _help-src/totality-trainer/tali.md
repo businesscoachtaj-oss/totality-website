@@ -44,7 +44,7 @@ Each plan comes with a monthly allowance that resets each month.
 ## The Tali AI add-on
 
 [[Paid]]
-Need more? The **Tali AI add-on** adds **1,000 credits a month** for **A$9.99/mo** on any Solo plan. Get it from **Settings > Tali AI** (**Add Tali: +1,000 credits a month**) or **Manage Subscription**. It also comes in the **POS + AI bundle** (A$16.99/mo) and **POS + Tali + Branding** (A$19.99/mo). See [Plans and prices](plans.html#add-ons).
+Need more? The **Tali AI add-on** adds **1,000 credits a month** for **A$9.99/mo** on any Solo plan. Get it from **Settings > Tali AI** (**Add Tali: +1,000 credits a month**) or **Manage Subscription**. It also comes in the **POS + AI bundle** (A$12.99/mo) and **POS + Tali + Branding** (A$15.99/mo). See [Plans and prices](plans.html#add-ons).
 
 ## Trainers at a gym
 

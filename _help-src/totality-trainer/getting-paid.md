@@ -10,12 +10,12 @@ Totality can take payments from your clients: one-off payment links, cards on fi
 [[POS]]
 Payments go through **Stripe** into your own bank account. You need two things:
 
-1. **The POS add-on** (A$9.99 a month, or in a bundle). It needs a Solo plan.
+1. **The POS add-on** (A$5.99 a month, or in a bundle). It needs a Solo plan.
 2. **Trainer Payouts** set up, which connects your bank through Stripe Connect.
 
 !steps
 1. Go to **Settings > Manage Subscription** (or **Settings > Stripe Payouts**).
-2. On the **POS add-on** card, tap **Add POS, $9.99/mo** and pay in Stripe.
+2. On the **POS add-on** card, tap **Add POS, $5.99/mo** and pay in Stripe.
 3. Back in Totality, scroll to **Trainer Payouts** and tap **Set Up Payouts**.
 4. Stripe asks for your business details, ID and bank account. Finish every step.
 5. While Stripe checks your details the status reads **Verification in progress** ("This usually takes 1-2 business days"). Then it reads **Payouts active**.
