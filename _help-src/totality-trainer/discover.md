@@ -39,7 +39,7 @@ Tap **Add a price** for each thing you sell. Give it a **Price name** (for examp
 
 People can pay for your intro offer and your services on your listing. The money goes to your own Stripe account, the same one you use in Totality.
 
-Card payments need the **POS add-on** (A$9.99 a month) and your Stripe account. Tap the button in **CARD PAYMENTS** and Totality switches the add-on on, then you connect Stripe. If you already take payments in Totality, it uses the same account. See [Getting paid](getting-paid.html).
+Card payments need the **POS add-on** (A$5.99 a month) and your Stripe account. Tap the button in **CARD PAYMENTS** and Totality switches the add-on on, then you connect Stripe. If you already take payments in Totality, it uses the same account. See [Getting paid](getting-paid.html).
 
 Totality's fee is 1.25% plus Stripe's fee (1.65% + 30c for cards, or 1% + 30c up to A$3.50 for bank payments) on each payment. Payments made on your listing show under **PAYMENTS** in the same screen, where you can tap **Refund** on one.
 

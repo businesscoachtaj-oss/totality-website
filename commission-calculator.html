@@ -524,7 +524,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
     <div class="field" id="pos-field">
       <label class="check-row" for="pos">
         <input type="checkbox" id="pos" checked />
-        <span>Add the POS add-on (<span id="pos-price">A$9.99</span>/month) so clients pay in the app. Solo plans need it to take payments; Studio, Club and Enterprise include it.</span>
+        <span>Add the POS add-on (<span id="pos-price">A$5.99</span>/month) so clients pay in the app. Solo plans need it to take payments; Studio, Club and Enterprise include it.</span>
       </label>
     </div>
   </div>
@@ -733,7 +733,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   const TIERS = (Array.isArray(DATA.tiers) && DATA.tiers.length ? DATA.tiers : FALLBACK_TIERS)
     .filter(t => typeof t.monthlyCents === 'number');
   const posAddon = (DATA.addons || []).find(a => a.id === 'pos');
-  const POS_PRICE = posAddon ? parseFloat(String(posAddon.price).replace(/[^0-9.]/g, '')) || 9.99 : 9.99;
+  const POS_PRICE = posAddon ? parseFloat(String(posAddon.price).replace(/[^0-9.]/g, '')) || 5.99 : 5.99;
   const PLATFORM_RATE = ((DATA.fees && (DATA.fees.platformFeePercent || DATA.fees.processingFeePercent)) || 1.25) / 100;
   const COMMISSION_CAP = 30;
 

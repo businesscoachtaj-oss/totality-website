@@ -62,11 +62,11 @@ Add-ons sit on top of a Solo plan. Add them from **Settings > Manage Subscriptio
 
 | Add-on | Price | What you get |
 |---|---|---|
-| POS add-on | A$9.99/mo | Take payments and sell products through your own Stripe account. See [Getting paid](getting-paid.html) |
+| POS add-on | A$5.99/mo | Take payments and sell products through your own Stripe account. See [Getting paid](getting-paid.html) |
 | Tali AI add-on | A$9.99/mo | +1,000 Tali credits a month on top of your plan |
-| POS + AI bundle | A$16.99/mo | Both of the above, A$2.99 less than buying both |
+| POS + AI bundle | A$12.99/mo | Both of the above, A$2.99 less than buying both |
 | Branding add-on | A$4.99/mo | Your logo, name and colour in the app, emails and push. See [Branding](branding.html) |
-| POS + Tali + Branding | A$19.99/mo | All three, A$4.98 less than buying each |
+| POS + Tali + Branding | A$15.99/mo | All three, A$4.98 less than buying each |
 
 A 1.25% platform fee applies to payments your clients make in the app: PT packages, one-off charges, payment links and shop sales. It comes out of your payout and is never added to what your client pays. It is not a cut of your coaching income. Stripe's own card fee (1.65% + 30c for Australian cards) also comes out of your payout.
 
