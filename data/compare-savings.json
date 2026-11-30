@@ -1,0 +1,494 @@
+{
+  "_comment": "Savings sections on the comparison pages (Taj, 1 Dec 2026: show actual prices in AUD and plainly how much people save switching, plus the extras they get). Built by tools/build_compare_savings.py. Competitor figures come only from their own pricing pages or Australian App Store listings, using the lowest figure they publish so savings are never overstated. Rows where they cost less stay in and say so. Totality figures are read from data/plans.json. ours: list of tier ids, addon ids or nutrition plan ids added together; ours_period year uses yearly prices.",
+  "checked": "1 Dec 2026",
+  "rate": {
+    "usd_per_aud": 0.6661,
+    "date": "27 Nov 2026",
+    "source": "https://www.rba.gov.au/statistics/frequency/exchange-rates.html"
+  },
+  "pages": {
+    "trainerize": {
+      "name": "Trainerize",
+      "currency": "USD",
+      "basis": "Both columns include taking card payments from clients: Trainerize's Stripe Integrated Payments add-on (US$10 a month) and Totality's POS add-on. Trainerize prices are before tax. Not taking payments in the app? Take A$5.99 off the Totality column.",
+      "rows": [
+        {
+          "label": "5 clients",
+          "them": 33,
+          "them_desc": "Pro 5 (US$23) plus payments (US$10)",
+          "ours": [
+            "solo_5",
+            "pos"
+          ]
+        },
+        {
+          "label": "50 clients",
+          "them": 145,
+          "them_desc": "Pro at 50 clients (US$135, per its FAQ) plus payments (US$10)",
+          "ours": [
+            "solo_50",
+            "pos"
+          ]
+        }
+      ],
+      "extras": [
+        "Client food logging with a full vitamin and mineral breakdown against Australian recommended intakes. At Trainerize, Advanced Nutrition Coaching is an add-on at US$20 (A$30.03) or US$45 (A$67.56) a month.",
+        "Tali AI credits every month on every Solo plan (50 on Solo 5, up to 600 on Solo 200) for replies, follow ups and programme drafts.",
+        "Programme builder, session logging, client check-ins, messaging, appointments and the auto-regulation engine on every Solo plan.",
+        "Prices in Australian dollars, so what you pay doesn't move with the exchange rate."
+      ]
+    },
+    "truecoach": {
+      "name": "TrueCoach",
+      "currency": "USD",
+      "basis": "TrueCoach includes automated payments on every plan, so the Totality column includes the POS add-on. TrueCoach is billed in US dollars. Not taking payments in the app? Take A$5.99 off the Totality column.",
+      "rows": [
+        {
+          "label": "5 clients",
+          "them": 26.34,
+          "them_desc": "Starter",
+          "ours": [
+            "solo_5",
+            "pos"
+          ]
+        },
+        {
+          "label": "20 clients",
+          "them": 57.99,
+          "them_desc": "Standard",
+          "ours": [
+            "solo_20",
+            "pos"
+          ]
+        },
+        {
+          "label": "50 clients",
+          "them": 136.99,
+          "them_desc": "Pro",
+          "ours": [
+            "solo_50",
+            "pos"
+          ]
+        }
+      ],
+      "extras": [
+        "Client food logging built in, with a full vitamin and mineral breakdown against Australian recommended intakes. TrueCoach tracks nutrition through MyFitnessPal.",
+        "Tali AI credits every month on every Solo plan (50 on Solo 5, up to 600 on Solo 200) for replies, follow ups and programme drafts.",
+        "Plans for 100 and 200 clients at set prices (Solo 100 and Solo 200). Above 50 clients TrueCoach asks you to email for pricing.",
+        "Prices in Australian dollars, so what you pay doesn't move with the exchange rate."
+      ]
+    },
+    "my-pt-hub": {
+      "name": "My PT Hub",
+      "currency": "USD",
+      "basis": "My PT Hub includes payments through Stripe on every paid plan, so the Totality column includes the POS add-on. Not taking payments in the app? Take A$5.99 off the Totality column.",
+      "rows": [
+        {
+          "label": "3 clients",
+          "them": 25,
+          "them_desc": "Starter",
+          "ours": [
+            "solo_5",
+            "pos"
+          ]
+        },
+        {
+          "label": "20 clients",
+          "them": 59,
+          "them_desc": "Premium, unlimited clients",
+          "ours": [
+            "solo_20",
+            "pos"
+          ]
+        },
+        {
+          "label": "30 clients",
+          "them": 59,
+          "them_desc": "Premium, unlimited clients",
+          "ours": [
+            "solo_30",
+            "pos"
+          ]
+        },
+        {
+          "label": "50 clients",
+          "them": 59,
+          "them_desc": "Premium, unlimited clients",
+          "ours": [
+            "solo_50",
+            "pos"
+          ]
+        },
+        {
+          "label": "Your own app in the App Store",
+          "them": 145,
+          "them_desc": "White label app add-on on Premium",
+          "ours": [
+            "store_app_solo"
+          ],
+          "ours_desc": "Store app add-on (Solo 30 and up)"
+        }
+      ],
+      "extras": [
+        "Your own app in the App Store and Google Play for A$49.99 a month on Solo 30 and up, with branding included. My PT Hub's white label app is US$145 (A$217.69) a month on Premium.",
+        "Tali AI credits every month on every Solo plan (50 on Solo 5, up to 600 on Solo 200) for replies, follow ups and programme drafts. My PT Hub's Check-Ins AI is a US$12 (A$18.01) a month add-on on Premium.",
+        "Client food logging with a full vitamin and mineral breakdown against Australian recommended intakes.",
+        "Prices in Australian dollars, so what you pay doesn't move with the exchange rate."
+      ],
+      "summary": "Up to 30 clients, switching from My PT Hub saves you up to <strong>{y:20 clients} a year</strong>. Above 30 clients, My PT Hub Premium costs less, because its clients are unlimited. Your own app in the App Store costs {y:Your own app in the App Store} a year less with Totality."
+    },
+    "pt-distinction": {
+      "name": "PT Distinction",
+      "currency": "USD",
+      "basis": "PT Distinction includes taking payments on every plan, so the Totality column includes the POS add-on. Each row uses PT Distinction's cheapest plan for that many clients, including its extra client fees. Not taking payments in the app? Take A$5.99 off the Totality column.",
+      "rows": [
+        {
+          "label": "5 clients",
+          "them": 31.9,
+          "them_desc": "Basic (US$19.90 for 3) plus 2 extra clients at US$6",
+          "ours": [
+            "solo_5",
+            "pos"
+          ]
+        },
+        {
+          "label": "20 clients",
+          "them": 59.9,
+          "them_desc": "Pro, 25 clients included",
+          "ours": [
+            "solo_20",
+            "pos"
+          ]
+        },
+        {
+          "label": "50 clients",
+          "them": 89.9,
+          "them_desc": "Master, 50 clients included",
+          "ours": [
+            "solo_50",
+            "pos"
+          ]
+        },
+        {
+          "label": "100 clients",
+          "them": 169.9,
+          "them_desc": "Master plus 50 extra clients at US$1.60",
+          "ours": [
+            "solo_100",
+            "pos"
+          ]
+        },
+        {
+          "label": "200 clients",
+          "them": 329.9,
+          "them_desc": "Master plus 150 extra clients at US$1.60",
+          "ours": [
+            "solo_200",
+            "pos"
+          ]
+        }
+      ],
+      "extras": [
+        "One set price for each client band, with no per client fees on top.",
+        "Client food logging with a full vitamin and mineral breakdown against Australian recommended intakes.",
+        "Tali AI credits every month on every Solo plan (50 on Solo 5, up to 600 on Solo 200) for replies, follow ups and programme drafts.",
+        "Prices in Australian dollars, so what you pay doesn't move with the exchange rate."
+      ]
+    },
+    "everfit": {
+      "name": "Everfit",
+      "currency": "USD",
+      "currency_note": "Everfit's pricing page shows prices with a $ sign and doesn't name the currency. We've treated them as US dollars.",
+      "basis": "Both columns include taking payments from clients: Everfit's Payments and Packages add-on (from $9 a month) and Totality's POS add-on. Everfit also has a free plan for up to 5 clients. Not taking payments in the app? Take A$5.99 off the Totality column.",
+      "rows": [
+        {
+          "label": "5 clients",
+          "them": 28,
+          "them_desc": "Pro 5 ($19) plus payments ($9)",
+          "ours": [
+            "solo_5",
+            "pos"
+          ]
+        },
+        {
+          "label": "10 clients",
+          "them": 38,
+          "them_desc": "Pro 10 ($29) plus payments ($9)",
+          "ours": [
+            "solo_10",
+            "pos"
+          ]
+        },
+        {
+          "label": "20 clients",
+          "them": 58,
+          "them_desc": "Pro 20 ($49) plus payments ($9)",
+          "ours": [
+            "solo_20",
+            "pos"
+          ]
+        },
+        {
+          "label": "50 clients",
+          "them": 104,
+          "them_desc": "Pro 50 ($95) plus payments ($9)",
+          "ours": [
+            "solo_50",
+            "pos"
+          ]
+        },
+        {
+          "label": "100 clients",
+          "them": 149,
+          "them_desc": "Pro 100 ($140) plus payments ($9)",
+          "ours": [
+            "solo_100",
+            "pos"
+          ]
+        },
+        {
+          "label": "200 clients",
+          "them": 229,
+          "them_desc": "Pro 200 ($220) plus payments ($9)",
+          "ours": [
+            "solo_200",
+            "pos"
+          ]
+        }
+      ],
+      "extras": [
+        "Client food logging with a full vitamin and mineral breakdown against Australian recommended intakes.",
+        "Tali AI credits every month on every Solo plan (50 on Solo 5, up to 600 on Solo 200) for replies, follow ups and programme drafts.",
+        "Programme builder, session logging, client check-ins, messaging, appointments and the auto-regulation engine on every Solo plan.",
+        "Prices in Australian dollars, so what you pay doesn't move with the exchange rate."
+      ]
+    },
+    "gymdesk": {
+      "name": "Gymdesk",
+      "currency": "USD",
+      "basis": "Gymdesk prices are with Gymdesk Payments; using your own processor costs more. Totality Studio covers up to 500 clients with unlimited trainers, and member billing is included.",
+      "rows": [
+        {
+          "label": "Up to 50 members",
+          "them": 75,
+          "them_desc": "Micro Gym",
+          "ours": [
+            "studio"
+          ]
+        },
+        {
+          "label": "Up to 250 members",
+          "them": 200,
+          "them_desc": "Large Gym",
+          "ours": [
+            "studio"
+          ]
+        },
+        {
+          "label": "Your gym's own app",
+          "them": 100,
+          "them_desc": "Branded member app",
+          "ours": [
+            "store_app_gym"
+          ],
+          "ours_desc": "Store app add-on on Studio"
+        }
+      ],
+      "extras": [
+        "PT coaching in the same app: programme builder, session logging, client check-ins and client food logging with a full vitamin and mineral breakdown.",
+        "1,000 Tali AI credits a month on Studio.",
+        "Unlimited trainers, payroll summary, compliance hub, leads CRM, reports and a bookkeeping pack for your accountant.",
+        "Prices in Australian dollars, so what you pay doesn't move with the exchange rate."
+      ],
+      "heading": "Gymdesk and Totality in Australian dollars",
+      "summary": "For gym software on its own, Gymdesk costs less than Totality Studio up to 250 members. Your gym's own app costs <strong>{y:Your gym's own app} a year less</strong> with Totality, and Studio adds PT coaching, unlimited trainers and room for up to 500 clients."
+    },
+    "gymmaster": {
+      "name": "GymMaster",
+      "currency": "AUD",
+      "basis": "GymMaster prices are software only, per site, excluding tax. Totality Studio covers up to 500 clients and Club up to 1,500, with unlimited trainers and member billing included.",
+      "rows": [
+        {
+          "label": "Up to 100 members",
+          "them": 119,
+          "them_desc": "Foundation",
+          "ours": [
+            "studio"
+          ]
+        },
+        {
+          "label": "Up to 400 members",
+          "them": 179,
+          "them_desc": "Advanced",
+          "ours": [
+            "studio"
+          ]
+        },
+        {
+          "label": "Up to 1,300 members",
+          "them": 289,
+          "them_desc": "Professional",
+          "ours": [
+            "club"
+          ]
+        },
+        {
+          "label": "Your gym's own app",
+          "them": 200,
+          "them_desc": "Branded member app, plus A$600 setup",
+          "ours": [
+            "store_app_gym"
+          ],
+          "ours_desc": "Store app add-on on Studio and Club"
+        }
+      ],
+      "extras": [
+        "No A$600 setup fee for your own app.",
+        "PT coaching in the same app: programme builder, session logging, client check-ins and client food logging with a full vitamin and mineral breakdown.",
+        "1,000 Tali AI credits a month on Studio and 2,500 on Club. GymMaster's AI Writing Assistant needs your own paid OpenAI account.",
+        "Unlimited trainers, payroll summary, compliance hub, leads CRM, reports and a bookkeeping pack for your accountant."
+      ],
+      "heading": "GymMaster and Totality in Australian dollars",
+      "summary": "For gym software on its own, GymMaster costs less than Totality. Your gym's own app costs <strong>{y:Your gym's own app} a year less</strong> with Totality, with no A$600 setup fee, and Totality adds PT coaching and Tali AI in the same app."
+    },
+    "mindbody": {
+      "name": "Mindbody",
+      "currency": "USD",
+      "basis": "Mindbody lists one price, Starter from US$79 a month per location in North America and Asia. Its Australian prices and its Accelerate, Ultimate and Enterprise prices are by quote, so we can't compare those.",
+      "rows": [
+        {
+          "label": "One location",
+          "them": 79,
+          "them_desc": "Starter (North America and Asia price)",
+          "ours": [
+            "studio"
+          ]
+        }
+      ],
+      "extras": [
+        "Every Totality price is published in Australian dollars, with no quote needed.",
+        "PT coaching in the same app: programme builder, session logging, client check-ins and client food logging with a full vitamin and mineral breakdown.",
+        "1,000 Tali AI credits a month on Studio. Mindbody's AI Concierge is an add-on on Accelerate and part of Ultimate.",
+        "Unlimited trainers, payroll summary, compliance hub, leads CRM, reports and a bookkeeping pack for your accountant."
+      ],
+      "heading": "Mindbody and Totality in Australian dollars",
+      "summary": "Mindbody's Starter plan costs less than Totality Studio. Mindbody doesn't publish its Australian prices or its other plans, so you'd need a quote from them to compare those."
+    },
+    "myfitnesspal": {
+      "name": "MyFitnessPal",
+      "currency": "AUD",
+      "nutrition": true,
+      "basis": "MyFitnessPal Premium prices from its Australian App Store listing, against Totality Nutrition.",
+      "rows": [
+        {
+          "label": "Paying monthly",
+          "them": 14.99,
+          "them_desc": "Premium",
+          "ours": [
+            "nutrition"
+          ]
+        },
+        {
+          "label": "Paying yearly",
+          "them": 79.99,
+          "them_desc": "Premium",
+          "ours": [
+            "nutrition"
+          ],
+          "period": "year"
+        }
+      ],
+      "summary": "Paying monthly, switching from MyFitnessPal saves you <strong>{m:Paying monthly} a month</strong> ({y:Paying monthly} a year). Paying yearly, MyFitnessPal Premium costs {m:Paying yearly} a year less."
+    },
+    "macrofactor": {
+      "name": "MacroFactor",
+      "currency": "AUD",
+      "nutrition": true,
+      "basis": "MacroFactor prices from its Australian App Store listing, against Totality Nutrition.",
+      "rows": [
+        {
+          "label": "Paying monthly",
+          "them": 17.49,
+          "them_desc": "Monthly",
+          "ours": [
+            "nutrition"
+          ]
+        },
+        {
+          "label": "Paying yearly",
+          "them": 103.99,
+          "them_desc": "Annual",
+          "ours": [
+            "nutrition"
+          ],
+          "period": "year"
+        }
+      ]
+    },
+    "cronometer": {
+      "name": "Cronometer",
+      "currency": "AUD",
+      "nutrition": true,
+      "basis": "Cronometer Gold prices from its Australian App Store listing, against Totality Nutrition.",
+      "rows": [
+        {
+          "label": "Paying monthly",
+          "them": 18.99,
+          "them_desc": "Gold",
+          "ours": [
+            "nutrition"
+          ]
+        },
+        {
+          "label": "Paying yearly",
+          "them": 99.99,
+          "them_desc": "Gold",
+          "ours": [
+            "nutrition"
+          ],
+          "period": "year"
+        }
+      ]
+    },
+    "carb-manager": {
+      "name": "Carb Manager",
+      "currency": "AUD",
+      "nutrition": true,
+      "basis": "Carb Manager Premium prices from its Australian App Store listing (several yearly prices are listed, from A$46.99), against Totality Nutrition.",
+      "rows": [
+        {
+          "label": "Paying monthly",
+          "them": 12.49,
+          "them_desc": "Premium",
+          "ours": [
+            "nutrition"
+          ]
+        },
+        {
+          "label": "Paying yearly",
+          "them": 46.99,
+          "them_desc": "Premium, lowest yearly price listed",
+          "ours": [
+            "nutrition"
+          ],
+          "period": "year"
+        }
+      ],
+      "summary": "Paying monthly, switching from Carb Manager saves you <strong>{m:Paying monthly} a month</strong> ({y:Paying monthly} a year). Paying yearly, Carb Manager Premium costs {m:Paying yearly} a year less."
+    },
+    "lose-it": {
+      "name": "Lose It!",
+      "currency": "AUD",
+      "nutrition": true,
+      "basis": "Lose It!'s Australian App Store listing shows Premium prices from A$7.99 to A$124.99 but doesn't say which are monthly or yearly, so we can't work out a fair saving.",
+      "rows": []
+    },
+    "easy-diet-diary": {
+      "name": "Easy Diet Diary",
+      "currency": "AUD",
+      "nutrition": true,
+      "basis": "Easy Diet Diary is free, and so is Totality Nutrition's free plan, so there's nothing to save on price. Here's what Totality Nutrition adds.",
+      "rows": []
+    }
+  }
+}

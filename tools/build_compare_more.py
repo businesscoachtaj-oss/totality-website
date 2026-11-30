@@ -2,6 +2,7 @@
 """Build the Totality Nutrition comparisons and the extra Totality comparisons from data/compare-more.json.
 
     python3 tools/build_compare_more.py
+    python3 tools/build_compare_savings.py   (puts the "What you save" sections back)
     python3 tools/apply_chrome.py
     python3 tools/build_sitemap.py
 

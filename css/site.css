@@ -585,3 +585,13 @@ footer:not(.site-footer) .footer-copy { font-size: 0.85rem; color: var(--muted);
 @media (max-width: 860px) { .hero-video { grid-template-columns: minmax(0, 1fr); gap: var(--s-6); } .hv-fig { max-width: 240px; } }
 .site-footer__about .site-footer__blurb { max-width: 60ch; }
 .site-footer__about .store-badges { margin-top: 0; }
+/* Compare pages: "What you save" table stacks on phones so the saving stays in view (1 Dec 2026). */
+@media (max-width: 640px) {
+  .save-table thead { display: none; }
+  .save-table, .save-table tbody, .save-table tr { display: block; width: 100%; }
+  .save-table tr { padding: var(--s-3, 12px) var(--s-4, 16px); border-bottom: 1px solid var(--line); }
+  .save-table tr:last-child { border-bottom: 0; }
+  .save-table th[scope="row"], .save-table td { display: block; padding: 4px 0; border: 0; }
+  .save-table th[scope="row"] { font-size: 1.05em; }
+  .save-table td::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+}
