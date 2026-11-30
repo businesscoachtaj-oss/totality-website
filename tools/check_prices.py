@@ -34,7 +34,16 @@ bare = 0
 for page in sorted(ROOT.rglob("*.html")):
     if any(p.startswith(".") for p in page.relative_to(ROOT).parts):
         continue
+    in_savings = False
     for i, line in enumerate(page.read_text(errors="ignore").splitlines(), 1):
+        # Competitor prices and savings on the compare pages come from data/compare-savings.json
+        # (tools/build_compare_savings.py), so skip those blocks and the A$ amounts it adds after US$ prices.
+        if "<!-- savings:start -->" in line: in_savings = True
+        if in_savings:
+            if "<!-- savings:end -->" in line: in_savings = False
+            continue
+        line = re.sub(r"<!-- save -->.*?<!-- /save -->", "", line)
+        line = re.sub(r"(?:US)?\$[\d,.]+ \(A\$[\d,.]+\)", "", line)
         for m in pat.finditer(line):
             v = m.group(2).replace(",", "").rstrip(".")
             if v not in known and v not in ALLOW:
