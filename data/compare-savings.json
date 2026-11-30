@@ -10,23 +10,68 @@
     "trainerize": {
       "name": "Trainerize",
       "currency": "USD",
-      "basis": "Both columns include taking card payments from clients: Trainerize's Stripe Integrated Payments add-on (US$10 a month) and Totality's POS add-on. Trainerize prices are before tax. Not taking payments in the app? Take A$5.99 off the Totality column.",
+      "basis": "Monthly billing on both sides. Both columns include taking card payments from clients: Trainerize's Stripe Integrated Payments add-on (US$10 a month) and Totality's POS add-on. Trainerize lists Stripe Integrated Payments as part of its Business add-on (US$25 a month), which we haven't counted. Trainerize prices are before tax. Not taking payments in the app? Take A$5.99 off the Totality column.",
       "rows": [
         {
           "label": "5 clients",
-          "them": 33,
-          "them_desc": "Pro 5 (US$23) plus payments (US$10)",
+          "them": 35,
+          "them_desc": "Pro 5 (US$25) plus payments (US$10)",
           "ours": [
             "solo_5",
             "pos"
           ]
         },
         {
+          "label": "15 clients",
+          "them": 60,
+          "them_desc": "Pro 15 (US$50) plus payments (US$10)",
+          "ours": [
+            "solo_20",
+            "pos"
+          ]
+        },
+        {
+          "label": "30 clients",
+          "them": 89,
+          "them_desc": "Pro 30 (US$79) plus payments (US$10)",
+          "ours": [
+            "solo_30",
+            "pos"
+          ]
+        },
+        {
           "label": "50 clients",
           "them": 145,
-          "them_desc": "Pro at 50 clients (US$135, per its FAQ) plus payments (US$10)",
+          "them_desc": "Pro 50 (US$135) plus payments (US$10)",
           "ours": [
             "solo_50",
+            "pos"
+          ]
+        },
+        {
+          "label": "75 clients",
+          "them": 190,
+          "them_desc": "Pro 75 (US$180) plus payments (US$10)",
+          "ours": [
+            "solo_100",
+            "pos"
+          ]
+        },
+        {
+          "label": "100 clients",
+          "them": 235,
+          "them_desc": "Pro 100 (US$225) plus payments (US$10)",
+          "ours": [
+            "solo_100",
+            "pos"
+          ]
+        },
+        {
+          "label": "200 clients",
+          "them": 260,
+          "them_desc": "Pro 200 (US$250) plus payments (US$10)",
+          "ours": [
+            "solo_200",
             "pos"
           ]
         }
@@ -199,7 +244,7 @@
       "name": "Everfit",
       "currency": "USD",
       "currency_note": "Everfit's pricing page shows prices with a $ sign and doesn't name the currency. We've treated them as US dollars.",
-      "basis": "Both columns include taking payments from clients: Everfit's Payments and Packages add-on (from $9 a month) and Totality's POS add-on. Everfit also has a free plan for up to 5 clients. Not taking payments in the app? Take A$5.99 off the Totality column.",
+      "basis": "Monthly billing on both sides. Both columns include taking payments from clients: Everfit's Payments and Packages add-on (from $9 a month) and Totality's POS add-on. Everfit also has a free plan for up to 5 clients. Not taking payments in the app? Take A$5.99 off the Totality column.",
       "rows": [
         {
           "label": "5 clients",
@@ -225,6 +270,15 @@
           "them_desc": "Pro 20 ($49) plus payments ($9)",
           "ours": [
             "solo_20",
+            "pos"
+          ]
+        },
+        {
+          "label": "30 clients",
+          "them": 84,
+          "them_desc": "Pro 35 ($75) plus payments ($9)",
+          "ours": [
+            "solo_30",
             "pos"
           ]
         },
