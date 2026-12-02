@@ -42,12 +42,17 @@ def body(md):
         mf = re.match(r'^:::fig\s+(\w+)\s*$', l)
         if mf:
             out.append(FIGS[mf.group(1)]()); i += 1; continue
-        m = re.match(r'^:::box\s*(.*)$', l)
+        if l.strip() == ':::page':
+            out.append('<div class="pb"></div>'); i += 1; continue
+        # ADDED (2 Dec 2026): box styles. box = note, case = client example, say = what to say,
+        # tip = coach's tip, warn = safety or legal warning.
+        m = re.match(r'^:::(box|case|say|tip|warn)\s*(.*)$', l)
         if m:
             b = []; i += 1
             while lines[i].strip() != ':::': b.append(lines[i]); i += 1
             i += 1
-            out.append(f'<div class="box"><b>{html.escape(m.group(1))}</b>{markdown.markdown(chr(10).join(b))}</div>'); continue
+            inner = markdown.markdown(chr(10).join(b), extensions=['tables'])
+            out.append(f'<div class="box {m.group(1)}"><b>{html.escape(m.group(2))}</b>{inner}</div>'); continue
         if l.startswith('- [ ] '):
             items = []
             while i < len(lines) and lines[i].startswith('- [ ] '): items.append(lines[i][6:]); i += 1
