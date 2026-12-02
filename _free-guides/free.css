@@ -43,3 +43,7 @@ td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 h2+p,h2+ul,h2+table{break-before:avoid}
 .chap+p{break-before:avoid}
 .keep{break-inside:avoid}
+
+.fig{margin:10px 0 14px;break-inside:avoid;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px}
+.fig svg{display:block}
+.fig figcaption{font-size:8.6pt;color:var(--mut);margin-top:6px;line-height:1.4}

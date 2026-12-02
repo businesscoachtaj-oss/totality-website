@@ -10,6 +10,8 @@ This guide is for trainers who can coach but don't yet have a steady flow of new
 
 No single channel fills a diary. The chapters follow the order that works: get your message clear, set up the places you own, then add social media, referrals and ads once the basics work. Jumping straight to ads is the most common way trainers waste money.
 
+:::fig mkt_order
+
 :::box A note on accuracy
 Platforms change, and two Australian laws in here carry real obligations: the Spam Act 2003 and Australian Consumer Law. Check current rules with ACMA, the ACCC or your adviser before you rely on them.
 :::
@@ -26,6 +28,8 @@ Most marketing that fails was too general to make anyone stop. Before you spend 
 
 Fill in: **I help [who] get [result] through [how you coach], without [what they're worried about].** If you can't fill in all four clearly, that's usually why your marketing isn't landing.
 
+:::fig mkt_oneline
+
 ## Turn your training into an offer
 
 "Personal training sessions" is hard to say yes to, because it doesn't say what happens. An offer has:
@@ -37,6 +41,8 @@ Fill in: **I help [who] get [result] through [how you coach], without [what they
 - **One price** for the whole thing.
 
 Give it a name you can use everywhere, like "12 Week Strength Reset". Then build a simple ladder: an easy first step (a trial week or an assessment), your main offer, and an ongoing option for when it ends (monthly coaching or a plan).
+
+:::fig mkt_ladder
 
 :::box Examples
 For busy parents: "6 Week Strength Foundations", two 30 minute sessions a week in school hours. For runners: "Return to Running", 8 weeks one on one, with a physio check in week one. Same trainer, two clear offers.
@@ -74,6 +80,8 @@ Posts build trust when they're specific and regular. Most followers won't see mo
 | Behind the scenes | Your own training, how you build a client's week, why you coach |
 | Results | A client's story as their result, in their words, with permission |
 | Your business | New spots, a programme opening, a milestone. Keep this the smallest share |
+
+:::fig mkt_themes
 
 ## One main platform
 
@@ -115,6 +123,8 @@ A clear offer matters more than a clever ad. If your one line from chapter 1 isn
 # Turning enquiries into clients
 
 What happens in the hours after someone messages you decides whether they book.
+
+:::fig mkt_enquiry
 
 - **Reply the same day**, ideally within a few hours. People often book with whoever answers first and clearly.
 - **Give one next step**, like a free intro session or a 15 minute call. Not five options and a price list.

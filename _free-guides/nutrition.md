@@ -22,6 +22,8 @@ Calories in versus calories out holds. The mistake is treating a client's daily 
 
 **Mifflin St Jeor** is the most accurate on average for most adults, ahead of the older Harris Benedict. **Katch McArdle** uses lean mass and can suit very lean or muscular clients, but only if the body fat estimate is good. Even the best equation is off by about 10 to 15% for an individual. Use it to start, then adjust from two to three weeks of real weight trend.
 
+:::fig nutri_tdee
+
 ## Metabolic adaptation
 
 When people diet, their metabolism drops a little more than their lower body weight explains. The well known extreme examples come from very fast, very large weight loss. For a client losing around half a kilo a week the effect is small, partly metabolism and partly moving less without noticing (lower NEAT, the activity outside exercise).
@@ -45,9 +47,13 @@ Protein has the clearest dose and response research in nutrition, so use real nu
 | Older adults | At least 1.0 to 1.2 g per kg, up to 1.5 with illness or injury, about 25 to 30 g each meal |
 | Not training | 0.8 g per kg is the minimum to avoid deficiency, not a training target |
 
+:::fig nutri_protein
+
 ## Timing
 
 Total daily protein matters far more than eating it within an hour of training. Spread it over three or four meals of about 25 to 40 g, which gives enough leucine at each meal to switch on muscle building.
+
+:::fig nutri_meals
 
 ## Protein with carbs
 
@@ -84,14 +90,7 @@ There's no strong evidence for eight glasses a day. Needs vary with body size, c
 
 ## Supplements by evidence
 
-| Evidence | Supplements |
-|---|---|
-| Strong | Creatine monohydrate, 3 to 5 g a day, no cycling. Caffeine, about 3 to 6 mg per kg, 30 to 60 minutes before training. Protein powder as a convenient way to hit protein |
-| Promising | Fish oil, curcumin, most polyphenols. Fine to try, don't oversell |
-| Weak at usual doses | BCAAs (whole protein does the job better), most fat burners, extra amino acids on top of enough protein |
-| Don't recommend | Prohormones, unregulated testosterone boosters, anything banned or high risk for contamination |
-
-Creatine is the most researched, safest and best value supplement for most clients.
+:::fig nutri_supplements
 
 # Why plans fail
 
@@ -114,6 +113,7 @@ A perfect plan a client drops after two weeks does less than an imperfect one th
 - Meal plans for medical conditions such as diabetes, coeliac disease, allergies, or kidney or liver disease.
 - Detailed prescriptions for complex cases, and any question about medicines and food.
 - Specialised or restrictive diets. Detailed help moving to vegetarian or vegan eating is closer to this line than most trainers think.
+
 
 :::box Refer, don't coach
 Refer to a dietitian for any diagnosed condition, signs of disordered eating, a client fixed on extreme restriction, or a client not progressing despite following general advice. "Dietitian" isn't a protected title in Australia, so look for an Accredited Practising Dietitian (APD) through Dietitians Australia.

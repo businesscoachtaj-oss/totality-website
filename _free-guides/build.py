@@ -5,8 +5,11 @@ Writes /guides/<file>.pdf. Markdown extras:
   :::box Title ... :::   an orange note box
   - [ ] item             checklist item
   ?? Mistake :: why      a common mistake row
+  :::fig name            a graphic from figs.py
 Rules (Taj): Australian English, no dashes, plain and direct, detailed but simple, no upselling."""
 import re, sys, os, html, subprocess, pathlib, markdown
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from figs import FIGS
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent / 'guides'
 SERIES = [('how-to-start', 'How to start a personal training business'), ('marketing', 'Marketing and finding clients'),
@@ -29,6 +32,9 @@ def body(md):
             ch += 1
             out.append(f'<div class="chap"><span class="cn">{ch:02d}</span><div><span class="ck">Chapter {ch}</span><h1>{html.escape(l[2:].strip())}</h1></div></div>')
             i += 1; continue
+        mf = re.match(r'^:::fig\s+(\w+)\s*$', l)
+        if mf:
+            out.append(FIGS[mf.group(1)]()); i += 1; continue
         m = re.match(r'^:::box\s*(.*)$', l)
         if m:
             b = []; i += 1

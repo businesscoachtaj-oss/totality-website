@@ -26,6 +26,8 @@ A workout is one session. A programme is a plan over weeks, where each session s
 4. **Track:** loads, reps, how hard it felt, how they recovered.
 5. **Adjust:** change the plan from what really happened.
 
+:::fig program_loop
+
 New clients improve for months on almost any sensible training. After that early phase, progress depends on whether the plan builds on itself.
 
 :::box A quick check
@@ -52,6 +54,8 @@ Overload should show across weeks. Forcing more weight every session regardless 
 A client has used the same 10 kg dumbbells for eight weeks and nothing has moved. The fix usually isn't heavier dumbbells straight away. It's one more rep, or one more set, next week.
 :::
 
+:::fig program_overload
+
 # Volume, frequency and intensity
 
 | Term | Means |
@@ -76,6 +80,8 @@ Exact percentages are hard to use with most clients, whose strength changes day 
 12 weekly sets of squats split over two sessions (6 and 6) is easier to recover from, and just as effective, as 12 in one session.
 :::
 
+:::fig program_frequency
+
 # Periodisation
 
 Periodisation means planning how volume and intensity change over time.
@@ -85,6 +91,8 @@ Periodisation means planning how volume and intensity change over time.
 | Linear | Higher reps and lighter loads, moving to lower reps and heavier loads over a block | Beginners making steady progress |
 | Undulating | Heavy, moderate and light days within each week | Trained lifters chasing strength. Little advantage for beginners or for muscle growth |
 | Block | Set phases, such as muscle, then strength, then peaking | Competition or a set date |
+
+:::fig program_periodisation
 
 ## Deloads
 
@@ -129,11 +137,15 @@ Reviews describe the evidence for planning training around cycle phases as incon
 3. **Accessories:** support the main lift or fill a gap.
 4. **Finisher:** short conditioning, only if time and recovery allow.
 
+:::fig program_session
+
 ## Example: three full body sessions a week (beginner)
 
 Rotate a squat, hinge, push and pull across days A, B and C. Main lifts: **3 sets of 8 to 10 at about RPE 7** (around 3 reps in reserve). Accessories: 2 sets of 12 to 15.
 
 Use **double progression**: add a rep each session until every set hits the top of the range, then add a little weight and go back to the bottom of the range.
+
+:::fig program_double
 
 ## Example: one session a week
 
