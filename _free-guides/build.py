@@ -15,8 +15,10 @@ OUT = HERE.parent / 'guides'
 SERIES = [('how-to-start', 'How to start a personal training business'), ('marketing', 'Marketing and finding clients'),
           ('how-to-program', 'How to write a training programme'), ('nutrition', 'Nutrition coaching fundamentals')]
 # The Crash Course Series (2 Dec 2026): short guides for trainers and gym owners. Front matter: series: crash
-CRASH = [('cc-periodisation', 'Periodisation'), ('cc-rpe-rir', 'RPE and RIR'), ('cc-scope-of-practice', 'Scope of practice'),
-         ('cc-screening', 'Pre-exercise screening'), ('cc-hypertrophy', 'Training for muscle'),
+CRASH = [('cc-periodisation', 'Periodisation'), ('cc-rpe-rir', 'RPE and RIR'), ('cc-hypertrophy', 'Training for muscle'),
+         ('cc-strength', 'Training for strength'), ('cc-gen-pop', 'Training the general population'),
+         ('cc-older-adults', 'Training older adults'), ('cc-fat-loss', 'Coaching fat loss'),
+         ('cc-scope-of-practice', 'Scope of practice'), ('cc-screening', 'Pre-exercise screening'),
          ('cc-retention', 'Keeping gym members'), ('cc-safety', 'Safety and incidents in your gym'),
          ('cc-hiring', 'Employees and contractors')]
 

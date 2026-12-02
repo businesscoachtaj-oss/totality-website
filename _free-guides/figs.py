@@ -329,4 +329,380 @@ def mkt_enquiry():
                   ('One next step', ['a free intro or a', '15 minute call']), ('Booked', ['through a link,', 'not back and forth'])], 'What happens in the hours after someone messages you decides whether they book.', h=200)
 
 
-FIGS = {k: v for k, v in globals().items() if k.startswith(('program_', 'nutri_', 'start_', 'mkt_')) and callable(v)}
+# ------------------------------------------------------------------ crash course series
+PU = '#8E6AC8'
+
+
+def table_fig(head, rows, widths, caption, colours=None, size=17):
+    """A simple coloured table. rows = [[cells]]; colours = per row accent for the first cell."""
+    b = ''; x = 0; rh = 50
+    for k, (h, w) in enumerate(zip(head, widths)):
+        b += box(x, 0, w - 6, 46, INK, r=10) + t(x + 14, 30, h, 17, '#fff', 800); x += w
+    for i, r in enumerate(rows):
+        x = 0; y = 54 + i * (rh + 6)
+        for k, (c, w) in enumerate(zip(r, widths)):
+            fill = (colours[i] if colours and k == 0 else (SOFT if i % 2 == 0 else '#F6F3EF'))
+            b += box(x, y, w - 6, rh, fill, r=10)
+            col = '#fff' if colours and k == 0 else INK
+            b += t(x + 14, y + 32, c, size, col, 800 if k == 0 else 600); x += w
+    return svg(sum(widths), 54 + len(rows) * (rh + 6), b, caption)
+
+
+def cc_cycles():
+    b = box(0, 0, 1000, 60, O, r=14) + t(20, 39, 'Macrocycle: 6 to 12 months, or up to an event', 21, '#fff', 800)
+    cols = [BL, GR, PU]; names = ['Block 1: muscle', 'Block 2: strength', 'Block 3: peak']
+    for i in range(3):
+        x = i * 340
+        b += box(x, 76, 320, 56, cols[i], r=12) + t(x + 16, 111, names[i], 19, '#fff', 800)
+        for w in range(4):
+            wx = x + w * 80
+            b += box(wx, 146, 72, 46, SOFT if w < 3 else '#F6F3EF', r=10) + t(wx + 36, 175, f'Wk {i * 4 + w + 1}', 14, INK if w < 3 else MUT, 700, 'middle')
+    b += t(0, 222, 'Mesocycles (blocks) of 3 to 6 weeks, each with one focus. Each week is a microcycle.', 16, MUT, 600)
+    return svg(1000, 236, b, 'How the three time frames fit together. Example only: block lengths and focus change with the client.')
+
+
+def cc_dials():
+    b = ''; gx, gy, gw, gh = 70, 30, 880, 200
+    b += f'<line x1="{gx}" y1="{gy + gh}" x2="{gx + gw}" y2="{gy + gh}" stroke="{LINE}" stroke-width="2"/>'
+    vol = [0.85, 0.75, 0.62, 0.5, 0.4, 0.3]; ints = [0.35, 0.45, 0.56, 0.68, 0.8, 0.9]
+    def pts(v): return ' '.join(f'{gx + i * gw / 5},{gy + gh - x * gh}' for i, x in enumerate(v))
+    b += f'<polyline points="{pts(vol)}" fill="none" stroke="{BL}" stroke-width="6" stroke-linejoin="round"/>'
+    b += f'<polyline points="{pts(ints)}" fill="none" stroke="{O}" stroke-width="6" stroke-linejoin="round"/>'
+    b += t(gx + 10, gy + gh - 0.85 * gh - 14, 'Volume: sets and reps', 18, BL, 800)
+    b += t(gx + gw, gy + gh - 0.9 * gh - 14, 'Intensity: how heavy', 18, O, 800, 'end')
+    b += t(gx, gy + gh + 28, 'Start of block', 15, MUT, 600) + t(gx + gw, gy + gh + 28, 'End of block', 15, MUT, 600, 'end')
+    return svg(1000, 270, b, 'The two main dials. In a classic strength block, volume comes down as the weights go up.')
+
+
+def cc_deload():
+    vals = [0.55, 0.65, 0.75, 0.85, 0.4, 0.62, 0.72, 0.82, 0.92, 0.45]
+    b = ''; base = 230; bw = 82; gap = 14
+    for i, v in enumerate(vals):
+        x = 20 + i * (bw + gap); hh = v * 190; dl = i in (4, 9)
+        b += box(x, base - hh, bw, hh, GR if dl else O, r=10)
+        b += t(x + bw / 2, base + 26, f'Wk {i + 1}', 15, MUT, 700, 'middle')
+        if dl: b += t(x + bw / 2, base - hh - 12, 'deload', 15, GR, 800, 'middle')
+    return svg(1000, 270, b, 'Example of training stress across ten weeks. Each deload lets fatigue drop, and the next block starts a little higher.')
+
+
+def cc_simple_plan():
+    return steps([('Build', ['weeks 1 to 4', '8 to 12 reps']), ('Deload', ['week 5', 'about half the sets']),
+                  ('Build again', ['weeks 6 to 9', '6 to 10 reps, heavier']), ('Deload', ['week 10', 'then reassess'])],
+                 'A ten week plan for general strength and muscle.', h=190)
+
+
+# RPE and RIR
+def cc_rpe_scale():
+    rows = [('10', '0', 'Couldn\'t do another rep', RD), ('9.5', '0', 'Maybe a little more weight, no more reps', RD), ('9', '1', 'One more rep left', O),
+            ('8.5', '1 or 2', 'Maybe two left', O), ('8', '2', 'Two more reps left', O), ('7', '3', 'Three left, bar moving well', BL),
+            ('5 to 6', '4 to 6', 'Warm up or technique work', GY)]
+    b = t(14, 26, 'RPE', 18, INK, 800) + t(160, 26, 'RIR', 18, INK, 800) + t(300, 26, 'What it feels like', 18, INK, 800)
+    for i, (r, q, d, c) in enumerate(rows):
+        y = 40 + i * 50
+        b += box(0, y, 130, 42, c, r=10) + t(65, y + 29, r, 21, '#fff', 800, 'middle')
+        b += box(146, y, 130, 42, SOFT, r=10) + t(211, y + 29, q, 19, INK, 800, 'middle')
+        b += t(300, y + 29, d, 18, INK, 600)
+    return svg(1000, 40 + len(rows) * 50, b, 'The RIR based RPE scale for lifting. RPE 10 means no reps left in reserve; each point lower is roughly one more rep left.')
+
+
+def cc_rpe_accuracy():
+    b = ''; gx, gy, gw, gh = 90, 40, 860, 190
+    b += f'<line x1="{gx}" y1="{gy + gh}" x2="{gx + gw}" y2="{gy + gh}" stroke="{LINE}" stroke-width="2"/>'
+    for i, (lab, err) in enumerate([('0 to 1 left', 0.35), ('2 to 3 left', 0.6), ('4 to 5 left', 0.85), ('6 plus left', 1.0)]):
+        x = gx + 30 + i * 215; hh = err * gh
+        b += box(x, gy + gh - hh, 150, hh, [GR, O, OD, RD][i], r=12) + t(x + 75, gy + gh + 28, lab, 16, INK, 700, 'middle')
+    b += t(gx, 24, 'How far off guesses tend to be, by how close the set ended to failure', 17, INK, 800)
+    b += t(gx + gw, gy + gh + 56, 'Reps actually left in reserve', 15, MUT, 600, 'end')
+    return svg(1000, 300, b, 'The shape of the research, not exact values: people judge reps in reserve best when close to failure and get worse the further away they are.')
+
+
+def cc_rpe_loads():
+    rows = [('Warm up', '60 kg × 5, 80 kg × 3, 95 kg × 2', GY), ('Top set', '105 kg × 5 at RPE 8', O), ('Back off sets', '3 × 5 at about 95 kg (10% less)', BL)]
+    b = ''
+    for i, (n, s, c) in enumerate(rows):
+        y = i * 72
+        b += box(0, y, 230, 60, c, r=12) + t(18, y + 38, n, 20, '#fff', 800) + box(246, y, 754, 60, SOFT, r=12) + t(266, y + 38, s, 19, INK, 700)
+    b += t(0, 240, 'If the top set felt like RPE 9.5, take a little more off the back off sets. If RPE 7, add a little.', 16, MUT, 600)
+    return svg(1000, 252, b, 'Example: using a top set at a target RPE to set the day\'s working weight.')
+
+
+def cc_srpe():
+    b = box(0, 0, 300, 120, SOFT) + t(150, 52, 'Session RPE', 20, INK, 800, 'middle') + t(150, 92, '7', 38, O, 800, 'middle', H)
+    b += t(330, 76, '×', 40, MUT, 700, 'middle')
+    b += box(360, 0, 300, 120, SOFT) + t(510, 52, 'Minutes', 20, INK, 800, 'middle') + t(510, 92, '60', 38, O, 800, 'middle', H)
+    b += t(690, 76, '=', 40, MUT, 700, 'middle')
+    b += box(720, 0, 280, 120, O) + t(860, 52, 'Session load', 20, '#fff', 800, 'middle') + t(860, 92, '420', 38, '#fff', 800, 'middle', H)
+    return svg(1000, 124, b, 'Example of session RPE: ask for one 0 to 10 rating about 30 minutes after the session and multiply by its length. Add up a week to track load.')
+
+
+# Hypertrophy
+def cc_volume():
+    import math
+    b = ''; gx, gy, gw, gh = 90, 30, 860, 210
+    b += f'<line x1="{gx}" y1="{gy + gh}" x2="{gx + gw}" y2="{gy + gh}" stroke="{LINE}" stroke-width="2"/><line x1="{gx}" y1="{gy}" x2="{gx}" y2="{gy + gh}" stroke="{LINE}" stroke-width="2"/>'
+    pts = ' '.join(f'{gx + s / 30 * gw},{gy + gh - (1 - math.exp(-s / 9)) * gh * 0.95}' for s in range(0, 31))
+    b += f'<rect x="{gx + 10 / 30 * gw}" y="{gy}" width="{10 / 30 * gw}" height="{gh}" fill="{SL}" opacity=".6"/>'
+    b += f'<polyline points="{pts}" fill="none" stroke="{O}" stroke-width="6"/>'
+    for s in (0, 5, 10, 15, 20, 25, 30):
+        b += t(gx + s / 30 * gw, gy + gh + 26, str(s), 15, MUT, 600, 'middle')
+    b += t(gx + 15 / 30 * gw, gy + 26, 'where most people do well', 16, OD, 800, 'middle')
+    b += t(gx + gw / 2, gy + gh + 52, 'Hard sets per muscle per week', 16, INK, 700, 'middle')
+    b += f'<text x="40" y="{gy + gh / 2}" font-size="16" font-weight="700" fill="{INK}" {F} transform="rotate(-90 40 {gy + gh / 2})" text-anchor="middle">Muscle growth</text>'
+    return svg(1000, 300, b, 'The shape of the evidence: more weekly sets give more growth, with smaller returns as you add more. The curve is an illustration, not exact values.')
+
+
+def cc_failure():
+    zones = [('4 or more left', 'warm ups, technique, power', GY), ('2 to 3 left', 'most working sets', O), ('0 to 1 left', 'last set of safe exercises', RD)]
+    b = ''; x = 0
+    for i, (n, s, c) in enumerate(zones):
+        w = [360, 360, 280][i]
+        b += box(x, 0, w - 10, 92, c, r=14) + t(x + 18, 40, n, 22, '#fff', 800) + t(x + 18, 70, s, 16, '#fff', 600); x += w
+    b += arrow(20, 128, 980, 128, INK) + t(20, 160, 'Further from failure', 16, MUT, 700) + t(980, 160, 'Closer to failure', 16, MUT, 700, 'end')
+    return svg(1000, 172, b, 'How close to failure to take sets. Growth improves as sets get closer to failure, but true failure adds fatigue, so save it for safe exercises.')
+
+
+def cc_reprange():
+    b = ''; x0, x1 = 60, 940
+    def X(v): return x0 + (v - 20) / 80 * (x1 - x0)
+    b += f'<rect x="{X(30)}" y="40" width="{X(85) - X(30)}" height="54" rx="14" fill="{O}"/>' + t((X(30) + X(85)) / 2, 74, 'Muscle grows across this whole range when sets are hard', 18, '#fff', 800, 'middle')
+    b += f'<rect x="{X(80)}" y="110" width="{X(100) - X(80)}" height="54" rx="14" fill="{BL}"/>' + t((X(80) + X(100)) / 2, 144, 'Best for max strength', 17, '#fff', 800, 'middle')
+    for v in (20, 30, 40, 50, 60, 70, 80, 90, 100):
+        b += t(X(v), 196, f'{v}%', 15, MUT, 600, 'middle')
+    b += t((x0 + x1) / 2, 222, 'Load as a % of one rep max', 16, INK, 700, 'middle')
+    return svg(1000, 232, b, 'Light and heavy loads build similar muscle if sets are taken close to failure. Heavier loads build more maximal strength.')
+
+
+# Strength
+def cc_strength_zones():
+    return table_fig(['% of 1RM', 'Reps per set', 'Mainly builds'], [['90 to 100%', '1 to 3', 'max strength, skill with heavy loads'], ['80 to 90%', '3 to 6', 'strength'],
+                     ['67 to 80%', '6 to 12', 'muscle and strength'], ['Below 67%', '12 plus', 'muscle and muscular endurance']], [220, 220, 560],
+                     'A rough guide. Everyone\'s reps at a given percentage differ, so use RPE or RIR alongside percentages.', [RD, O, BL, GY])
+
+
+def cc_ramp():
+    sets = [('Bar', 20, 10), ('40%', 40, 5), ('60%', 60, 3), ('75%', 75, 2), ('85%', 85, 1), ('Work', 100, 5)]
+    b = ''; base = 230
+    for i, (n, v, r) in enumerate(sets):
+        x = 20 + i * 162; hh = v * 1.9; last = i == len(sets) - 1
+        b += box(x, base - hh, 140, hh, O if last else SL, r=12)
+        b += t(x + 70, base - hh + 32, f'× {r}', 20, '#fff' if last else OD, 800, 'middle') + t(x + 70, base + 28, n, 16, INK, 700, 'middle')
+    return svg(1000, 262, b, 'A warm up ramp before a heavy set. Reps drop as the weight climbs so the client arrives at the working set fresh.')
+
+
+def cc_strength_progress():
+    rows = [('Beginner', 'add weight most sessions', 'often 6 to 12 months', GR), ('Intermediate', 'add weight week to week', 'years', BL), ('Advanced', 'progress over a block', 'small gains, careful planning', PU)]
+    return table_fig(['Level', 'How often they can progress', 'How long it lasts'], [[a, b2, c] for a, b2, c, _ in rows], [230, 420, 350],
+                     'A rough guide to how strength progress slows. Lifting history, age and recovery change this a lot.', [c for *_, c in rows])
+
+
+# Gen pop
+def cc_guidelines():
+    items = [('30+ min', 'moderate to vigorous activity on most days, 2.5+ hours a week', O), ('2+ days', 'muscle strengthening, all main muscle groups', BL),
+             ('3+ days', 'functional activity for mobility, balance and coordination', GR), ('7 to 9 h', 'sleep for adults (7 to 8 h for 65 plus)', PU)]
+    b = ''
+    for i, (big, s, c) in enumerate(items):
+        x = (i % 2) * 505; y = (i // 2) * 120
+        b += box(x, y, 495, 108, c, r=14) + t(x + 22, y + 58, big, 34, '#fff', 800, font=H) + lines(x + 190, y + 46, wrap(s, 30), 16, '#fff', 600, gap=21)
+    return svg(1000, 228, b, 'Australia\'s 24 hour movement guidelines for adults 18 to 64 and older adults 65 plus, released 2025. Also: break up long sitting and aim for 7,000+ steps if tracking.')
+
+
+def wrap(s, n):
+    out, cur = [], ''
+    for w in s.split():
+        if len(cur) + len(w) + 1 > n and cur: out.append(cur); cur = w
+        else: cur = (cur + ' ' + w).strip()
+    return out + ([cur] if cur else [])
+
+
+def cc_patterns():
+    pats = [('Squat', 'goblet squat, leg press'), ('Hinge', 'deadlift, hip thrust'), ('Push', 'push up, press'), ('Pull', 'row, pulldown'),
+            ('Lunge', 'split squat, step up'), ('Carry', 'farmer\'s walk')]
+    b = ''
+    for i, (n, ex) in enumerate(pats):
+        x = (i % 3) * 336; y = (i // 3) * 110
+        b += box(x, y, 322, 98, SOFT, O if i % 2 == 0 else BL) + t(x + 20, y + 44, n, 24, INK, 800, font=H) + t(x + 20, y + 74, ex, 16, MUT, 600)
+    return svg(1000, 210, b, 'Six movement patterns. A week that covers all six works every main muscle group.')
+
+
+def cc_genpop_week():
+    days = [('Mon', 'Full body A', O), ('Tue', 'Walk 30 min', GR), ('Wed', 'Rest or walk', '#F6F3EF'), ('Thu', 'Full body B', O), ('Fri', 'Walk 30 min', GR), ('Sat', 'Sport or hike', BL), ('Sun', 'Rest', '#F6F3EF')]
+    b = ''
+    for i, (d, s, c) in enumerate(days):
+        x = i * 143; dark = c not in ('#F6F3EF',)
+        b += box(x, 0, 133, 120, c, r=12) + t(x + 66, 36, d, 18, '#fff' if dark else MUT, 800, 'middle')
+        b += lines(x + 66, 72, wrap(s, 12), 15, '#fff' if dark else MUT, 600, 'middle', 19)
+    return svg(1000, 124, b, 'Example week for a busy adult: two full body sessions, plus walking and something they enjoy. It meets the guidelines without living in the gym.')
+
+
+# Older adults
+def cc_older_priorities():
+    items = [('Strength', ['legs and grip first', 'rise from a chair,', 'carry the shopping'], O), ('Power', ['move with intent', 'helps catch a trip'], BL),
+             ('Balance', ['progress safely', 'single leg, stepping'], GR), ('Aerobic', ['walking, cycling', 'most days'], PU)]
+    b = ''
+    for i, (n, s, c) in enumerate(items):
+        x = i * 252
+        b += box(x, 0, 238, 170, c, r=14) + t(x + 20, 48, n, 24, '#fff', 800, font=H) + lines(x + 20, 88, s, 16, '#fff', 600, gap=24)
+    return svg(1000, 172, b, 'Priorities for older clients. Strength and power fade fastest with age, and both can be trained back up at any age.')
+
+
+def cc_older_tests():
+    return table_fig(['Simple test', 'What it shows', 'Re-test'], [['30 second chair stand', 'leg strength', 'every 6 to 8 weeks'],
+                     ['Timed up and go', 'mobility, falls risk', 'every 6 to 8 weeks'], ['Single leg stand', 'static balance', 'every 6 to 8 weeks'],
+                     ['Grip strength', 'overall strength', 'every 3 months']], [330, 380, 290],
+                     'Quick tests that need little equipment. Track the client against their own last result.', [O, BL, GR, PU])
+
+
+def cc_older_progress():
+    return steps([('Seated or supported', ['chair, rail or', 'wall nearby']), ('Standing, both feet', ['body weight', 'or light load']),
+                  ('Load it', ['dumbbells, bands,', 'machines']), ('Single leg, power', ['step ups, lifting', 'with speed'])],
+                 'Progress older clients by adding challenge one step at a time. Most can reach step 3 or 4.', h=190)
+
+
+# Fat loss
+def cc_energy_out():
+    parts = [('Resting metabolism', 60, GY), ('NEAT: daily movement', 20, GR), ('Exercise', 10, O), ('Digesting food', 10, BL)]
+    b = ''; x = 0
+    for n, v, c in parts:
+        w = v * 10
+        b += f'<rect x="{x}" y="10" width="{w - 6}" height="80" rx="14" fill="{c}"/>' + t(x + 14, 58, f'{v}%' if v > 9 else '', 22, '#fff', 800)
+        x += w
+    y = 128
+    for i, (n, v, c) in enumerate(parts):
+        xx = (i % 2) * 500; yy = y + (i // 2) * 34
+        b += f'<rect x="{xx}" y="{yy - 16}" width="20" height="20" rx="5" fill="{c}"/>' + t(xx + 32, yy, f'{n}, about {v}%', 17, INK, 700)
+    return svg(1000, 190, b, 'Where a typical person\'s daily energy goes. Rough shares that vary a lot between people. Daily movement often matters more than the workouts themselves.')
+
+
+def cc_fatloss_pillars():
+    items = [('Eat a little less', 'a modest deficit they can keep', O), ('Keep lifting', 'protects muscle while dieting', BL), ('Move more every day', 'steps and less sitting', GR), ('Sleep and patience', 'weekly trends, not daily weigh ins', PU)]
+    b = ''
+    for i, (n, s, c) in enumerate(items):
+        x = i * 252
+        b += box(x, 0, 238, 140, c, r=14) + lines(x + 18, 44, wrap(n, 16), 21, '#fff', 800, gap=26) + lines(x + 18, 104, wrap(s, 24), 15, '#fff', 600, gap=19)
+    return svg(1000, 142, b, 'The four parts of a fat loss plan a trainer can coach.')
+
+
+def cc_trend():
+    import math
+    vals = [80 - 0.07 * d + 0.6 * math.sin(d * 1.7) + 0.35 * math.cos(d * 0.9) for d in range(42)]
+    b = ''; gx, gy, gw, gh = 70, 20, 900, 200
+    lo, hi = 76.5, 81.2
+    def Y(v): return gy + gh - (v - lo) / (hi - lo) * gh
+    for d, v in enumerate(vals):
+        b += f'<circle cx="{gx + d * gw / 41}" cy="{Y(v)}" r="5" fill="{GY}"/>'
+    avg = [sum(vals[max(0, d - 6):d + 1]) / len(vals[max(0, d - 6):d + 1]) for d in range(42)]
+    b += f'<polyline points="{" ".join(f"{gx + d * gw / 41},{Y(v)}" for d, v in enumerate(avg))}" fill="none" stroke="{O}" stroke-width="6"/>'
+    b += t(gx, gy + gh + 30, 'Day 1', 15, MUT, 600) + t(gx + gw, gy + gh + 30, 'Day 42', 15, MUT, 600, 'end')
+    b += t(gx + gw, gy + 20, '7 day average', 17, O, 800, 'end') + t(gx + gw, gy + 42, 'daily weigh ins', 15, GY, 700, 'end')
+    return svg(1000, 250, b, 'Example: daily weight bounces around with water and food. The 7 day average shows the real trend.')
+
+
+# Scope
+def cc_scope_zones():
+    cols = [('Within scope', '#EAF6EF', GR, ['Screen clients with the APSS', 'Fitness tests in your training', 'Design and run exercise', 'programmes', 'Healthy eating info from the', 'Australian Dietary Guidelines', 'Goal setting and motivation']),
+            ('With clearance or guidance', SOFT, O, ['Clients with a stable, managed', 'condition, with written', 'guidance from their doctor', 'or allied health practitioner', 'Return to training after', 'rehab is finished']),
+            ('Refer on', '#FBECEA', RD, ['Diagnosing anything', 'Treating injuries', 'Rehab exercise on your own', 'Meal plans, diets for medical', 'conditions', 'Counselling'])]
+    b = ''
+    for i, (n, bg, c, ls) in enumerate(cols):
+        x = i * 340
+        b += box(x, 0, 326, 330, bg) + t(x + 20, 42, n, 21, c, 800, font=H) + lines(x + 20, 84, ls, 16, INK, 600, gap=33)
+    return svg(1000, 330, b, 'A summary of a registered trainer\'s scope. Check the current AUSactive scope of practice for your registration category.')
+
+
+def cc_referral():
+    return steps([('Notice', ['a red flag, pain or', 'a question outside scope']), ('Pause', ['stop or modify', 'that part of training']),
+                  ('Refer', ['GP, physio, APD', 'or psychologist']), ('Get guidance', ['written advice on', 'what is safe']), ('Train', ['within that advice,', 'keep notes'])],
+                 'A simple referral loop. Keep a note of what you saw, who you referred to and what they advised.', h=200)
+
+
+# Screening
+def cc_apss_flow():
+    b = box(0, 0, 300, 120, O) + lines(20, 44, ['Stage 1', '6 health questions'], 21, '#fff', 800, gap=30) + t(20, 104, 'everyone, compulsory', 15, '#FFF6EC', 600)
+    b += arrow(306, 40, 370, 40, RD) + t(338, 30, 'yes', 16, RD, 800, 'middle')
+    b += box(376, 0, 300, 90, '#FBECEA', RD) + lines(396, 38, ['Get guidance from a doctor', 'or allied health first'], 17, INK, 700, gap=24)
+    b += arrow(150, 126, 150, 176, GR) + t(166, 160, 'all no', 16, GR, 800)
+    b += box(0, 182, 300, 110, BL) + lines(20, 222, ['Question 7: weekly', 'activity'], 20, '#fff', 800, gap=28)
+    b += arrow(306, 236, 370, 236, BL)
+    b += box(376, 182, 300, 110, SOFT) + lines(396, 222, ['Stage 2: risk factors', 'with you, recommended'], 18, INK, 700, gap=26)
+    b += arrow(682, 236, 746, 236, O)
+    b += box(752, 182, 248, 110, SOFT) + lines(772, 222, ['Set intensity and', 'how to progress'], 18, INK, 700, gap=26)
+    return svg(1000, 296, b, 'How the Adult Pre-Exercise Screening System (APSS version 2, 2019) flows. Higher intensity work has extra steps in the full system.')
+
+
+def cc_intensity():
+    return table_fig(['Intensity', '% of max heart rate', 'RPE (0 to 10)', 'Talk test'], [['Light', '40 to under 55%', '1 to 2', 'easy chat'], ['Moderate', '55 to under 70%', '3 to 4', 'can hold a conversation'],
+                     ['Vigorous', '70 to under 90%', '5 to 6', 'hard to talk'], ['High', '90% and up', '7 plus', 'barely a word']], [210, 260, 200, 330],
+                     'Intensity levels from the APSS. Max heart rate is estimated as 220 minus age, which can be well off for one person.', [GR, BL, O, RD])
+
+
+# Retention
+def cc_first90():
+    b = f'<line x1="100" y1="90" x2="900" y2="90" stroke="{SL}" stroke-width="10" stroke-linecap="round"/>'
+    pts = [('Day 1', ['welcome, induction,', 'a programme']), ('Week 1', ['check in: how', 'did it go?']), ('Week 3', ['first progress', 'check']),
+           ('Week 6', ['review goals,', 'book a session']), ('Day 90', ['celebrate, set', 'the next goal'])]
+    for i, (n, s) in enumerate(pts):
+        x = 100 + i * 200
+        b += f'<circle cx="{x}" cy="90" r="16" fill="{O}"/>' + t(x, 56, n, 19, INK, 800, 'middle') + lines(x, 136, s, 15, MUT, 600, 'middle', 19)
+    return svg(1000, 176, b, 'Example touch points for a new member\'s first 90 days, when most members decide whether the gym is for them.')
+
+
+def cc_churn():
+    b = box(0, 0, 300, 120, SOFT) + t(150, 46, 'Cancelled this month', 17, INK, 800, 'middle') + t(150, 96, '12', 40, O, 800, 'middle', H)
+    b += t(330, 76, '÷', 40, MUT, 700, 'middle')
+    b += box(360, 0, 300, 120, SOFT) + t(510, 46, 'Members at the start', 17, INK, 800, 'middle') + t(510, 96, '400', 40, O, 800, 'middle', H)
+    b += t(690, 76, '=', 40, MUT, 700, 'middle')
+    b += box(720, 0, 280, 120, O) + t(860, 46, 'Monthly churn', 17, '#fff', 800, 'middle') + t(860, 96, '3%', 40, '#fff', 800, 'middle', H)
+    return svg(1000, 124, b, 'Example: work out churn the same way every month so you can see the trend.')
+
+
+def cc_at_risk():
+    return table_fig(['Signal', 'What to do'], [['No visit in 14 days', 'a friendly personal message'], ['Visits halved this month', 'offer a programme review'],
+                     ['Missed a payment', 'contact quickly and kindly'], ['Never booked a session', 'invite them to a free intro']], [400, 600],
+                     'Example warning signs and a response for each. Act early, while the member is still deciding.', [O, O, RD, BL])
+
+
+# Safety
+def cc_incident_flow():
+    return steps([('Help', ['first aid, call', '000 if needed']), ('Make safe', ['stop others', 'getting hurt']), ('Notify?', ['serious? tell your', 'regulator at once']),
+                  ('Preserve', ['leave the scene', 'if notifiable']), ('Record', ['write it up,', 'keep 5+ years'])], 'What to do when something goes wrong. Write it down while it\'s fresh.', h=200)
+
+
+def cc_risk_matrix():
+    b = ''; labs = ['Rare', 'Possible', 'Likely']; sev = ['Minor', 'Moderate', 'Serious']
+    cols = [[GR, GR, O], [GR, O, RD], [O, RD, RD]]
+    for r in range(3):
+        for c in range(3):
+            x = 180 + c * 200; y = 20 + (2 - r) * 80
+            b += box(x, y, 190, 70, cols[r][c], r=10)
+    for i, l in enumerate(labs): b += t(275 + i * 200, 290, l, 17, INK, 700, 'middle')
+    for i, s in enumerate(sev): b += t(166, 20 + (2 - i) * 80 + 42, s, 17, INK, 700, 'end')
+    b += t(475, 318, 'How likely', 16, MUT, 700, 'middle') + t(10, 12, 'How bad', 16, MUT, 700)
+    ex = [('Green: manage as usual', GR), ('Amber: add controls, watch it', O), ('Red: fix before use', RD)]
+    for i, (s, c) in enumerate(ex):
+        b += f'<rect x="810" y="{60 + i * 60}" width="22" height="22" rx="5" fill="{c}"/>' + lines(842, 78 + i * 60, wrap(s, 16), 15, INK, 700, gap=18)
+    return svg(1000, 328, b, 'A simple risk matrix for equipment and areas of the gym. Rate each hazard, then deal with the reds first.')
+
+
+# Hiring
+def cc_relationship():
+    rows = [('Control', 'you set hours and methods', 'they decide how and when'), ('Financial risk', 'paid either way', 'can profit or lose'),
+            ('Equipment', 'your gym, your gear', 'their own'), ('Delegation', 'must do it themselves', 'can send someone else'),
+            ('Clients', 'your members', 'their own client base')]
+    b = t(260, 24, 'Points to employee', 17, BL, 800) + t(640, 24, 'Points to contractor', 17, O, 800)
+    for i, (f, e1, c) in enumerate(rows):
+        y = 40 + i * 58
+        b += box(0, y, 240, 48, INK, r=10) + t(16, y + 31, f, 17, '#fff', 800)
+        b += box(256, y, 364, 48, '#E8F0F8', r=10) + t(272, y + 31, e1, 16, INK, 600)
+        b += box(636, y, 364, 48, SOFT, r=10) + t(652, y + 31, c, 16, INK, 600)
+    return svg(1000, 40 + len(rows) * 58, b, 'Some of the factors in the whole of relationship test. No single factor decides it; the real working arrangement does.')
+
+
+def cc_payday():
+    b = f'<line x1="40" y1="80" x2="960" y2="80" stroke="{SL}" stroke-width="10" stroke-linecap="round"/>'
+    b += f'<circle cx="80" cy="80" r="18" fill="{O}"/>' + t(80, 40, 'Payday', 19, INK, 800, 'middle') + t(80, 128, 'wages and super', 15, MUT, 600, 'middle') + t(80, 148, 'paid together', 15, MUT, 600, 'middle')
+    b += f'<rect x="80" y="70" width="560" height="20" rx="10" fill="{O}" opacity=".35"/>'
+    b += f'<circle cx="640" cy="80" r="18" fill="{GR}"/>' + t(640, 40, '7 business days', 19, INK, 800, 'middle') + t(640, 128, 'super must reach', 15, MUT, 600, 'middle') + t(640, 148, 'the fund', 15, MUT, 600, 'middle')
+    return svg(1000, 160, b, 'Payday Super, from 1 July 2026: super is due each payday and must reach the employee\'s fund within 7 business days (20 for a new employee\'s first payment).')
+
+
+FIGS = {k: v for k, v in globals().items() if k.startswith(('program_', 'nutri_', 'start_', 'mkt_', 'cc_')) and callable(v)}

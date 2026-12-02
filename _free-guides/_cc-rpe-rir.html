@@ -1,0 +1,115 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>RPE and RIR</title><style>@font-face{font-family:"Bricolage Grotesque";src:url("bricolage-grotesque-latin-wght.woff2") format("woff2");font-weight:200 800}
+@font-face{font-family:"Figtree";src:url("figtree-latin-wght.woff2") format("woff2");font-weight:300 900}
+:root{--o:#ED8008;--od:#C46800;--ink:#272626;--mut:#62605D;--line:#ECE6DF;--soft:#FFF6EC;--sl:#F7DFC2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Figtree,Arial,sans-serif;color:var(--ink);font-size:10.6pt;line-height:1.55}
+main{padding:0 17mm}
+.cover{height:264mm;padding:14mm 17mm 12mm;display:flex;flex-direction:column;background:linear-gradient(160deg,#FFF6EC 0%,#FFFFFF 55%);page-break-after:always;position:relative;border-top:6px solid var(--o)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque";font-weight:800;font-size:14pt}
+.brand img{width:32px;height:32px;border-radius:8px}.brand i{font-style:normal;color:var(--o)}
+.ctext{margin-top:34mm}
+.kick{color:var(--o);font-weight:800;font-size:8.2pt;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.ct{font-family:"Bricolage Grotesque";font-weight:800;font-size:34pt;line-height:1.04;letter-spacing:-.02em;max-width:160mm}
+.lede{font-size:12.5pt;color:var(--mut);margin-top:12px;max-width:150mm}
+.inside{margin-top:auto;border-top:2px solid var(--o);padding-top:10px}
+.inside ol{list-style:none;columns:2;column-gap:12mm}
+.inside li{display:flex;gap:9px;padding:4px 0;font-weight:600;break-inside:avoid}
+.inside li span{color:var(--o);font-weight:800;width:20px}
+.cfoot{margin-top:12px;font-size:8.4pt;color:var(--mut)}
+.chap{display:flex;gap:14px;align-items:center;margin:0 0 14px;padding-bottom:10px;border-bottom:2px solid var(--o);margin-top:26px;break-after:avoid;break-inside:avoid}
+.cn{font-family:"Bricolage Grotesque";font-weight:800;font-size:30pt;color:var(--o);line-height:1}
+.ck{display:block;color:var(--o);font-weight:800;font-size:7.8pt;letter-spacing:.14em;text-transform:uppercase}
+h1{font-family:"Bricolage Grotesque";font-weight:800;font-size:22pt;letter-spacing:-.015em;line-height:1.1}
+h2{font-family:"Bricolage Grotesque";font-weight:800;font-size:13.5pt;margin:16px 0 5px;break-after:avoid}
+h3{font-size:11pt;font-weight:800;margin:10px 0 3px;break-after:avoid}
+p{margin:0 0 8px}
+ul,ol{margin:0 0 9px 18px}li{margin:3px 0}li::marker{color:var(--o);font-weight:800}
+strong,b{font-weight:750}
+table{width:100%;border-collapse:collapse;margin:6px 0 12px;font-size:9.8pt;break-inside:avoid}
+th{text-align:left;font-size:7.6pt;letter-spacing:.1em;text-transform:uppercase;color:var(--o);padding:5px 8px;border-bottom:1.5px solid var(--sl)}
+td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.box{background:var(--soft);border-left:4px solid var(--o);border-radius:0 10px 10px 0;padding:9px 13px;margin:10px 0 12px;break-inside:avoid;font-size:10pt}
+.box>b{display:block;color:var(--od);font-size:7.8pt;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.box p:last-child{margin:0}
+.check{list-style:none;margin:6px 0 10px;padding:0}
+.check li{padding-left:24px;position:relative;margin:5px 0;break-inside:avoid}
+.check li::before{content:"";position:absolute;left:0;top:3px;width:13px;height:13px;border:1.8px solid var(--o);border-radius:3px}
+.mist{display:grid;gap:7px;margin:6px 0 12px}
+.mist div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;break-inside:avoid}
+.mist b{display:block;margin-bottom:2px}.mist span{color:var(--mut);font-size:10pt}
+.end{margin-top:26px;border-top:2px solid var(--o);padding-top:10px;break-inside:avoid}
+.small{font-size:8.6pt;color:var(--mut);margin-top:12px}
+
+h2+p,h2+ul,h2+table{break-before:avoid}
+.chap+p{break-before:avoid}
+.keep{break-inside:avoid}
+
+.fig{margin:10px 0 14px;break-inside:avoid;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px}
+.fig svg{display:block}
+.fig figcaption{font-size:8.6pt;color:var(--mut);margin-top:6px;line-height:1.4}
+
+.sources{margin-top:22px;border-top:1px solid var(--line);padding-top:8px;font-size:8.8pt;color:var(--mut)}
+.sources h3{color:var(--ink,#272626);font-size:10pt}
+.sources li{margin:3px 0}
+</style></head><body>
+<section class="cover"><div class="brand"><img src="icon-totality.png" alt=""><span>Totality <i>360</i></span></div>
+<div class="ctext"><p class="kick">Crash course 2 of 12 · For personal trainers and coaches</p><h1 class="ct">RPE and RIR</h1><p class="lede">How to use effort ratings to set weights, adjust on the day and track training load, and how to teach clients to rate honestly.</p></div>
+<div class="inside"><p class="kick">In this guide</p><ol><li><span>01</span>The two scales</li><li><span>02</span>How accurate clients are</li><li><span>03</span>Teaching clients to rate</li><li><span>04</span>Setting weights with RPE</li><li><span>05</span>Tracking load with session RPE</li><li><span>06</span>Common mistakes</li><li><span>07</span>Your RPE checklist</li></ol></div>
+<p class="cfoot">The Crash Course Series · free from totality360.com.au · Australia, December 2026</p></section>
+<main><p>Percentages of a one rep max (1RM) tell you how heavy a weight is. They don't tell you how hard it felt today, after a bad night's sleep or a big week at work. Effort ratings fill that gap.</p>
+<p>Two ratings do most of the work: <strong>RPE</strong>, the rating of perceived exertion, and <strong>RIR</strong>, reps in reserve. Used well, they let a programme adjust itself to how the client is actually going.</p>
+<div class="keep"><div class="chap"><span class="cn">01</span><div><span class="ck">Chapter 1</span><h1>The two scales</h1></div></div>
+
+<h2>RIR: reps in reserve</h2>
+<p>At the end of a set, how many more good reps could the client have done? That number is the RIR. Zero means they couldn't have done another rep with good form. Two means two more were left.</p>
+<h2>RPE for lifting</h2>
+<p>The RPE scale for lifting is built on RIR. An RPE of 10 is a maximal effort with nothing left. Each point lower is roughly one more rep in reserve, so RPE 8 means about two reps left. Half points cover the in between.</p>
+<figure class="fig"><svg viewBox="0 0 1000 390" width="100%" xmlns="http://www.w3.org/2000/svg"><text x="14" y="26" font-size="18" font-weight="800" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">RPE</text><text x="160" y="26" font-size="18" font-weight="800" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">RIR</text><text x="300" y="26" font-size="18" font-weight="800" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">What it feels like</text><rect x="0" y="40" width="130" height="42" rx="10" fill="#D23B2F"/><text x="65" y="69" font-size="21" font-weight="800" fill="#fff" text-anchor="middle" font-family="Figtree, Arial, sans-serif">10</text><rect x="146" y="40" width="130" height="42" rx="10" fill="#FFF6EC"/><text x="211" y="69" font-size="19" font-weight="800" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">0</text><text x="300" y="69" font-size="18" font-weight="600" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">Couldn&#x27;t do another rep</text><rect x="0" y="90" width="130" height="42" rx="10" fill="#D23B2F"/><text x="65" y="119" font-size="21" font-weight="800" fill="#fff" text-anchor="middle" font-family="Figtree, Arial, sans-serif">9.5</text><rect x="146" y="90" width="130" height="42" rx="10" fill="#FFF6EC"/><text x="211" y="119" font-size="19" font-weight="800" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">0</text><text x="300" y="119" font-size="18" font-weight="600" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">Maybe a little more weight, no more reps</text><rect x="0" y="140" width="130" height="42" rx="10" fill="#ED8008"/><text x="65" y="169" font-size="21" font-weight="800" fill="#fff" text-anchor="middle" font-family="Figtree, Arial, sans-serif">9</text><rect x="146" y="140" width="130" height="42" rx="10" fill="#FFF6EC"/><text x="211" y="169" font-size="19" font-weight="800" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">1</text><text x="300" y="169" font-size="18" font-weight="600" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">One more rep left</text><rect x="0" y="190" width="130" height="42" rx="10" fill="#ED8008"/><text x="65" y="219" font-size="21" font-weight="800" fill="#fff" text-anchor="middle" font-family="Figtree, Arial, sans-serif">8.5</text><rect x="146" y="190" width="130" height="42" rx="10" fill="#FFF6EC"/><text x="211" y="219" font-size="19" font-weight="800" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">1 or 2</text><text x="300" y="219" font-size="18" font-weight="600" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">Maybe two left</text><rect x="0" y="240" width="130" height="42" rx="10" fill="#ED8008"/><text x="65" y="269" font-size="21" font-weight="800" fill="#fff" text-anchor="middle" font-family="Figtree, Arial, sans-serif">8</text><rect x="146" y="240" width="130" height="42" rx="10" fill="#FFF6EC"/><text x="211" y="269" font-size="19" font-weight="800" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">2</text><text x="300" y="269" font-size="18" font-weight="600" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">Two more reps left</text><rect x="0" y="290" width="130" height="42" rx="10" fill="#1565A0"/><text x="65" y="319" font-size="21" font-weight="800" fill="#fff" text-anchor="middle" font-family="Figtree, Arial, sans-serif">7</text><rect x="146" y="290" width="130" height="42" rx="10" fill="#FFF6EC"/><text x="211" y="319" font-size="19" font-weight="800" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">3</text><text x="300" y="319" font-size="18" font-weight="600" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">Three left, bar moving well</text><rect x="0" y="340" width="130" height="42" rx="10" fill="#9E9893"/><text x="65" y="369" font-size="21" font-weight="800" fill="#fff" text-anchor="middle" font-family="Figtree, Arial, sans-serif">5 to 6</text><rect x="146" y="340" width="130" height="42" rx="10" fill="#FFF6EC"/><text x="211" y="369" font-size="19" font-weight="800" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">4 to 6</text><text x="300" y="369" font-size="18" font-weight="600" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">Warm up or technique work</text></svg><figcaption>The RIR based RPE scale for lifting. RPE 10 means no reps left in reserve; each point lower is roughly one more rep left.</figcaption></figure>
+
+<h2>RPE for cardio and whole sessions</h2>
+<p>For cardio, people use a 0 to 10 effort scale (a version of the Borg CR10 scale) or Borg's original 6 to 20 scale. These rate how hard the whole effort feels, not reps left. Pick one scale per client and stick to it.</p>
+<div class="chap"><span class="cn">02</span><div><span class="ck">Chapter 2</span><h1>How accurate clients are</h1></div></div><p>Research on how well people predict their reps to failure finds the same patterns again and again:</p></div>
+<ul>
+<li><strong>Most people are off by about a rep</strong> on average, and beginners are often further off.</li>
+<li><strong>Accuracy gets better close to failure.</strong> A set that ends with 1 or 2 reps left is judged far better than one that ends with 6 left.</li>
+<li><strong>Accuracy improves with practice</strong>, and on later sets of an exercise.</li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 1000 300" width="100%" xmlns="http://www.w3.org/2000/svg"><line x1="90" y1="230" x2="950" y2="230" stroke="#ECE6DF" stroke-width="2"/><rect x="120" y="163.5" width="150" height="66.5" rx="12" fill="#2BB37A"/><text x="195" y="258" font-size="16" font-weight="700" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">0 to 1 left</text><rect x="335" y="116.0" width="150" height="114.0" rx="12" fill="#ED8008"/><text x="410" y="258" font-size="16" font-weight="700" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">2 to 3 left</text><rect x="550" y="68.5" width="150" height="161.5" rx="12" fill="#C46800"/><text x="625" y="258" font-size="16" font-weight="700" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">4 to 5 left</text><rect x="765" y="40.0" width="150" height="190.0" rx="12" fill="#D23B2F"/><text x="840" y="258" font-size="16" font-weight="700" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">6 plus left</text><text x="90" y="24" font-size="17" font-weight="800" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">How far off guesses tend to be, by how close the set ended to failure</text><text x="950" y="286" font-size="15" font-weight="600" fill="#62605D" text-anchor="end" font-family="Figtree, Arial, sans-serif">Reps actually left in reserve</text></svg><figcaption>The shape of the research, not exact values: people judge reps in reserve best when close to failure and get worse the further away they are.</figcaption></figure>
+
+<div class="box"><b>What that means in practice</b><p>Use RPE and RIR mainly for working sets in the 6 to 10 range (0 to 4 reps left). For lighter sets, rough is fine. Expect new clients to guess low at first, because a set that feels very hard often has a few more reps in it.</p></div>
+
+<div class="keep"><div class="chap"><span class="cn">03</span><div><span class="ck">Chapter 3</span><h1>Teaching clients to rate</h1></div></div><ol>
+<li><strong>Explain one question</strong>: "How many more good reps could you have done?"</li>
+<li><strong>Ask straight after the set</strong>, before they put the weight down or start chatting.</li>
+<li><strong>Calibrate early.</strong> On a safe exercise, like a machine or a goblet squat, have them take a set close to failure once. Ask for their guess before the last few reps, then compare.</li>
+<li><strong>Write it down</strong> every time, next to the load and reps.</li>
+<li><strong>Watch as well as ask.</strong> Rep speed slowing a lot is a sign they're close to failure, whatever they say.</li>
+</ol></div>
+<div class="keep"><div class="chap"><span class="cn">04</span><div><span class="ck">Chapter 4</span><h1>Setting weights with RPE</h1></div></div><p>Write the target as reps plus an effort, like "3 × 8 at RPE 7 to 8". The client picks a weight that lands in that range. If the first set comes in too easy or too hard, adjust the next one.</p></div>
+<p>A common method for main lifts is the <strong>top set and back off sets</strong>: work up to one heavier set at a target RPE, then drop the weight a little for the remaining sets.</p>
+<figure class="fig"><svg viewBox="0 0 1000 252" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="230" height="60" rx="12" fill="#9E9893"/><text x="18" y="38" font-size="20" font-weight="800" fill="#fff" text-anchor="start" font-family="Figtree, Arial, sans-serif">Warm up</text><rect x="246" y="0" width="754" height="60" rx="12" fill="#FFF6EC"/><text x="266" y="38" font-size="19" font-weight="700" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">60 kg × 5, 80 kg × 3, 95 kg × 2</text><rect x="0" y="72" width="230" height="60" rx="12" fill="#ED8008"/><text x="18" y="110" font-size="20" font-weight="800" fill="#fff" text-anchor="start" font-family="Figtree, Arial, sans-serif">Top set</text><rect x="246" y="72" width="754" height="60" rx="12" fill="#FFF6EC"/><text x="266" y="110" font-size="19" font-weight="700" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">105 kg × 5 at RPE 8</text><rect x="0" y="144" width="230" height="60" rx="12" fill="#1565A0"/><text x="18" y="182" font-size="20" font-weight="800" fill="#fff" text-anchor="start" font-family="Figtree, Arial, sans-serif">Back off sets</text><rect x="246" y="144" width="754" height="60" rx="12" fill="#FFF6EC"/><text x="266" y="182" font-size="19" font-weight="700" fill="#272626" text-anchor="start" font-family="Figtree, Arial, sans-serif">3 × 5 at about 95 kg (10% less)</text><text x="0" y="240" font-size="16" font-weight="600" fill="#62605D" text-anchor="start" font-family="Figtree, Arial, sans-serif">If the top set felt like RPE 9.5, take a little more off the back off sets. If RPE 7, add a little.</text></svg><figcaption>Example: using a top set at a target RPE to set the day&#x27;s working weight.</figcaption></figure>
+
+<h2>Combining with percentages</h2>
+<p>You don't have to choose. Many coaches give a percentage as a starting point and an RPE as the guard rail: "4 × 5 at about 75%, stop adding weight at RPE 8". If the client is having a great day they can go a bit heavier, and on a bad day they come down.</p>
+<div class="keep"><div class="chap"><span class="cn">05</span><div><span class="ck">Chapter 5</span><h1>Tracking load with session RPE</h1></div></div><p>Session RPE is a simple way to track overall training load, including cardio and classes. About 30 minutes after a session, ask: "How hard was that whole session, from 0 to 10?" Multiply by the session length in minutes.</p></div>
+<figure class="fig"><svg viewBox="0 0 1000 124" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="0" width="300" height="120" rx="16" fill="#FFF6EC"/><text x="150" y="52" font-size="20" font-weight="800" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">Session RPE</text><text x="150" y="92" font-size="38" font-weight="800" fill="#ED8008" text-anchor="middle" font-family="Bricolage Grotesque, Figtree, Arial, sans-serif">7</text><text x="330" y="76" font-size="40" font-weight="700" fill="#62605D" text-anchor="middle" font-family="Figtree, Arial, sans-serif">×</text><rect x="360" y="0" width="300" height="120" rx="16" fill="#FFF6EC"/><text x="510" y="52" font-size="20" font-weight="800" fill="#272626" text-anchor="middle" font-family="Figtree, Arial, sans-serif">Minutes</text><text x="510" y="92" font-size="38" font-weight="800" fill="#ED8008" text-anchor="middle" font-family="Bricolage Grotesque, Figtree, Arial, sans-serif">60</text><text x="690" y="76" font-size="40" font-weight="700" fill="#62605D" text-anchor="middle" font-family="Figtree, Arial, sans-serif">=</text><rect x="720" y="0" width="280" height="120" rx="16" fill="#ED8008"/><text x="860" y="52" font-size="20" font-weight="800" fill="#fff" text-anchor="middle" font-family="Figtree, Arial, sans-serif">Session load</text><text x="860" y="92" font-size="38" font-weight="800" fill="#fff" text-anchor="middle" font-family="Bricolage Grotesque, Figtree, Arial, sans-serif">420</text></svg><figcaption>Example of session RPE: ask for one 0 to 10 rating about 30 minutes after the session and multiply by its length. Add up a week to track load.</figcaption></figure>
+
+<p>Add up the week. If weekly load jumps sharply from one week to the next, or the client's ratings keep climbing for the same work, that's a sign to ease off.</p>
+<div class="chap"><span class="cn">06</span><div><span class="ck">Chapter 6</span><h1>Common mistakes</h1></div></div>
+
+<div class="mist"><div><b>Using RPE on day one with no explanation</b><span>New clients don't know what failure feels like yet. Teach it, calibrate it, then rely on it.</span></div><div><b>Asking minutes later</b><span>Effort memory fades fast. Ask straight after the set.</span></div><div><b>Treating ratings as exact</b><span>They're estimates. Look at the trend across sessions, together with reps, loads and rep speed.</span></div><div><b>Chasing RPE 10</b><span>Training to failure on every set adds fatigue for little extra gain. Most sets work well at 1 to 3 reps left.</span></div><div><b>Different scales for different coaches</b><span>If two trainers use different scales on the same client, the numbers mean nothing. Agree on one.</span></div></div>
+
+<div class="chap"><span class="cn">07</span><div><span class="ck">Chapter 7</span><h1>Your RPE checklist</h1></div></div>
+
+<ul class="check"><li>Choose one scale for lifting (RIR based RPE) and one for sessions</li><li>Explain RIR to every new client in one sentence</li><li>Calibrate on a safe exercise in the first few sessions</li><li>Ask for a rating straight after each working set</li><li>Record load, reps and RPE together</li><li>Write targets as reps plus an RPE range</li><li>Use top sets and back off sets on main lifts</li><li>Track session RPE × minutes each week</li><li>Ease off when weekly load spikes or ratings climb for the same work</li></ul>
+
+<div class="sources"><h3>Sources and further reading</h3><ul>
+<li>Zourdos MC et al. (2016). Novel resistance training specific rating of perceived exertion scale measuring repetitions in reserve. <em>Journal of Strength and Conditioning Research</em>, 30(1), 267 to 275.</li>
+<li>Helms ER et al. (2016). Application of the repetitions in reserve based rating of perceived exertion scale for resistance training. <em>Strength and Conditioning Journal</em>, 38(4), 42 to 49.</li>
+<li>Halperin I et al. (2022). Accuracy in predicting repetitions to task failure in resistance exercise: a scoping review and exploratory meta-analysis. <em>Sports Medicine</em>, 52, 377 to 390.</li>
+<li>Foster C et al. (2001). A new approach to monitoring exercise training. <em>Journal of Strength and Conditioning Research</em>, 15(1), 109 to 115.</li>
+</ul></div>
+<section class="end"><h2>About this guide</h2>
+<p>This guide is free from Totality 360, an Australian software company. We make Totality, the app personal trainers, studios and gyms use to run their business: programmes, sessions, check-ins, bookings and payments, with a free app for their clients. We also make Totality Nutrition, a food and macro tracker.</p>
+<p><b>More in the series:</b></p><ul><li>Periodisation</li><li>Training for muscle</li><li>Training for strength</li><li>Training the general population</li><li>Training older adults</li><li>Coaching fat loss</li><li>Scope of practice</li><li>Pre-exercise screening</li><li>Keeping gym members</li><li>Safety and incidents in your gym</li><li>Employees and contractors</li></ul><p>All free at <b>totality360.com.au/resources</b>. Step by step guides for the apps are at <b>totality360.com.au/help</b>.</p>
+<p class="small">General information only, not legal, financial, medical or dietary advice. Rules and research change, so check current requirements with the body named in each section before you act on them. © 2026 Totality 360 Pty Ltd, ABN 58 698 902 975.</p></section></main></body></html>
