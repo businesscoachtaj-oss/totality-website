@@ -246,10 +246,10 @@ def build_hub(cfgs):
         ('Coaching your clients', 'Programmes, running sessions and weekly check-ins.', 'Totality-Setup-Guide-Coaching.pdf', 3),
     ]
     free = [
-        ('How to start a personal training business', 'Qualifications, insurance, ABN and GST, pricing and your first clients.', 7),
-        ('Marketing and finding clients', 'Your offer, Google listing, posts, referrals, ads and enquiries.', 6),
-        ('How to write a training programme', 'Overload, volume, frequency, periodisation and fitting it to the person.', 7),
-        ('Nutrition coaching fundamentals', 'Energy balance, protein, supplements and where your scope ends.', 7),
+        ('How to start a personal training business', 'Qualifications, insurance, ABN and GST, pricing and your first clients.', 9),
+        ('Marketing and finding clients', 'Your offer, Google listing, posts, referrals, ads and enquiries.', 7),
+        ('How to write a training programme', 'Overload, volume, frequency, periodisation and fitting it to the person.', 8),
+        ('Nutrition coaching fundamentals', 'Energy balance, protein, supplements and where your scope ends.', 8),
     ]
     free_html = ''.join(f'<a class="pdf" href="/resources.html"><span class="pdf__tag">Free PDF · {n} pages</span><b>{html.escape(t)}</b><span>{html.escape(d)}</span></a>' for t, d, n in free)
     pdf_html = ''.join(f'<a class="pdf" href="/guides/setup/{f}" target="_blank" rel="noopener"><span class="pdf__tag">PDF · {n} pages</span><b>{html.escape(t)}</b><span>{html.escape(d)}</span></a>' for t, d, f, n in pdfs)
