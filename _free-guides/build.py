@@ -5,12 +5,22 @@ Writes /guides/<file>.pdf. Markdown extras:
   :::box Title ... :::   an orange note box
   - [ ] item             checklist item
   ?? Mistake :: why      a common mistake row
+  :::fig name            a graphic from figs.py
 Rules (Taj): Australian English, no dashes, plain and direct, detailed but simple, no upselling."""
 import re, sys, os, html, subprocess, pathlib, markdown
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from figs import FIGS
 HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent / 'guides'
 SERIES = [('how-to-start', 'How to start a personal training business'), ('marketing', 'Marketing and finding clients'),
           ('how-to-program', 'How to write a training programme'), ('nutrition', 'Nutrition coaching fundamentals')]
+# The Crash Course Series (2 Dec 2026): short guides for trainers and gym owners. Front matter: series: crash
+CRASH = [('cc-periodisation', 'Periodisation'), ('cc-rpe-rir', 'RPE and RIR'), ('cc-hypertrophy', 'Training for muscle'),
+         ('cc-strength', 'Training for strength'), ('cc-gen-pop', 'Training the general population'),
+         ('cc-older-adults', 'Training older adults'), ('cc-fat-loss', 'Coaching fat loss'),
+         ('cc-scope-of-practice', 'Scope of practice'), ('cc-screening', 'Pre-exercise screening'),
+         ('cc-retention', 'Keeping gym members'), ('cc-safety', 'Safety and incidents in your gym'),
+         ('cc-hiring', 'Employees and contractors')]
 
 def fm(t):
     meta = {}
@@ -29,6 +39,9 @@ def body(md):
             ch += 1
             out.append(f'<div class="chap"><span class="cn">{ch:02d}</span><div><span class="ck">Chapter {ch}</span><h1>{html.escape(l[2:].strip())}</h1></div></div>')
             i += 1; continue
+        mf = re.match(r'^:::fig\s+(\w+)\s*$', l)
+        if mf:
+            out.append(FIGS[mf.group(1)]()); i += 1; continue
         m = re.match(r'^:::box\s*(.*)$', l)
         if m:
             b = []; i += 1
@@ -39,6 +52,11 @@ def body(md):
             items = []
             while i < len(lines) and lines[i].startswith('- [ ] '): items.append(lines[i][6:]); i += 1
             out.append('<ul class="check">' + ''.join(f'<li>{markdown.markdown(x)[3:-4]}</li>' for x in items) + '</ul>'); continue
+        if l.strip() == ':::sources':
+            b = []; i += 1
+            while lines[i].strip() != ':::': b.append(lines[i]); i += 1
+            i += 1
+            out.append('<div class="sources"><h3>Sources and further reading</h3>' + markdown.markdown(chr(10).join(b)) + '</div>'); continue
         if l.startswith('?? '):
             rows = []
             while i < len(lines) and lines[i].startswith('?? '):
@@ -54,13 +72,18 @@ def build(slug):
     n = int(meta['number'])
     chapters = re.findall(r'^# (.+)$', md, re.M)
     toc = ''.join(f'<li><span>{k+1:02d}</span>{html.escape(c)}</li>' for k, c in enumerate(chapters))
-    others = ''.join(f'<li>{html.escape(t)}</li>' for s, t in SERIES if s != slug)
+    crash = meta.get('series') == 'crash'
+    lst = CRASH if crash else SERIES
+    others = ''.join(f'<li>{html.escape(t)}</li>' for s, t in lst if s != slug)
+    kick = f'Crash course {n} of {len(CRASH)}' if crash else f'Free guide {n} of 4'
+    sname = 'The Crash Course Series' if crash else "The Coach's Starter Series"
+    when = 'December 2026' if crash else 'November 2026'
     css = (HERE / 'free.css').read_text()
     doc = f'''<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><title>{html.escape(meta['title'])}</title><style>{css}</style></head><body>
 <section class="cover"><div class="brand"><img src="icon-totality.png" alt=""><span>Totality <i>360</i></span></div>
-<div class="ctext"><p class="kick">Free guide {n} of 4 · {html.escape(meta['kicker'])}</p><h1 class="ct">{html.escape(meta['title'])}</h1><p class="lede">{html.escape(meta['lede'])}</p></div>
+<div class="ctext"><p class="kick">{kick} · {html.escape(meta['kicker'])}</p><h1 class="ct">{html.escape(meta['title'])}</h1><p class="lede">{html.escape(meta['lede'])}</p></div>
 <div class="inside"><p class="kick">In this guide</p><ol>{toc}</ol></div>
-<p class="cfoot">The Coach's Starter Series · free from totality360.com.au · Australia, November 2026</p></section>
+<p class="cfoot">{sname} · free from totality360.com.au · Australia, {when}</p></section>
 <main>{body(md)}
 <section class="end"><h2>About this guide</h2>
 <p>This guide is free from Totality 360, an Australian software company. We make Totality, the app personal trainers, studios and gyms use to run their business: programmes, sessions, check-ins, bookings and payments, with a free app for their clients. We also make Totality Nutrition, a food and macro tracker.</p>
@@ -72,4 +95,6 @@ def build(slug):
     print(out)
 
 if __name__ == '__main__':
-    for s in (sys.argv[1:] or [s for s, _ in SERIES]): build(s)
+    args = sys.argv[1:]
+    if args == ['crash']: args = [s for s, _ in CRASH]
+    for s in (args or [s for s, _ in SERIES]): build(s)

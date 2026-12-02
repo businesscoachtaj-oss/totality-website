@@ -18,6 +18,8 @@ Qualifications, registration and insurance rules change, and some vary by state.
 
 In Australia the usual path is the **Certificate III in Fitness (SIS30321)**, then the **Certificate IV in Fitness (SIS40221)**. Certificate III qualifies you as a gym instructor. Certificate IV qualifies you as a personal trainer who designs programmes on their own. The qualification is the same across the country. Providers differ in price, how they teach, where they are and how much hands on practice you get.
 
+:::fig start_path
+
 ## Where to study
 
 - **TAFE** in your state. Usually the cheapest option, and the fitness certificates have been offered as Fee-Free TAFE places in several states. Places and eligible courses change, so check with your state's TAFE.
@@ -62,6 +64,8 @@ Training groups in a park? Many councils need a permit, so check yours.
 - **Revenue share.** The gym keeps an agreed cut of each session. Nothing to pay in a quiet week. Clients the gym finds for you usually come with a smaller share for you.
 - **Rent or licence fee.** A flat weekly or monthly fee and you keep everything you charge. The highest ceiling, but you pay it whether you train 5 clients or none.
 
+:::fig start_pay
+
 :::box Know which one you're signing
 "Employed" and "contractor" get used loosely in this industry. A genuine employee gets super and leave. A contractor invoices under their own ABN and gets neither. The ATO has a free employee or contractor check at ato.gov.au if you're not sure.
 :::
@@ -77,6 +81,8 @@ You need an **Australian Business Number** to invoice anyone directly. It's free
 ## GST
 
 You must register for GST once your GST turnover reaches **A$75,000 a year** (or you expect it to), within 21 days. Under that it's optional. Ask an accountant early if you're unsure.
+
+:::fig start_gst
 
 ## Your paperwork
 
@@ -103,6 +109,8 @@ New trainers most often charge too little, usually out of fear of losing clients
 2. **Then look at the local market.** See what trainers with similar experience charge near you. Treat the cheapest prices as a warning, not a target.
 3. **Sell packages, not single sessions.** A block of 8 to 12 sessions, or a weekly or monthly plan, gives you steady income and gives clients a reason to keep going past week one.
 4. **Raise prices for new clients first.** Keep current clients on their rate for a while and start new ones at the higher price.
+
+:::fig start_floor
 
 :::box A quick check
 If no one has ever paused at your price, it's probably too low.

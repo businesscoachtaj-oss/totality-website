@@ -246,11 +246,25 @@ def build_hub(cfgs):
         ('Coaching your clients', 'Programmes, running sessions and weekly check-ins.', 'Totality-Setup-Guide-Coaching.pdf', 3),
     ]
     free = [
-        ('How to start a personal training business', 'Qualifications, insurance, ABN and GST, pricing and your first clients.', 7),
-        ('Marketing and finding clients', 'Your offer, Google listing, posts, referrals, ads and enquiries.', 6),
-        ('How to write a training programme', 'Overload, volume, frequency, periodisation and fitting it to the person.', 7),
-        ('Nutrition coaching fundamentals', 'Energy balance, protein, supplements and where your scope ends.', 7),
+        ('How to start a personal training business', 'Qualifications, insurance, ABN and GST, pricing and your first clients.', 9),
+        ('Marketing and finding clients', 'Your offer, Google listing, posts, referrals, ads and enquiries.', 7),
+        ('How to write a training programme', 'Overload, volume, frequency, periodisation and fitting it to the person.', 8),
+        ('Nutrition coaching fundamentals', 'Energy balance, protein, supplements and where your scope ends.', 8),
     ]
+    crash = [        ('Periodisation', 'Blocks, the linear, undulating and block models, deloads, peaking for a date, and a simple plan for everyday clients.', 7),
+        ('RPE and RIR', 'The effort scales, how accurate clients are, teaching them to rate, setting weights and tracking session load.', 6),
+        ('Training for muscle', 'Weekly sets, how close to failure, rep ranges, frequency and exercise choice, from the research.', 6),
+        ('Training for strength', 'Choosing lifts, sets, reps and effort, warm up ramps, progressing by level and testing strength safely.', 6),
+        ('Training the general population', 'The national movement guidelines, movement patterns, full body sessions and keeping everyday clients consistent.', 6),
+        ('Training older adults', 'Strength, power and balance for clients over 65, simple tests, and keeping sessions safe.', 6),
+        ('Coaching fat loss', 'Energy balance, keeping muscle, daily steps, tracking the trend, and staying inside your nutrition scope.', 6),
+        ('Scope of practice', "What a registered trainer can and can't do, clients with conditions, nutrition limits and when to refer.", 5),
+        ('Pre-exercise screening', 'Using the APSS with every client or member, what a yes answer means, and the four intensity levels.', 6),
+        ('Keeping gym members', 'Measuring churn, the first 90 days, spotting members who are drifting, and fair cancellations.', 5),
+        ('Safety and incidents in your gym', 'WHS duties, managing gym risks, notifiable incidents and records, and 24 hour gym recommendations.', 6),
+        ('Employees and contractors', 'The whole of relationship test, sham contracting, the Fitness Industry Award and Payday Super.', 5),
+    ]
+    crash_html = ''.join(f'<a class="pdf" href="/resources.html#crash-course"><span class="pdf__tag">Free PDF · {n} pages</span><b>{html.escape(t)}</b><span>{html.escape(d)}</span></a>' for t, d, n in crash)
     free_html = ''.join(f'<a class="pdf" href="/resources.html"><span class="pdf__tag">Free PDF · {n} pages</span><b>{html.escape(t)}</b><span>{html.escape(d)}</span></a>' for t, d, n in free)
     pdf_html = ''.join(f'<a class="pdf" href="/guides/setup/{f}" target="_blank" rel="noopener"><span class="pdf__tag">PDF · {n} pages</span><b>{html.escape(t)}</b><span>{html.escape(d)}</span></a>' for t, d, f, n in pdfs)
     old = (OUT / 'index.html').read_text() if (OUT / 'index.html').exists() else ''
@@ -338,6 +352,11 @@ def build_hub(cfgs):
         <h2 class="hub-h">Free guides for personal trainers</h2>
         <p style="margin:-6px 0 16px;color:var(--muted,#62605D)">Starting your business, finding clients, writing programmes and coaching nutrition.</p>
         <div class="pdfs">{free_html}</div>
+      </div>
+      <div class="hub-sub">
+        <h2 class="hub-h">The Crash Course Series</h2>
+        <p style="margin:-6px 0 16px;color:var(--muted,#62605D)">Short guides on periodisation, RPE, muscle, strength, older adults, fat loss, scope of practice, screening, retention, safety and hiring.</p>
+        <div class="pdfs">{crash_html}</div>
       </div>
     </div>
   </section>
