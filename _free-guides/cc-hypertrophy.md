@@ -279,6 +279,8 @@ Every set close to failure (RPE 8 to 9). About 6 to 8 hard sets per major muscle
 
 # Case studies
 
+Illustrative examples, with names and details made up, to show how the ideas apply.
+
 :::case Client 1: Hannah, 29, "wants to tone up"
 **Situation**: 3 days a week, mostly classes until now. Worried about "getting bulky".
 **Approach**: explained that toning means building some muscle and, if she wants, losing some fat; muscle gain is slow and controllable. Full body plan, 3 days, RPE 7 to 8, focus on glutes, back and shoulders because she asked for them.

@@ -236,6 +236,8 @@ Session RPE is one of the simplest ways to track overall training load, includin
 
 # Three worked examples
 
+Illustrative examples, with names and details made up, to show how the ideas apply.
+
 :::case Client 1: Jordan, 24, new to lifting
 **Week 1 to 2**: no RPE yet. Simple sets of 10 with a weight that feels "moderate". Focus on technique.
 **Week 3**: introduce the one sentence explanation and start asking after every set. Jordan says "2 left" on most sets.

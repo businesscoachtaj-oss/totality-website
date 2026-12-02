@@ -220,6 +220,8 @@ Treat maintenance as its own phase with its own goals, often strength or fitness
 
 # Case studies
 
+Illustrative examples, with names and details made up, to show how the ideas apply.
+
 :::case Client 1: Nicole, 42, wants to lose 10 kg
 **Starting point**: 88 kg, 4,000 steps a day, no training, "tried every diet".
 **Plan**: two strength sessions a week, step target raised over 10 weeks to 8,000, three food habits added one at a time (protein at breakfast, water instead of soft drink, plan dinners on Sunday).

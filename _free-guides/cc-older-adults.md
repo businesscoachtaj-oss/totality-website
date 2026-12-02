@@ -238,6 +238,8 @@ Clients with complex or unstable conditions should be trained under guidance fro
 
 # Case studies
 
+Illustrative examples, with names and details made up, to show how the ideas apply.
+
 :::case Client 1: Joan, 74, after a fall
 **Starting point**: fell in the garden 6 months ago, no fracture, now nervous on uneven ground. Chair stand 8 in 30 seconds; timed up and go 13 seconds. GP cleared her for exercise.
 **Plan**: two sessions a week. Sit to stands, leg press, seated row, wall push ups, balance ladder starting with feet together at a rail, floor transfer practice with a bench.

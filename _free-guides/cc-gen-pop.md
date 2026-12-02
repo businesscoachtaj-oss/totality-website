@@ -264,6 +264,8 @@ Clients with health conditions, pain that isn't improving or complex medical his
 
 # Case studies
 
+Illustrative examples, with names and details made up, to show how the ideas apply.
+
 :::case Client 1: Jess, 38, mum of three
 **Starting point**: no exercise since her second child. 3,500 steps a day. Wants "energy and to feel like myself".
 **Plan**: two 45 minute sessions a week in school hours, walking with the pram on two other days. Simple full body plan.

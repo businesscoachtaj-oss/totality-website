@@ -764,17 +764,17 @@ def cc_dup_week():
 
 
 def cc_year():
-    blocks = [(0, 4, 'Build', O), (4, 5, 'D', GR), (5, 9, 'Build', O), (9, 10, 'D', GR), (10, 14, 'Strength', BL), (14, 15, 'D', GR), (15, 18, 'Peak', RD), (18, 20, 'Test, rest', GY),
-              (20, 24, 'Build', O), (24, 25, 'D', GR), (25, 29, 'Build', O), (29, 30, 'D', GR), (30, 34, 'Strength', BL), (34, 35, 'D', GR), (35, 38, 'Peak', RD), (38, 40, 'Test, rest', GY),
-              (40, 46, 'Holiday season: maintain', PU), (46, 52, 'Restart', O)]
+    blocks = [(0, 4, 'Build', O), (4, 5, 'D', GR), (5, 9, 'Build', O), (9, 10, 'D', GR), (10, 14, 'Strength', BL), (14, 15, 'D', GR), (15, 18, 'Peak', RD), (18, 20, 'Test', GY),
+              (20, 24, 'Build', O), (24, 25, 'D', GR), (25, 29, 'Build', O), (29, 30, 'D', GR), (30, 34, 'Strength', BL), (34, 35, 'D', GR), (35, 38, 'Peak', RD), (38, 40, 'Test', GY),
+              (40, 46, 'Maintain', PU), (46, 52, 'Restart', O)]
     b = ''
     for a, z, n, c in blocks:
         x = a / 52 * 1000; w = (z - a) / 52 * 1000
         b += f'<rect x="{x + 1}" y="10" width="{w - 2}" height="70" rx="8" fill="{c}"/>'
-        if w > 60: b += t(x + w / 2, 52, n, 15, '#fff', 800, 'middle')
+        if w > 34: b += t(x + w / 2, 52, n, 13 if w < 70 else 15, '#fff', 800, 'middle')
     for m, lab in enumerate(['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov']):
         b += t(m * 2 * 1000 / 12 + 4, 106, lab, 15, MUT, 700)
-    return svg(1000, 116, b, 'Example year for a recreational lifter with two strength tests. D is a deload week. The plan is a guide and gets rewritten as life happens.')
+    return svg(1000, 116, b, 'Example year for a recreational lifter with two strength tests. The short green blocks are deload weeks. The plan is a guide and gets rewritten as life happens.')
 
 
 # ------------------------------------------------------------------ crash course v2 (RPE, muscle, strength)
@@ -835,7 +835,7 @@ def cc_1rm_methods():
 def cc_bar_path():
     b = ''
     for i, (n, ps) in enumerate([('Squat', ['brace before', 'each rep', 'knees track', 'over toes', 'bar over', 'mid foot']), ('Bench', ['shoulder blades', 'pinned', 'feet planted', 'bar to lower', 'chest']), ('Deadlift', ['bar close', 'to legs', 'push the floor', 'away', 'hips and shoulders', 'rise together'])]):
-        x = i * 340
+        x = i * 337
         b += box(x, 0, 326, 190, SOFT, [O, BL, GR][i]) + t(x + 20, 40, n, 24, INK, 800, font=H) + lines(x + 20, 74, ps, 15, MUT, 600, gap=20)
     return svg(1000, 192, b, 'A few technique cues per lift. Pick one cue at a time; too many cues at once make lifts worse.')
 
@@ -904,6 +904,76 @@ def cc_steps_ramp():
         x = 40 + i * 158; hh = v / 8000 * 190
         b += box(x, base - hh, 128, hh, GR, r=12) + t(x + 64, base - hh + 30, f'{v:,}', 18, '#fff', 800, 'middle') + t(x + 64, base + 26, 'Now' if i == 0 else f'Week {i * 2}', 15, INK, 700, 'middle')
     return svg(1000, 262, b, 'Example: raising a daily step average gradually over 10 weeks. Each step up is small enough to stick.')
+
+
+# ------------------------------------------------------------------ crash course v2 (scope, screening, gyms)
+def cc_referral_list():
+    rows = [['GP', 'new symptoms, clearance, medications, anything unclear'], ['Physiotherapist', 'injuries, pain, rehab'], ['Accredited Exercise Physiologist', 'exercise for medical conditions and injuries'],
+            ['Accredited Practising Dietitian', 'meal plans, medical nutrition, disordered eating'], ['Psychologist', 'mental health, disordered eating, big life stress'], ['Podiatrist', 'feet, footwear, lower leg pain']]
+    return table_fig(['Who', 'Refer for'], rows, [400, 600], 'Who to refer to. Build a short list of local professionals you trust.', [RD, BL, BL, GR, PU, GY], size=15)
+
+
+def cc_red_flags():
+    rows = [['Chest pain, pressure or tightness', 'stop, call 000 if severe or ongoing'], ['Fainting, dizziness, confusion', 'stop, sit or lie them down, get help'],
+            ['Unusual breathlessness', 'stop, assess, refer'], ['New numbness, tingling, weakness', 'stop that exercise, refer'], ['Sharp or worsening joint pain', 'stop or modify, refer if it persists'],
+            ['Unexplained weight loss, night pain, fevers', 'refer to their GP']]
+    return table_fig(['Warning sign', 'What to do'], rows, [480, 520], 'Warning signs that mean stop and refer. If in doubt, stop.', [RD, RD, O, O, O, BL], size=15)
+
+
+def cc_q7():
+    b = box(0, 0, 300, 120, SOFT) + t(150, 46, 'Moderate minutes', 17, INK, 800, 'middle') + t(150, 96, '90', 40, BL, 800, 'middle', H)
+    b += t(330, 76, '+', 40, MUT, 700, 'middle')
+    b += box(360, 0, 300, 120, SOFT) + t(510, 46, 'Vigorous minutes × 2', 17, INK, 800, 'middle') + t(510, 96, '30 × 2', 40, O, 800, 'middle', H)
+    b += t(690, 76, '=', 40, MUT, 700, 'middle')
+    b += box(720, 0, 280, 120, GR) + t(860, 46, 'Weighted total', 17, '#fff', 800, 'middle') + t(860, 96, '150', 40, '#fff', 800, 'middle', H)
+    return svg(1000, 124, b, 'Question 7 example: vigorous minutes count double. Under 150 weighted minutes a week means start light to moderate and build up.')
+
+
+def cc_ltv():
+    b = box(0, 0, 300, 120, SOFT) + t(150, 46, 'Monthly fee', 17, INK, 800, 'middle') + t(150, 96, '$70', 40, O, 800, 'middle', H)
+    b += t(330, 76, '×', 40, MUT, 700, 'middle')
+    b += box(360, 0, 300, 120, SOFT) + t(510, 46, 'Average months stayed', 17, INK, 800, 'middle') + t(510, 96, '14', 40, O, 800, 'middle', H)
+    b += t(690, 76, '=', 40, MUT, 700, 'middle')
+    b += box(720, 0, 280, 120, O) + t(860, 46, 'Value of a member', 17, '#fff', 800, 'middle') + t(860, 96, '$980', 40, '#fff', 800, 'middle', H)
+    return svg(1000, 124, b, 'Example: a member\'s lifetime value. Keeping members 3 months longer on average is worth $210 each here.')
+
+
+def cc_survival():
+    import math
+    b = ''; gx, gy, gw, gh = 80, 20, 870, 200
+    b += f'<line x1="{gx}" y1="{gy + gh}" x2="{gx + gw}" y2="{gy + gh}" stroke="{LINE}" stroke-width="2"/>'
+    for rate, c, lab, dy in [(0.05, GY, '5% monthly churn', 30), (0.03, O, '3% monthly churn', -16)]:
+        pts = ' '.join(f'{gx + m / 24 * gw},{gy + gh - (1 - rate) ** m * gh}' for m in range(25))
+        b += f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="6"/>'
+        b += t(gx + gw * 0.62, gy + gh - (1 - rate) ** 15 * gh + dy, f'{lab}: {round(100 * (1 - rate) ** 24)}% left after 2 years', 16, c, 800, 'middle')
+    for m in (0, 6, 12, 18, 24): b += t(gx + m / 24 * gw, gy + gh + 26, f'{m} mo', 15, MUT, 600, 'middle')
+    return svg(1000, 250, b, 'Of 100 members who join together, how many are left after 2 years at two churn rates. Small monthly differences add up.')
+
+
+def cc_hierarchy():
+    lv = [('Eliminate', 'remove the hazard', GR), ('Substitute', 'swap for something safer', GR), ('Isolate', 'separate people from it', BL), ('Engineering', 'safety bars, guards, mats', BL), ('Admin', 'rules, signs, training', O), ('PPE', 'gloves, shoes', RD)]
+    b = ''
+    for i, (n, sd, c) in enumerate(lv):
+        w = 1000 - i * 90; x = i * 45; y = i * 46
+        b += f'<rect x="{x}" y="{y}" width="{w}" height="40" rx="10" fill="{c}"/>' + t(x + 18, y + 27, n, 18, '#fff', 800) + t(x + w - 18, y + 27, sd, 16, '#fff', 600, 'end')
+    return svg(1000, 276, b, 'The hierarchy of controls. Work from the top: the higher the control, the better it protects people.')
+
+
+def cc_inspect():
+    rows = [['Daily', 'walkways clear, spills, cables, broken equipment tagged out, first aid kit', 'staff on shift'], ['Weekly', 'cables, pins, pulleys, upholstery, bolts on racks and benches', 'manager or nominated staff'],
+            ['Monthly', 'AED status light and pads, emergency lights, signage, extinguishers visible', 'manager'], ['As the maker says', 'servicing of cardio and plate loaded machines', 'qualified technician']]
+    return table_fig(['When', 'Check', 'Who'], rows, [200, 560, 240], 'An example inspection schedule. Log every check and every fix.', [O, O, BL, GY], size=15)
+
+
+def cc_pt_models():
+    rows = [['Employee PT', 'gym sets hours and prices; pays award wages and super', 'gym keeps session income'], ['Rent paying PT', 'own business; pays the gym a weekly fee', 'PT keeps session income'],
+            ['Commission split', 'PT runs sessions, gym takes a share', 'depends on the real arrangement']]
+    return table_fig(['Model', 'How it works', 'Income'], rows, [240, 470, 290], 'Common ways gyms work with trainers. How it works day to day decides the legal relationship.', [BL, O, PU], size=15)
+
+
+def cc_hiring_steps():
+    return steps([('Decide', ['employee or', 'contractor']), ('Advertise', ['role, pay,', 'requirements']), ('Check', ['registration, first', 'aid, insurance']), ('Paperwork', ['contract, Fair Work', 'statements, TFN']), ('Induct', ['safety, systems,', 'expectations'])],
+                 'Bringing on a trainer. Each step is covered in this guide.', h=190)
 
 
 FIGS = {k: v for k, v in globals().items() if k.startswith(('program_', 'nutri_', 'start_', 'mkt_', 'cc_')) and callable(v)}

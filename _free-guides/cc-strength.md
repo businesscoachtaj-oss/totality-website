@@ -232,6 +232,8 @@ Alternate A and B. Add weight each session while all sets are completed with goo
 
 # Case studies
 
+Illustrative examples, with names and details made up, to show how the ideas apply.
+
 :::case Client 1: Tom, 31, first strength programme
 **Start**: squat 60 kg × 5, bench 50 kg × 5, trap bar deadlift 80 kg × 5. 3 days a week.
 **Plan**: beginner programme above, adding 2.5 kg a session on squat and deadlift, 1.25 kg on bench.
