@@ -705,4 +705,76 @@ def cc_payday():
     return svg(1000, 160, b, 'Payday Super, from 1 July 2026: super is due each payday and must reach the employee\'s fund within 7 business days (20 for a new employee\'s first payment).')
 
 
+# ------------------------------------------------------------------ crash course v2 (periodisation)
+def cc_ff():
+    import math
+    b = ''; gx, gy, gw, gh = 70, 30, 880, 220
+    b += f'<line x1="{gx}" y1="{gy + gh}" x2="{gx + gw}" y2="{gy + gh}" stroke="{LINE}" stroke-width="2"/>'
+    def series(f):
+        return ' '.join(f'{gx + d / 40 * gw},{gy + gh - f(d) * gh}' for d in range(0, 41))
+    fit = lambda d: 0.25 + 0.5 * (1 - math.exp(-d / 18))
+    fat = lambda d: (0.15 + 0.45 * (1 - math.exp(-d / 6))) if d < 28 else (0.15 + 0.45 * (1 - math.exp(-28 / 6))) * math.exp(-(d - 28) / 3)
+    perf = lambda d: 0.3 + 0.85 * (fit(d) - fat(d))
+    b += f'<rect x="{gx + 28 / 40 * gw}" y="{gy}" width="{12 / 40 * gw}" height="{gh}" fill="#EAF6EF"/>' + t(gx + 34 / 40 * gw, gy + 22, 'deload', 16, GR, 800, 'middle')
+    b += f'<polyline points="{series(fit)}" fill="none" stroke="{BL}" stroke-width="5"/>'
+    b += f'<polyline points="{series(fat)}" fill="none" stroke="{RD}" stroke-width="5" stroke-dasharray="10 7"/>'
+    b += f'<polyline points="{series(perf)}" fill="none" stroke="{O}" stroke-width="7"/>'
+    b += t(gx + 6, gy + gh + 28, 'Start of block', 15, MUT, 600) + t(gx + gw, gy + gh + 28, 'After the deload', 15, MUT, 600, 'end')
+    items = [('Fitness', BL), ('Fatigue', RD), ('What the client can show', O)]
+    for i, (n, c) in enumerate(items):
+        b += f'<rect x="{gx + i * 250}" y="{gy + gh + 46}" width="22" height="8" rx="4" fill="{c}"/>' + t(gx + 30 + i * 250, gy + gh + 56, n, 16, INK, 700)
+    return svg(1000, 320, b, 'The fitness and fatigue idea. Hard training builds fitness slowly and fatigue quickly. When fatigue drops in a deload, the fitness underneath shows. An illustration, not real data.')
+
+
+def cc_sra():
+    import math
+    b = ''; gx, gy, gw, gh = 70, 20, 880, 200; base = gy + gh * 0.72
+    b += f'<line x1="{gx}" y1="{base}" x2="{gx + gw}" y2="{base}" stroke="{LINE}" stroke-width="2" stroke-dasharray="6 6"/>' + t(gx + gw, base + 22, 'starting level', 15, MUT, 700, 'end')
+    def lvl(k, d):
+        return k * 0.15 + (-0.25 * math.sin(math.pi * d / 45) if d < 45 else 0.15 * math.sin(math.pi * (d - 45) / 110))
+    pts = []
+    for k in range(3):
+        for d in range(0, 101):
+            pts.append(f'{gx + (k * 100 + d) / 300 * gw},{base - gh * lvl(k, d)}')
+    b += f'<polyline points="{" ".join(pts)}" fill="none" stroke="{O}" stroke-width="6"/>'
+    for k, lab in enumerate(['Session 1', 'Session 2', 'Session 3']):
+        x = gx + k * 100 / 300 * gw; y = base - gh * k * 0.15
+        b += f'<circle cx="{x}" cy="{y}" r="9" fill="{INK}"/>' + t(x + 4, y - 18, lab, 15, INK, 700)
+    b += t(gx + 22 / 300 * gw, base + gh * 0.25 + 26, 'tired', 15, RD, 800, 'middle') + t(gx + 72 / 300 * gw, base + 26, 'recovered, a bit better', 15, GR, 800, 'middle')
+    return svg(1000, 240, b, 'Stimulus, recovery, adaptation. Each session makes the client a bit worse for a while, then a bit better than before. The next session lands best near the top of the curve.')
+
+
+def cc_volume_ramp():
+    sets = [10, 12, 14, 16, 6]
+    b = ''; base = 230
+    for i, v in enumerate(sets):
+        x = 40 + i * 190; hh = v * 11.5; dl = i == 4
+        b += box(x, base - hh, 150, hh, GR if dl else O, r=12)
+        b += t(x + 75, base - hh + 34, f'{v} sets', 20, '#fff', 800, 'middle') + t(x + 75, base + 28, 'Deload' if dl else f'Week {i + 1}', 16, INK, 700, 'middle')
+    return svg(1000, 262, b, 'Example: weekly hard sets for one muscle across a 5 week block. Start near the low end of what works, add a little each week, then deload.')
+
+
+def cc_dup_week():
+    days = [('Monday', 'Heavy', '5 × 3 at RPE 8', RD), ('Wednesday', 'Moderate', '4 × 6 at RPE 7 to 8', O), ('Friday', 'Volume', '3 × 10 at RPE 7', BL)]
+    b = ''
+    for i, (d, n, s, c) in enumerate(days):
+        x = i * 340
+        b += box(x, 0, 326, 150, c, r=14) + t(x + 20, 40, d, 17, '#fff', 700) + t(x + 20, 86, n, 30, '#fff', 800, font=H) + t(x + 20, 126, s, 18, '#fff', 700)
+    return svg(1000, 152, b, 'Daily undulating periodisation: the same lift trained three ways in one week. Here, a squat.')
+
+
+def cc_year():
+    blocks = [(0, 4, 'Build', O), (4, 5, 'D', GR), (5, 9, 'Build', O), (9, 10, 'D', GR), (10, 14, 'Strength', BL), (14, 15, 'D', GR), (15, 18, 'Peak', RD), (18, 20, 'Test, rest', GY),
+              (20, 24, 'Build', O), (24, 25, 'D', GR), (25, 29, 'Build', O), (29, 30, 'D', GR), (30, 34, 'Strength', BL), (34, 35, 'D', GR), (35, 38, 'Peak', RD), (38, 40, 'Test, rest', GY),
+              (40, 46, 'Holiday season: maintain', PU), (46, 52, 'Restart', O)]
+    b = ''
+    for a, z, n, c in blocks:
+        x = a / 52 * 1000; w = (z - a) / 52 * 1000
+        b += f'<rect x="{x + 1}" y="10" width="{w - 2}" height="70" rx="8" fill="{c}"/>'
+        if w > 60: b += t(x + w / 2, 52, n, 15, '#fff', 800, 'middle')
+    for m, lab in enumerate(['Jan', 'Mar', 'May', 'Jul', 'Sep', 'Nov']):
+        b += t(m * 2 * 1000 / 12 + 4, 106, lab, 15, MUT, 700)
+    return svg(1000, 116, b, 'Example year for a recreational lifter with two strength tests. D is a deload week. The plan is a guide and gets rewritten as life happens.')
+
+
 FIGS = {k: v for k, v in globals().items() if k.startswith(('program_', 'nutri_', 'start_', 'mkt_', 'cc_')) and callable(v)}
