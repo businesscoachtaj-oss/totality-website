@@ -13,7 +13,8 @@ RAW = os.path.join(HERE, '..', 'raw')
 OUT = os.path.join(HERE, '..')
 
 NAMES = ['we-can-lift-it', 'creation-of-gains', 'thinking-about-leg-day', 'great-wave-of-gains',
-         'vitruvian-lifter', 'ring-of-gyges', 'icarus', 'drop-bear-country', 'strength-tarot']
+         'vitruvian-lifter', 'ring-of-gyges', 'icarus', 'drop-bear-country', 'strength-tarot',
+         'nekomancer', 'dumpster-druid']
 
 def smooth(t):
     t = max(0.0, min(1.0, t))
