@@ -6,3 +6,4 @@ https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/demo/har
 https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/demo/carter-tee-black.jpg
 https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/demo/carter-cap-black.jpg
 
+https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/merch-public?seller=totality

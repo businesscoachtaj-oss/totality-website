@@ -24,7 +24,7 @@ jobs:
           for line in open('mock/manifest.txt'):
               u = line.strip()
               if not u: continue
-              if not u.split('?')[0].endswith('.json'):
+              if not (u.split('?')[0].endswith('.json') or '/functions/v1/' in u):
                   if u in mp: continue
                   try:
                       b = get(u); ext = '.png' if b[:4] == b'\x89PNG' else '.jpg'
@@ -35,6 +35,7 @@ jobs:
                   continue
               data = get(u)
               name = u.rstrip('/').split('/')[-1].split('?')[0]
+              if '/functions/v1/' in u: name = name + '-' + u.split('=')[-1] + '.json'
               open(f'mock/{name}', 'wb').write(data)
               urls = set(re.findall(r'https?://[^"\s]+', data.decode('utf-8', 'ignore')))
               for x in sorted(urls):
