@@ -11,6 +11,8 @@
   if (!gear || !kit) return;
   var state = { live: false, products: [], gearGroup: 'all' };
 
+  var ORDER = ['XXS', 'XS', 'S', 'S/M', 'M', 'M/L', 'L', 'L/XL', 'XL', '2XL', 'XXL', '3XL', '4XL', '5XL', '6XL'];
+  function sortSizes(a) { return a.slice().sort(function (x, y) { var i = ORDER.indexOf(String(x).toUpperCase()), j = ORDER.indexOf(String(y).toUpperCase()); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }); }
   function aud(c) { var v = (c || 0) / 100; return 'A$' + (Number.isInteger(v) ? v : v.toFixed(2)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
   function el(html) { var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
@@ -48,7 +50,7 @@
     if (!dlg) return;
     var colour = (p.colours[0] || {}).name || null, size = null, qty = 1;
     function variantsFor() { return p.variants.filter(function (v) { return !colour || !v.colour || v.colour === colour; }); }
-    function sizes() { var s = []; variantsFor().forEach(function (v) { if (v.size && s.indexOf(v.size) < 0) s.push(v.size); }); return s; }
+    function sizes() { var s = []; variantsFor().forEach(function (v) { if (v.size && s.indexOf(v.size) < 0) s.push(v.size); }); return sortSizes(s); }
     function draw() {
       var c = p.colours.filter(function (x) { return x.name === colour; })[0];
       var pic = (c && c.image) || p.image;
