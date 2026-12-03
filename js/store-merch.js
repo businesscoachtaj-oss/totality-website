@@ -126,8 +126,15 @@
   var gmore = document.getElementById('gear-more');
   if (gmore) gmore.addEventListener('click', function () { state.limit += PAGE; render(); });
 
+  // ADDED (4 Dec 2026, Taj): Totality's own gear and equipment stay hidden (sections, jump links and the
+  // hero words) until the merch store switch is on. Programmes are always shown.
+  function showSections() {
+    document.querySelectorAll('[data-merch-section]').forEach(function (n) { n.hidden = !state.live; });
+    if (state.live) document.querySelectorAll('[data-live-text]').forEach(function (n) { n.textContent = n.getAttribute('data-live-text'); });
+  }
+
   fetch(API + 'merch-public?seller=totality')
     .then(function (r) { return r.json(); })
-    .then(function (d) { state.live = !!d.live; state.products = d.products || []; render(); })
+    .then(function (d) { state.live = !!d.live; state.products = d.products || []; showSections(); render(); })
     .catch(function () { /* the static note stays */ });
 })();

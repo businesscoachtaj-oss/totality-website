@@ -186,12 +186,12 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 <section class="page-hero page-hero--tint">
   <div class="container">
     <p class="kicker">Totality Store</p>
-    <h1>Programmes, gear and gym equipment</h1>
-    <p class="lead store-note">Download a training programme, grab some Totality gear or kit out your home gym.</p>
+    <h1 data-live-text="Programmes, gear and gym equipment">Training programmes</h1>
+    <p class="lead store-note" data-live-text="Download a training programme, grab some Totality gear or kit out your home gym.">Download a training programme.</p>
     <div class="store-jump">
       <a class="btn btn--primary btn--sm" href="#programmes">Programmes</a>
-      <a class="btn btn--ghost btn--sm" href="#gear">Totality gear</a>
-      <a class="btn btn--ghost btn--sm" href="#equipment">Gym equipment</a>
+      <a class="btn btn--ghost btn--sm" href="#gear" data-merch-section hidden>Totality gear</a>
+      <a class="btn btn--ghost btn--sm" href="#equipment" data-merch-section hidden>Gym equipment</a>
     </div>
   </div>
 </section>
@@ -468,7 +468,9 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section class="section section--tint" id="gear">
+<!-- CHANGED (4 Dec 2026, Taj: keep Totality's own store hidden while the kit is built and artists are found):
+     gear and equipment stay hidden until the merch store switch is on in Super Admin. -->
+<section class="section section--tint" id="gear" data-merch-section hidden>
   <div class="container">
     <div class="section-head">
       <h2>Totality gear</h2>
@@ -494,7 +496,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section class="section" id="equipment">
+<section class="section" id="equipment" data-merch-section hidden>
   <div class="container">
     <div class="section-head">
       <h2>Gym equipment</h2>
@@ -685,7 +687,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 <script src="/data/plans.js"></script>
 <script src="/js/plans-ui.js"></script>
 <script src="/js/nav.js" defer></script>
-<script src="/js/store-merch.js?v=3" defer></script>
+<script src="/js/store-merch.js?v=4" defer></script>
 <script src="/js/tali-live.js?v=3" defer></script>
 <script src="/js/tali-sprites.js?v=5" defer></script>
 </body>
