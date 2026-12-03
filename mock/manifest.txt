@@ -1,0 +1,7 @@
+https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/demo/merch-fixture.json
+https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/demo/harbour-tee-black.jpg
+https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/demo/harbour-hoodie-black.jpg
+https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/demo/harbour-cap-navy.jpg
+https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/demo/harbour-bottle-charcoal.jpg
+https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/demo/carter-tee-black.jpg
+https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/demo/carter-cap-black.jpg

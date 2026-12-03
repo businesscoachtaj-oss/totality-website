@@ -1,0 +1,57 @@
+# ADDED (3 Dec 2026): app screenshot helper (branch mock-assets only, never merged). Downloads the
+# merch fixture JSON named in mock/manifest.txt and every picture it mentions, so the app screenshots
+# show the suppliers' real photos. Writes mock/files/* and mock/map.json (url -> file).
+name: Mock assets
+on:
+  push:
+    branches: [mock-assets]
+    paths: ['mock/manifest.txt', '.github/workflows/mock-assets.yml']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re, urllib.request
+          os.makedirs('mock/files', exist_ok=True)
+          mp = json.load(open('mock/map.json')) if os.path.exists('mock/map.json') else {}
+          def get(u):
+              return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
+          for line in open('mock/manifest.txt'):
+              u = line.strip()
+              if not u: continue
+              if not u.split('?')[0].endswith('.json'):
+                  if u in mp: continue
+                  try:
+                      b = get(u); ext = '.png' if b[:4] == b'\x89PNG' else '.jpg'
+                      f = 'mock/files/' + hashlib.sha1(u.encode()).hexdigest()[:16] + ext
+                      open(f, 'wb').write(b); mp[u] = f; print('ok', u[:80])
+                  except Exception as e:
+                      print('fail', u[:80], e)
+                  continue
+              data = get(u)
+              name = u.rstrip('/').split('/')[-1].split('?')[0]
+              open(f'mock/{name}', 'wb').write(data)
+              urls = set(re.findall(r'https?://[^"\s]+', data.decode('utf-8', 'ignore')))
+              for x in sorted(urls):
+                  if x in mp or not re.search(r'(cdn\.printful|printful-upload|cjdropshipping|supabase\.co/storage)', x): continue
+                  try:
+                      b = get(x)
+                      ext = '.png' if b[:4] == b'\x89PNG' else '.jpg'
+                      f = 'mock/files/' + hashlib.sha1(x.encode()).hexdigest()[:16] + ext
+                      open(f, 'wb').write(b); mp[x] = f; print('ok', x[:80])
+                  except Exception as e:
+                      print('fail', x[:80], e)
+          json.dump(mp, open('mock/map.json', 'w'), indent=0)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "Totality bot"
+          git config user.email "noreply@anthropic.com"
+          git add mock
+          git diff --cached --quiet || git commit -m "Mock assets"
+          git push
