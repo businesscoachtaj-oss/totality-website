@@ -22,12 +22,13 @@ jobs:
           API = 'https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/merch-public?seller=totality'
           d = json.load(urllib.request.urlopen(urllib.request.Request(API, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60))
           items = []
-          for p in d.get('products', []):
-              shots = p.get('mockups') or []
+          prods = sorted(d.get('products', []), key=lambda p: not p.get('design'))
+          for p in prods:
+              shots = [c for c in (p.get('colours') or []) if c.get('image')]
               if shots:
-                  for s in shots: items.append((p.get('title', ''), s.get('colour', ''), p.get('price_cents', 0), s.get('url')))
-              elif p.get('main_image'):
-                  items.append((p.get('title', ''), '', p.get('price_cents', 0), p.get('main_image')))
+                  for c in shots: items.append((p.get('title', ''), c.get('name', ''), p.get('price_cents', 0), c.get('image')))
+              elif p.get('image'):
+                  items.append((p.get('title', ''), '', p.get('price_cents', 0), p.get('image')))
           items = [i for i in items if i[3] and i[3].startswith('http')]
           print('photos', len(items))
           def get(u):
