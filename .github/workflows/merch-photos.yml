@@ -1,0 +1,43 @@
+# ADDED (3 Dec 2026): copies the suppliers' real product photos (and logo mockups) listed in
+# merch/photos.txt into merch/photos/, so the store page serves them from our own site.
+name: Merch photos
+on:
+  push:
+    paths: ['merch/photos.txt', '.github/workflows/merch-photos.yml']
+permissions:
+  contents: write
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and resize
+        run: |
+          pip install --quiet pillow
+          mkdir -p merch/photos
+          python3 - <<'PY'
+          import os, urllib.request, io
+          from PIL import Image
+          for line in open('merch/photos.txt'):
+              parts = line.split()
+              if len(parts) != 2: continue
+              name, url = parts
+              out = f'merch/photos/{name}.jpg'
+              if os.path.exists(out): continue
+              try:
+                  data = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()
+                  im = Image.open(io.BytesIO(data))
+                  if im.mode in ('RGBA', 'LA', 'P'):
+                      im = im.convert('RGBA'); bg = Image.new('RGB', im.size, 'white'); bg.paste(im, mask=im.split()[-1]); im = bg
+                  im = im.convert('RGB'); im.thumbnail((1200, 1200)); im.save(out, quality=85)
+                  print('ok', name)
+              except Exception as e:
+                  print('fail', name, e)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "Totality bot"
+          git config user.email "noreply@anthropic.com"
+          git add merch/photos
+          git diff --cached --quiet || git commit -m "Merch: product photos from the suppliers"
+          git push
