@@ -119,8 +119,8 @@ def low_battery():
            f'<rect x="900" y="230" width="50" height="120" rx="14" fill="{BONE}"/>'
            f'<rect x="290" y="180" width="110" height="220" rx="14" fill="{RED}"/>'
            + lettering(text_d('ArchivoBlack-Regular', '3%', 120, 650, 335), BONE))
-    foot = (lettering(text_d('ArchivoBlack-Regular', 'LEG DAY', 150, W / 2, 1290), OR, INK, 8)
-            + lettering(text_d('ArchivoBlack-Regular', 'DRAINED ME', 118, W / 2, 1420), BONE, INK, 8)
+    foot = (lettering(text_d('ArchivoBlack-Regular', 'SOCIAL BATTERY', fit('ArchivoBlack-Regular', 'SOCIAL BATTERY', 130, 1060), W / 2, 1290), OR, INK, 8)
+            + lettering(text_d('ArchivoBlack-Regular', 'CRITICALLY LOW', fit('ArchivoBlack-Regular', 'CRITICALLY LOW', 104, 1000), W / 2, 1420), BONE, INK, 8)
             + wordmark(1525, 30))
     c = render(bat)
     place(c, tali('rug', 640, 8), W / 2, 520)

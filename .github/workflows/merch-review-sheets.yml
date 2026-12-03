@@ -1,0 +1,72 @@
+# ADDED (4 Dec 2026, Taj: "show me the mockups"): builds contact sheets of every product photo in
+# Totality's store (from merch-public) into merch/review/, so they can be reviewed in one look.
+# Runs when merch/review/request.txt changes. Read only: changes nothing in the store.
+name: Merch review sheets
+on:
+  push:
+    paths: ['merch/review/request.txt', '.github/workflows/merch-review-sheets.yml']
+permissions:
+  contents: write
+jobs:
+  sheets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build sheets
+        run: |
+          pip install --quiet pillow
+          python3 - <<'PY'
+          import io, json, os, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+          from PIL import Image, ImageDraw, ImageFont
+          API = 'https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/merch-public?seller=totality'
+          d = json.load(urllib.request.urlopen(urllib.request.Request(API, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60))
+          items = []
+          for p in d.get('products', []):
+              shots = p.get('mockups') or []
+              if shots:
+                  for s in shots: items.append((p.get('title', ''), s.get('colour', ''), p.get('price_cents', 0), s.get('url')))
+              elif p.get('main_image'):
+                  items.append((p.get('title', ''), '', p.get('price_cents', 0), p.get('main_image')))
+          items = [i for i in items if i[3] and i[3].startswith('http')]
+          print('photos', len(items))
+          def get(u):
+              try:
+                  im = Image.open(io.BytesIO(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60).read()))
+                  if im.mode in ('RGBA', 'LA', 'P'):
+                      im = im.convert('RGBA'); bg = Image.new('RGB', im.size, 'white'); bg.paste(im, mask=im.split()[-1]); im = bg
+                  im = im.convert('RGB'); im.thumbnail((300, 300)); return im
+              except Exception as e:
+                  print('fail', u, e); return None
+          with ThreadPoolExecutor(12) as ex: thumbs = list(ex.map(get, [i[3] for i in items]))
+          f = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 15)
+          g = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 14)
+          COLS, ROWS, TW, TH = 6, 6, 300, 360
+          per = COLS * ROWS
+          os.makedirs('merch/review', exist_ok=True)
+          for old in os.listdir('merch/review'):
+              if old.startswith('sheet-'): os.remove(os.path.join('merch/review', old))
+          pages = (len(items) + per - 1) // per
+          for pg in range(pages):
+              sheet = Image.new('RGB', (COLS * TW + 20, ROWS * TH + 20), (245, 245, 243))
+              dr = ImageDraw.Draw(sheet)
+              for k in range(per):
+                  i = pg * per + k
+                  if i >= len(items): break
+                  x, y = 10 + (k % COLS) * TW, 10 + (k // COLS) * TH
+                  t = thumbs[i]
+                  if t: sheet.paste(t, (x + (TW - 10 - t.width) // 2, y + (300 - t.height) // 2))
+                  title, colour, price, _ = items[i]
+                  title = title if len(title) <= 34 else title[:33] + '...'
+                  dr.text((x + 4, y + 304), f'{i+1}. {title}', fill=(20, 20, 20), font=f)
+                  dr.text((x + 4, y + 326), f'{colour}  A${price/100:.0f}'.strip(), fill=(90, 90, 90), font=g)
+              sheet.save(f'merch/review/sheet-{pg+1:02d}.jpg', quality=82)
+              print('sheet', pg + 1)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "Totality bot"
+          git config user.email "noreply@anthropic.com"
+          git add merch/review
+          git diff --cached --quiet || git commit -m "Merch: review sheets of the store photos"
+          git push
