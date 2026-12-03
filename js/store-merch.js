@@ -9,7 +9,10 @@
   var gear = document.getElementById('gear-list');
   var kit = document.getElementById('equipment-list');
   if (!gear || !kit) return;
-  var state = { live: false, products: [], gearGroup: 'all' };
+  // CHANGED (4 Dec 2026, Taj: "I want us to have all the items"): hundreds of items now, so a Style
+  // filter (designs or logo), item counts in the dropdowns and 24 at a time with Show more.
+  var PAGE = 24;
+  var state = { live: false, products: [], gearGroup: 'all', gearStyle: 'all', limit: PAGE };
 
   var ORDER = ['XXS', 'XS', 'S', 'S/M', 'M', 'M/L', 'L', 'L/XL', 'XL', '2XL', 'XXL', '3XL', '4XL', '5XL', '6XL'];
   function sortSizes(a) { return a.slice().sort(function (x, y) { var i = ORDER.indexOf(String(x).toUpperCase()), j = ORDER.indexOf(String(y).toUpperCase()); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j); }); }
@@ -30,14 +33,28 @@
   }
 
   function render() {
-    var apparel = state.products.filter(function (p) { return p.kind === 'logo'; });
+    // Designs first, then the logo range; each in the order it was added.
+    var apparel = state.products.filter(function (p) { return p.kind === 'logo'; })
+      .map(function (p, i) { return { p: p, i: i }; })
+      .sort(function (a, b) { return (b.p.design ? 1 : 0) - (a.p.design ? 1 : 0) || a.i - b.i; })
+      .map(function (x) { return x.p; });
     var gearItems = state.products.filter(function (p) { return p.kind !== 'logo'; });
-    var groups = []; apparel.forEach(function (p) { if (groups.indexOf(p.group) < 0) groups.push(p.group); });
+    var styled = apparel.filter(function (p) { return state.gearStyle === 'all' || (state.gearStyle === 'design' ? p.design : !p.design); });
+    var counts = {}; styled.forEach(function (p) { counts[p.group] = (counts[p.group] || 0) + 1; });
     var sel = document.getElementById('gear-group');
-    if (sel && sel.options.length <= 1) groups.forEach(function (g) { var o = document.createElement('option'); o.value = g; o.textContent = g; sel.appendChild(o); });
-    var shown = apparel.filter(function (p) { return state.gearGroup === 'all' || p.group === state.gearGroup; });
+    if (sel) {
+      var keep = state.gearGroup;
+      sel.innerHTML = '<option value="all">All gear (' + styled.length + ')</option>' + Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; }).map(function (g) { return '<option value="' + esc(g) + '">' + esc(g) + ' (' + counts[g] + ')</option>'; }).join('');
+      if (keep !== 'all' && !counts[keep]) { keep = 'all'; state.gearGroup = 'all'; }
+      sel.value = keep;
+    }
+    var shown = styled.filter(function (p) { return state.gearGroup === 'all' || p.group === state.gearGroup; });
     gear.innerHTML = ''; kit.innerHTML = '';
-    shown.forEach(function (p) { gear.appendChild(card(p)); });
+    shown.slice(0, state.limit).forEach(function (p) { gear.appendChild(card(p)); });
+    var more = document.getElementById('gear-more');
+    if (more) { more.hidden = shown.length <= state.limit; more.textContent = 'Show more (' + (shown.length - Math.min(shown.length, state.limit)) + ' more)'; }
+    var count = document.getElementById('gear-count');
+    if (count) count.textContent = shown.length ? 'Showing ' + Math.min(shown.length, state.limit) + ' of ' + shown.length : '';
     gearItems.forEach(function (p) { kit.appendChild(card(p)); });
     if (!shown.length) gear.appendChild(el('<p class="store-note">Nothing here yet.</p>'));
     if (!gearItems.length) kit.appendChild(el('<p class="store-note">Nothing here yet.</p>'));
@@ -103,7 +120,11 @@
   }
 
   var gsel = document.getElementById('gear-group');
-  if (gsel) gsel.addEventListener('change', function () { state.gearGroup = gsel.value; render(); });
+  if (gsel) gsel.addEventListener('change', function () { state.gearGroup = gsel.value; state.limit = PAGE; render(); });
+  var ssel = document.getElementById('gear-style');
+  if (ssel) ssel.addEventListener('change', function () { state.gearStyle = ssel.value; state.limit = PAGE; render(); });
+  var gmore = document.getElementById('gear-more');
+  if (gmore) gmore.addEventListener('click', function () { state.limit += PAGE; render(); });
 
   fetch(API + 'merch-public?seller=totality')
     .then(function (r) { return r.json(); })

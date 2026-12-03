@@ -472,17 +472,25 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   <div class="container">
     <div class="section-head">
       <h2>Totality gear</h2>
-      <p class="section-sub store-note">Tees, hoodies and caps, printed when you order and posted to you.</p>
+      <p class="section-sub store-note">Original Totality designs and the Totality logo on tees, hoodies, activewear, hats, bags and more. Pick your colour and size. Printed when you order and posted to you.</p>
     </div>
     <p class="merch-paid" id="merch-paid" role="status" hidden></p>
     <p class="merch-soon" data-merch-soon>The gear shop opens soon. Have a look now.</p>
-    <div class="merch-filter">
-      <label for="gear-group">Show</label>
-      <select id="gear-group" class="input"><option value="all">Everything</option></select>
+    <div class="merch-filters">
+      <div class="merch-filter">
+        <label for="gear-style">Style</label>
+        <select id="gear-style" class="input"><option value="all">Everything</option><option value="design">Totality designs</option><option value="logo">Totality logo</option></select>
+      </div>
+      <div class="merch-filter">
+        <label for="gear-group">Show</label>
+        <select id="gear-group" class="input"><option value="all">All gear</option></select>
+      </div>
     </div>
+    <p class="merch-count store-note" id="gear-count" aria-live="polite"></p>
     <div class="grid-3 mt-5 merch-grid" id="gear-list">
       <noscript><p class="store-note">Turn on JavaScript to see the gear.</p></noscript>
     </div>
+    <div class="merch-more"><button type="button" class="btn btn--ghost" id="gear-more" hidden>Show more</button></div>
   </div>
 </section>
 
@@ -510,12 +518,18 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 .merch-colours, .merch-ships { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
 .merch-soon { font-weight: 700; color: var(--accent-ink); margin-top: var(--s-3); }
 .merch-paid { background: #E8F8F0; color: #14532D; border-radius: var(--radius); padding: 12px 16px; font-weight: 600; }
-.merch-filter { display: flex; align-items: center; gap: 10px; margin-top: var(--s-4); max-width: 360px; }
+.merch-filters { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: var(--s-4); }
+.merch-filter { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 260px; max-width: 360px; }
+.merch-filter select { flex: 1; min-width: 0; }
+.merch-count { margin: var(--s-3) 0 0; }
+.merch-more { display: flex; justify-content: center; margin-top: var(--s-5); }
 .merch-filter label { font-weight: 700; }
-.merch-dlg { margin: auto; border: 0; border-radius: 20px; padding: 0; width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 32px); }
+/* FIX (4 Dec 2026): sized to the visible screen (dvh) and the inside scrolls, so the close button and the buy button are never cut off on phones. */
+.merch-dlg { margin: auto; border: 0; border-radius: 20px; padding: 0; width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: hidden; }
+.merch-dlg[open] { display: flex; flex-direction: column; }
 .merch-dlg::backdrop { background: rgba(20, 16, 20, .55); }
-.merch-dlg-close { position: absolute; top: 10px; right: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
-.merch-dlg-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; }
+.merch-dlg-close { position: absolute; top: 10px; right: 12px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.18); font-size: 26px; line-height: 1; cursor: pointer; }
+.merch-dlg-body { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 24px; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain; min-height: 0; -webkit-overflow-scrolling: touch; }
 .merch-dlg-pic { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: var(--surface); border-radius: var(--radius); }
 .merch-dlg-info { display: flex; flex-direction: column; gap: 10px; }
 .merch-dlg-info h2 { font-size: 1.5rem; margin: 0; }
@@ -525,7 +539,11 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 .merch-swatch.is-on { outline: 3px solid var(--accent); outline-offset: 2px; }
 .merch-buy[disabled] { opacity: .55; cursor: not-allowed; }
 .merch-small { font-size: var(--fs-xs); color: var(--muted); margin: 0; }
-@media (max-width: 700px) { .merch-dlg-body { grid-template-columns: 1fr; padding: 16px; } }
+@media (max-width: 700px) {
+  .merch-dlg { width: calc(100vw - 20px); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+  .merch-dlg-body { grid-template-columns: 1fr; padding: 16px; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .merch-filter { max-width: none; }
+}
 </style>
 </main>
 <!-- chrome:footer -->
@@ -667,7 +685,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 <script src="/data/plans.js"></script>
 <script src="/js/plans-ui.js"></script>
 <script src="/js/nav.js" defer></script>
-<script src="/js/store-merch.js?v=2" defer></script>
+<script src="/js/store-merch.js?v=3" defer></script>
 <script src="/js/tali-live.js?v=3" defer></script>
 <script src="/js/tali-sprites.js?v=5" defer></script>
 </body>
