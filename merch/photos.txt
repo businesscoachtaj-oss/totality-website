@@ -46,3 +46,10 @@ review-logo-1-tee-black https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/obje
 review-logo-2-hoodie-black https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/c6560f58-f6c3-48ea-abc7-c9ee6d5cd9c2/black.jpg
 review-logo-3-cap-black https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/c60f79c7-f4bf-492e-bb7a-836e77d3784a/black.jpg
 review-logo-4-tank-white https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/4b8876f8-462b-4f18-9516-1a0f7bc64621/white.jpg
+review-brand-1-under-armour-tee https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/f9e4238b-8983-4022-bd34-cad6d1e52840/black.jpg
+review-brand-2-adidas-polo https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/4b51049f-3fde-457c-bb6e-bee68fb9d50c/black.jpg
+review-brand-3-adidas-cap https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/b1b4863b-84e4-418c-80f3-7a7dd44f5b0d/black-white.jpg
+review-brand-4-champion-hoodie https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/9603e4bb-0e91-45b2-bd6e-ef8b986710b9/black.jpg
+review-brand-5-champion-crew https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/9a698fd9-1f32-46ee-af4c-597cb2b763c5/black.jpg
+review-brand-6-champion-long-sleeve https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/42174779-caa3-4c95-beaa-66bd4ce4d924/black.jpg
+review-brand-7-champion-tee https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/28772f92-6ace-459c-a6a6-6cbd44c55fd8/black.jpg
