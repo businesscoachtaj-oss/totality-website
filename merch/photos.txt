@@ -66,3 +66,17 @@ plain-10-champion-heritage-tee https://files.cdn.printful.com/o/upload/product-c
 plain-11-champion-long-sleeve https://files.cdn.printful.com/o/upload/product-catalog-img/7d/7d3687f1f8f248abdc5898bf0d3cc505_l
 plain-12-champion-anorak https://files.cdn.printful.com/o/upload/product-catalog-img/ec/ec71abac9c9cc97a5532a108e45eb401_l
 plain-13-camelbak-bottle https://files.cdn.printful.com/o/upload/product-catalog-img/1b/1bae8a320c861d651627d1c74a62af57_l
+tank-01 https://files.cdn.printful.com/o/upload/product-catalog-img/7a/7aa2902ed616af4d8e8eff00171fa1ac_l
+tank-02 https://files.cdn.printful.com/o/upload/product-catalog-img/f1/f1a2114ae93247d9c839ab55e5300ba5_l
+tank-03 https://files.cdn.printful.com/o/upload/product-catalog-img/47/475509a830cdb4dae0150b1733bc0fb5_l
+tank-04 https://files.cdn.printful.com/o/upload/product-catalog-img/89/89a0300f9bb58b700aad8b4401acfdfb_l
+tank-05 https://files.cdn.printful.com/o/upload/product-catalog-img/f8/f836f923a554381037d8ae779bc64c1d_l
+tank-06 https://files.cdn.printful.com/o/upload/product-catalog-img/bc/bcf2c5bcb299d6399d4a683aba1bd0c9_l
+tank-07 https://files.cdn.printful.com/o/upload/product-catalog-img/fb/fb689c828a21f2f79fe37d823501db0d_l
+tank-08 https://files.cdn.printful.com/o/upload/product-catalog-img/14/148034f4936e436af7492ff26fcc76c1_l
+tank-09 https://files.cdn.printful.com/o/upload/product-catalog-img/9e/9e1c303bed222d4347a80a56f3b33682_l
+tank-10 https://files.cdn.printful.com/o/upload/product-catalog-img/52/52f6f24f0252285777096ea7edea3720_l
+tank-11 https://files.cdn.printful.com/o/upload/product-catalog-img/87/87753a9ff53e4c03bc2defd548b6f402_l
+tank-12 https://files.cdn.printful.com/o/upload/product-catalog-img/e2/e2ccc26380d655ad98939e7b50716486_l
+tank-13 https://files.cdn.printful.com/o/upload/product-catalog-img/59/593485966c7533363d6d6e0274c57f97_l
+tank-14 https://files.cdn.printful.com/o/upload/product-catalog-img/4b/4bdbb34aee6c07616455b8c25302202f_l
