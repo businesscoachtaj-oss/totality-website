@@ -42,3 +42,7 @@ cj-canvas-bag https://cf.cjdropshipping.com/quick/product/18792456-441c-4d86-b87
 cj-backpack https://cf.cjdropshipping.com/quick/product/7cd1e382-1125-4584-98b8-6c9daebb56db.jpg
 cj-shoulder-bag https://cf.cjdropshipping.com/quick/product/ee3a2157-a118-4725-83a9-886048354d3f.jpg
 cj-waist-bag https://oss-cf.cjdropshipping.com/product/2025/06/20/08/17004035-92dc-41c8-aefe-f9c3d94f1e04_fine.jpeg
+review-logo-1-tee-black https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/56468e7b-dcd9-452e-82b0-156aa755f8c7/black.jpg
+review-logo-2-hoodie-black https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/c6560f58-f6c3-48ea-abc7-c9ee6d5cd9c2/black.jpg
+review-logo-3-cap-black https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/c60f79c7-f4bf-492e-bb7a-836e77d3784a/black.jpg
+review-logo-4-tank-white https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/4b8876f8-462b-4f18-9516-1a0f7bc64621/white.jpg
