@@ -53,3 +53,16 @@ review-brand-4-champion-hoodie https://spqazfyxxhzizbtmxklr.supabase.co/storage/
 review-brand-5-champion-crew https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/9a698fd9-1f32-46ee-af4c-597cb2b763c5/black.jpg
 review-brand-6-champion-long-sleeve https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/42174779-caa3-4c95-beaa-66bd4ce4d924/black.jpg
 review-brand-7-champion-tee https://spqazfyxxhzizbtmxklr.supabase.co/storage/v1/object/public/merch/mockups/28772f92-6ace-459c-a6a6-6cbd44c55fd8/black.jpg
+plain-01-adidas-dad-hat https://files.cdn.printful.com/o/upload/product-catalog-img/c4/c45ba3c882b8ecb672b30ac5c1041955_l
+plain-02-adidas-alliance-cap https://files.cdn.printful.com/o/upload/product-catalog-img/c4/c44a8740ac632ba550d1d3bf728db44c_l
+plain-03-adidas-quarter-zip https://files.cdn.printful.com/o/upload/product-catalog-img/26/2693766afb61273a00cd50e1e3295cd6_l
+plain-04-adidas-premium-polo https://files.cdn.printful.com/o/upload/product-catalog-img/23/236eb3fe48ea255da5f34db0bf1c5a28_l
+plain-05-adidas-space-dyed-polo https://files.cdn.printful.com/o/upload/product-catalog-img/26/26bc3c18ab447467ffa8b85c8bb34068_l
+plain-06-under-armour-tee https://files.cdn.printful.com/o/upload/product-catalog-img/cb/cb8c007380ac4919072c810f160e4a24_l
+plain-07-under-armour-backpack https://files.cdn.printful.com/o/upload/product-catalog-img/66/6620edc496944e36ff9a7907c162ef8a_l
+plain-08-champion-hoodie https://files.cdn.printful.com/o/upload/product-catalog-img/b3/b3ae0d1ea752d536e4286ef7a8892750_l
+plain-09-champion-crewneck https://files.cdn.printful.com/o/upload/product-catalog-img/d6/d62d1d2ad0c38c859b467f785ba2b629_l
+plain-10-champion-heritage-tee https://files.cdn.printful.com/o/upload/product-catalog-img/a7/a77a1d953ecfd9f5ca672b84eb292ef3_l
+plain-11-champion-long-sleeve https://files.cdn.printful.com/o/upload/product-catalog-img/7d/7d3687f1f8f248abdc5898bf0d3cc505_l
+plain-12-champion-anorak https://files.cdn.printful.com/o/upload/product-catalog-img/ec/ec71abac9c9cc97a5532a108e45eb401_l
+plain-13-camelbak-bottle https://files.cdn.printful.com/o/upload/product-catalog-img/1b/1bae8a320c861d651627d1c74a62af57_l
