@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Totality widget</title>
+<!-- ADDED (8 Dec 2026): Totality website widgets. One page draws the timetable, join list or enquiry
+     form for a gym, from GET /v1/widgets/{id}. Shown inside a frame by widgets/embed.js. -->
+<style>
+:root{--a:#ED8008;--ink:#232022;--mute:#6b6470;--line:#ebe6e0;--soft:#f7f4f0}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.w{padding:2px}
+h2{font-size:18px;margin:0 0 10px}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+select,input,textarea{font:inherit;color:inherit;border:1px solid #d9d2ca;border-radius:10px;padding:10px 12px;background:#fff;width:100%}
+select{width:auto;min-width:180px}
+.cls{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.cls:first-child{border-top:0}
+.time{font-weight:800;font-variant-numeric:tabular-nums}
+.time small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.name{font-weight:700}
+.meta{color:var(--mute);font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--a);color:#fff;font:700 14px/1 inherit;padding:10px 14px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--a) 45%,transparent);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--a);border:1.5px solid var(--a)}
+.btn[disabled]{opacity:.5;cursor:default}
+.full{color:var(--mute);font-weight:700;font-size:13px}
+.prod{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 0;border-top:1px solid var(--line)}
+.prod:first-child{border-top:0}
+.price{font-weight:800;font-size:17px;white-space:nowrap}
+.price small{font-weight:500;color:var(--mute);font-size:12px}
+form{display:grid;gap:10px}
+label{font-weight:700;font-size:13px;display:grid;gap:5px}
+textarea{min-height:84px}
+.hp{position:absolute;left:-9999px}
+.msg{font-weight:700;min-height:1em}
+.empty{color:var(--mute);padding:10px 0}
+.note{color:var(--mute);font-size:12.5px;margin-top:10px}
+.by{color:#a39ca6;font-size:11px;margin-top:14px;text-align:right}
+.by a{color:inherit}
+.try{background:var(--soft);border-radius:14px;padding:14px;margin:4px 0 8px}
+</style>
+</head>
+<body>
+<div class="w" id="w"><p class="empty">Loading...</p></div>
+<script>
+(function () {
+  var API = 'https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/totality-api/v1/widgets/';
+  var APP = 'https://totalityapp.com.au';
+  var q = new URLSearchParams(location.search), id = q.get('id') || '', kind = q.get('kind') || 'timetable';
+  var root = document.getElementById('w'), data = null;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function tell() { try { parent.postMessage({ totality: 'height', h: document.documentElement.scrollHeight }, '*'); } catch (e) {} }
+  new ResizeObserver(tell).observe(document.body);
+  function dayLabel(d) {
+    var dt = new Date(d + 'T00:00:00'), t = new Date(); t.setHours(0, 0, 0, 0);
+    var diff = Math.round((dt - t) / 864e5);
+    if (diff === 0) return 'Today'; if (diff === 1) return 'Tomorrow';
+    return dt.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'short' });
+  }
+  function billing(b) { return b === 'weekly' ? 'a week' : b === 'fortnightly' ? 'a fortnight' : b === 'monthly' ? 'a month' : b === 'yearly' || b === 'annually' ? 'a year' : ''; }
+  function footer() { return '<p class="by">Powered by <a href="https://totality360.com.au" target="_blank" rel="noopener">Totality</a></p>'; }
+
+  function enquiryForm(cls) {
+    return '<form id="f" novalidate>' +
+      (cls ? '<p class="meta" style="margin:0">To try <b>' + esc(cls.name) + '</b>, ' + esc(dayLabel(cls.date)) + ' at ' + esc(cls.start) + '</p>' : '') +
+      '<label>Name<input name="name" required maxlength="120" autocomplete="name"></label>' +
+      '<label>Email<input name="email" type="email" maxlength="200" autocomplete="email"></label>' +
+      '<label>Phone<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>' +
+      '<label>Message<textarea name="message" maxlength="1500"></textarea></label>' +
+      '<input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<button class="btn" type="submit">Send</button><p class="msg" id="m" role="status" aria-live="polite"></p></form>';
+  }
+  function wireForm(classId) {
+    var f = document.getElementById('f'), m = document.getElementById('m');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var d = new FormData(f), body = { class_id: classId || null };
+      ['name', 'email', 'phone', 'message', 'company'].forEach(function (k) { body[k] = (d.get(k) || '').toString().trim(); });
+      if (!body.email && !body.phone) { m.textContent = 'Add an email or a phone number so they can reply.'; return; }
+      m.textContent = 'Sending...';
+      fetch(API + encodeURIComponent(id) + '/enquire', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { if (j.ok) { f.outerHTML = '<p class="msg">Thanks, ' + esc(body.name.split(' ')[0]) + '. ' + esc(data.name) + ' will be in touch soon.</p>'; tell(); } else m.textContent = j.message || 'Something went wrong. Please try again.'; })
+        .catch(function () { m.textContent = 'Something went wrong. Please try again.'; });
+    });
+  }
+
+  function timetable() {
+    var days = []; data.classes.forEach(function (c) { if (days.indexOf(c.date) < 0) days.push(c.date); });
+    if (!days.length) { root.innerHTML = '<h2>Timetable</h2><p class="empty">No classes on the timetable this week.</p>' + footer(); return; }
+    var cur = days[0];
+    function draw(openId) {
+      var list = data.classes.filter(function (c) { return c.date === cur; });
+      root.innerHTML = '<div class="bar"><h2 style="margin:0;flex:1">Timetable</h2><label class="sr" style="display:none" for="d">Day</label><select id="d" aria-label="Day">' +
+        days.map(function (d) { return '<option value="' + d + '"' + (d === cur ? ' selected' : '') + '>' + esc(dayLabel(d)) + '</option>'; }).join('') + '</select></div>' +
+        list.map(function (c) {
+          return '<div class="cls"><div class="time">' + esc(c.start) + '<small>' + esc(c.end) + '</small></div>' +
+            '<div><div class="name"><span class="dot" style="background:' + esc(c.colour || data.accent) + '"></span>' + esc(c.name) + '</div>' +
+            '<div class="meta">' + (c.trainer ? 'With ' + esc(c.trainer) + '. ' : '') + (c.spots > 0 ? c.spots + (c.spots === 1 ? ' spot left' : ' spots left') : 'Full') + (c.price ? '. Casual $' + Number(c.price).toFixed(0) : '') + '</div></div>' +
+            '<div>' + (c.spots > 0 && data.enquire ? '<button class="btn ghost" data-try="' + c.id + '">Try it</button>' : c.spots > 0 ? '' : '<span class="full">Full</span>') + '</div></div>' +
+            (openId === c.id ? '<div class="try">' + enquiryForm(c) + '</div>' : '');
+        }).join('') +
+        '<p class="note">Members book in the <a href="' + APP + '" target="_blank" rel="noopener" style="color:var(--a)">' + esc(data.name) + ' app</a>.</p>' + footer();
+      document.getElementById('d').addEventListener('change', function (e) { cur = e.target.value; draw(); });
+      root.querySelectorAll('[data-try]').forEach(function (b) { b.addEventListener('click', function () { draw(b.getAttribute('data-try')); }); });
+      if (openId) wireForm(openId);
+      tell();
+    }
+    draw();
+  }
+
+  function join() {
+    var store = APP + '/store/gym/' + encodeURIComponent(data.gym_id || '');
+    root.innerHTML = '<h2>Join ' + esc(data.name) + '</h2>' + (data.products.length ? data.products.map(function (p) {
+      var per = billing(p.billing);
+      return '<div class="prod"><div><div class="name">' + esc(p.name) + '</div>' + (p.description ? '<div class="meta">' + esc(p.description) + '</div>' : '') + '</div>' +
+        '<div style="text-align:right"><div class="price">$' + Number(p.price).toFixed(p.price % 1 ? 2 : 0) + (per ? ' <small>' + per + '</small>' : '') + '</div>' +
+        '<a class="btn" style="margin-top:6px" href="' + store + '" target="_blank" rel="noopener">Join</a></div></div>';
+    }).join('') : '<p class="empty">Memberships are coming soon.</p>') + footer();
+    tell();
+  }
+
+  function enquire() { root.innerHTML = '<h2>Get in touch</h2>' + enquiryForm(null) + footer(); wireForm(null); tell(); }
+
+  fetch(API + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.ok) { root.innerHTML = '<p class="empty">This widget is not set up yet.</p>'; tell(); return; }
+    data = j;
+    document.documentElement.style.setProperty('--a', j.accent || '#ED8008');
+    if (kind === 'join' && j.join) join();
+    else if (kind === 'enquire' && j.enquire) enquire();
+    else if (kind === 'timetable' && j.timetable) timetable();
+    else { root.innerHTML = '<p class="empty">This widget is switched off.</p>'; tell(); }
+  }).catch(function () { root.innerHTML = '<p class="empty">Could not load. Please refresh.</p>'; tell(); });
+})();
+</script>
+</body>
+</html>
