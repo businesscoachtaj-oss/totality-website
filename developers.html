@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+
+<html lang="en-AU">
+<head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3550080485153029');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Totality for Developers</title>
+<meta name="description" content="The Totality API: read and update members, classes, bookings, appointments, programmes, payments and more, book people in, make payment links, and get told the moment things change. For gyms connecting their own tools and software companies building for gyms.">
+<link rel="canonical" href="https://totality360.com.au/developers.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Totality 360">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Totality Exercise API">
+<meta property="og:description" content="750+ exercises with coaching content for fitness apps and gym websites: setup steps, cues, common mistakes, rep ranges, muscles, equipment, easier and harder versions, and our animated videos. REST API and a one line website widget.">
+<meta property="og:url" content="https://totality360.com.au/api.html">
+<meta property="og:image" content="https://totality360.com.au/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Totality Exercise API">
+<meta name="twitter:description" content="750+ exercises with coaching content for fitness apps and gym websites: setup steps, cues, common mistakes, rep ranges, muscles, equipment, easier and harder versions, and our animated videos. REST API and a one line website widget.">
+<meta name="twitter:image" content="https://totality360.com.au/og-image.png">
+<link rel="icon" href="/favicon-96.png" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
+<!-- chrome:head -->
+<link rel="preload" href="/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<!-- /chrome:head -->
+<link rel="stylesheet" href="/css/site.css">
+<style>
+.au-prob { display: grid; gap: var(--s-4); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.au-prob .card h3 { font-size: 1.125rem; }
+.au-rec { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-6); align-items: start; }
+@media (max-width: 960px) { .au-prob { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) { .au-prob, .au-rec { grid-template-columns: 1fr; } }
+.au-rec > * { min-width: 0; }
+</style>
+<link rel="stylesheet" href="/css/hybrid.css?v=5">
+</head>
+<body>
+<!-- chrome:header -->
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="site-header__bar">
+    <a href="/" class="brand" aria-label="Totality 360 home">
+      <img src="/favicon-96.png" alt="" width="30" height="30">
+      <span>Totality 360</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="navMenu" aria-label="Main">
+      <ul class="site-nav__list">
+        <li>
+          <details class="nav-dd">
+            <summary>Apps</summary>
+            <div class="nav-dd__panel nav-dd__panel--cols">
+              <div>
+                <p class="nav-dd__head">The apps</p>
+                <ul>
+                  <li><a href="/totality.html"><span class="nav-dot nav-dot--orange"></span><span><b>Totality</b><small>Run a client business: clients, bookings, programmes and billing</small></span></a></li>
+                  <li><a href="/nutrition.html"><span class="nav-dot nav-dot--blue"></span><span><b>Totality Nutrition</b><small>Track your food and macros on Australian food data</small></span></a></li>
+                  <li><a href="/training.html"><span class="nav-dot nav-dot--red"></span><span><b>Totality Training <i class="nav-new">New</i></b><small>Your own workout tracker, with programmes built in</small></span></a></li>
+                  <li><a href="/discover.html"><span class="nav-dot nav-dot--orange"></span><span><b>Discover <i class="nav-new">New</i></b><small>Find a gym, trainer, studio or clinic near you</small></span></a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="nav-dd__head">Good to know</p>
+                <ul>
+                  <li><a href="/see-it-in-action.html"><span class="nav-dot nav-dot--orange"></span><span><b>See it in action <i class="nav-new">New</i></b><small>Demo videos and getting started guides</small></span></a></li>
+                  <li><a href="/tali-ai.html"><span class="nav-dot nav-dot--ink"></span><span><b>Tali AI</b><small>The AI built into the apps</small></span></a></li>
+                  <li><a href="/whats-new.html"><span class="nav-dot"></span><span><b>What's new</b><small>Recent releases and fixes</small></span></a></li>
+                  <li><a href="/get-totality.html"><span class="nav-dot"></span><span><b>Get the apps</b><small>App Store, Google Play and the web</small></span></a></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="nav-dd">
+            <summary>Who it's for</summary>
+            <ul class="nav-dd__panel">
+              <li><a href="/for-pts.html"><span class="nav-dot nav-dot--orange"></span><span><b>Personal trainers</b><small>Clients, programmes, check-ins and payments</small></span></a></li>
+              <li><a href="/for-gyms.html"><span class="nav-dot nav-dot--orange"></span><span><b>Gyms</b><small>Members, classes, staff and billing</small></span></a></li>
+              <li><a href="/for-studios.html"><span class="nav-dot nav-dot--orange"></span><span><b>Pilates, yoga and dance studios</b><small>Your timetable, members and memberships</small></span></a></li>
+              <li><a href="/for-allied-health.html"><span class="nav-dot nav-dot--orange"></span><span><b>Allied health and clinics</b><small>Appointments, notes and clinic tools</small></span></a></li>
+              <li><a href="/nutrition-teams.html"><span class="nav-dot nav-dot--blue"></span><span><b>Teams and workplaces</b><small>Nutrition seats for clients, members or staff</small></span></a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a class="site-nav__link" href="/store.html">Store</a></li>
+        <li><a class="site-nav__link" href="/pricing.html">Pricing</a></li>
+        <li>
+          <details class="nav-dd">
+            <summary>Resources</summary>
+            <div class="nav-dd__panel nav-dd__panel--cols">
+              <div>
+                <p class="nav-dd__head">Free tools and reading</p>
+                <ul>
+                  <li><a href="/calculator.html"><span class="nav-dot nav-dot--blue"></span><span><b>Macro calculator</b><small>Your daily calories and macros</small></span></a></li>
+                  <li><a href="/rep-max-calculator.html"><span class="nav-dot nav-dot--red"></span><span><b>Rep max calculator</b><small>Your one rep max and where you stand</small></span></a></li>
+                  <li><a href="/commission-calculator.html"><span class="nav-dot nav-dot--orange"></span><span><b>Commission calculator</b><small>What booking commission costs you</small></span></a></li>
+                  <li><a href="/resources.html"><span class="nav-dot nav-dot--orange"></span><span><b>Free guides</b><small>PDF guides for personal trainers</small></span></a></li>
+                  <li><a href="/blog/"><span class="nav-dot"></span><span><b>Totality Reports</b><small>The blog: training, nutrition and mindset research</small></span></a></li>
+                  <li><a href="/exercises/"><span class="nav-dot nav-dot--orange"></span><span><b>Exercise library</b><small>How to do 750+ exercises</small></span></a></li>
+                  <li><a href="/foods/"><span class="nav-dot nav-dot--blue"></span><span><b>Food facts and nutrients</b><small>Calories, macros, vitamins and minerals</small></span></a></li>
+                </ul>
+              </div>
+              <div>
+                <p class="nav-dd__head">For your business</p>
+                <ul>
+                  <li><a href="/insurance.html"><span class="nav-dot nav-dot--orange"></span><span><b>Insurance</b><small>Cover for trainers and businesses, with BizCover</small></span></a></li>
+                  <li><a href="/compare/"><span class="nav-dot"></span><span><b>Compare</b><small>How we sit next to other apps</small></span></a></li>
+                  <li><a href="/affiliates.html"><span class="nav-dot"></span><span><b>Affiliates</b><small>Earn when people you refer pay</small></span></a></li>
+                  <li><a href="/developers.html" aria-current="page"><span class="nav-dot nav-dot--orange"></span><span><b>Developers</b><small>The Totality API, webhooks and Connect with Totality</small></span></a></li>
+                  <li><a href="/api"><span class="nav-dot nav-dot--orange"></span><span><b>Exercise API and widget</b><small>Our exercise library in your app or website</small></span></a></li>
+                  <li><a href="/sign-in-with-totality.html"><span class="nav-dot nav-dot--orange"></span><span><b>Sign in with Totality</b><small>Let members sign in on your website</small></span></a></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+        <li>
+          <details class="nav-dd">
+            <summary>Help</summary>
+            <ul class="nav-dd__panel">
+              <li><a href="/help/"><span class="nav-dot nav-dot--orange"></span><span><b>How to use</b><small>Step by step guides for every app, with real screens</small></span></a></li>
+              <li><a href="/help.html"><span class="nav-dot"></span><span><b>Quick answers</b><small>Short answers to common questions</small></span></a></li>
+              <li><a href="/faq.html"><span class="nav-dot"></span><span><b>FAQ</b><small>Plans, payments and how the apps fit together</small></span></a></li>
+              <li><a href="/support.html"><span class="nav-dot"></span><span><b>Support</b><small>Email us and a real person replies</small></span></a></li>
+              <li><a href="/site-map.html"><span class="nav-dot"></span><span><b>Everything on this site</b><small>Every page in one list</small></span></a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+      <div class="site-nav__end">
+        <details class="nav-dd nav-dd--right">
+          <summary>Log in</summary>
+          <ul class="nav-dd__panel">
+            <li><a href="https://totalityapp.com.au" rel="noopener"><span class="nav-dot nav-dot--orange"></span><span><b>Totality web app</b><small>For your business, your team and your clients</small></span></a></li>
+            <li><a href="https://totalitynutrition.com.au" rel="noopener"><span class="nav-dot nav-dot--blue"></span><span><b>Nutrition web app</b><small>For Totality Nutrition members</small></span></a></li>
+            <li><a href="https://totality-training.vercel.app" rel="noopener"><span class="nav-dot nav-dot--red"></span><span><b>Training web app</b><small>For Totality Training members</small></span></a></li>
+          </ul>
+        </details>
+        <a class="btn btn--sm btn--primary" href="/get-totality.html">Start free</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- /chrome:header -->
+<style>
+.api-code{background:#120D17;color:#EDE6F2;border-radius:14px;padding:18px 20px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;margin:0}
+.api-code .k{color:#F5B66B}.api-code .c{color:#A79FAE}
+.api-ep{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.api-ep b{color:#2E7D4F}.api-ep span{font-family:inherit}
+.api-ep small{grid-column:2;font-family:Figtree,system-ui,sans-serif;color:#6b6470;margin-top:-4px}
+.api-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.api-stats .card b{display:block;font-size:30px;font-weight:800;line-height:1.1}
+.api-plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.api-plans .card ul{padding-left:18px;margin:10px 0 14px}
+.api-plans .price{font-size:26px;font-weight:800}
+.api-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.api-form input{flex:1 1 240px;min-width:0;padding:12px 14px;border:1px solid #d8d2dc;border-radius:10px;font:inherit}
+.api-msg{margin-top:12px;font-size:14px}
+main p code,.api-ep span{overflow-wrap:anywhere}
+.api-ep span{min-width:0}
+.api-key{display:block;margin-top:8px;padding:12px;border-radius:10px;background:#F3EEF6;font:14px ui-monospace,Menlo,monospace;word-break:break-all}
+.wd-demo{margin:6px 0 26px}
+.wd-how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.wd-how h3{margin:0 0 4px;font-size:17px}.wd-how p{margin:0}
+.wd-forms{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:22px}
+.wd-forms form{display:flex;flex-direction:column;gap:10px}.wd-forms h3{margin:0}
+.wd-forms label{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600}
+.wd-forms input,.wd-forms select{padding:11px 12px;border:1px solid #d8d2dc;border-radius:10px;font:inherit;font-weight:400;min-width:0}
+@media (max-width:860px){.wd-how,.wd-forms{grid-template-columns:1fr}}
+@media (max-width:860px){.api-stats,.api-plans{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.api-stats,.api-plans{grid-template-columns:1fr}}
+<main id="main">
+<style>
+.dev-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px}
+.dev-two .card h3{margin:0 0 6px}
+.dev-two .card p{margin:0 0 10px}
+.dev-two ol{margin:0;padding-left:20px;line-height:1.6}
+.dev-health{font-style:normal;font-size:11px;font-weight:800;color:#9a3412;background:#ffedd5;border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:middle;font-family:Figtree,system-ui,sans-serif}
+.dev-evgroup{margin-top:18px}
+.dev-evgroup h3{margin:0 0 6px;font-size:16px}
+.dev-evgroup p{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.dev-evgroup code{background:#fff;border:1px solid #e7e2dc;border-radius:8px;padding:4px 8px;font-size:13px}
+.dev-safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.dev-safe .card p{margin:6px 0 0}
+.dev-h3{margin:28px 0 8px;font-size:18px}
+.dev-p{max-width:760px;line-height:1.6}
+.dev-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+.dev-table th,.dev-table td{text-align:left;padding:8px 10px;border-bottom:1px solid #ece7e1;vertical-align:top}
+.dev-table th{font-size:12px;color:#6b6470;font-weight:700}
+.dev-table code{font-size:13px}
+.dev-form{display:grid;gap:12px;max-width:640px}
+.dev-form label{font-weight:700;font-size:14px;display:grid;gap:6px}
+.dev-form input,.dev-form textarea{font:inherit;font-weight:400;padding:11px 12px;border:1px solid #ddd6ce;border-radius:10px;background:#fff}
+.dev-form textarea{min-height:90px}
+.dev-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:6px 14px;font-weight:400}
+.dev-areas label{display:flex;gap:8px;align-items:center;font-weight:500}
+.dev-hp{position:absolute;left:-9999px}
+.dev-msg{font-weight:700}
+</style>
+<section class="page-hero page-hero--tint">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Developers</nav>
+    <h1>Build on Totality</h1>
+    <p class="lead">Read and update members, classes, bookings, appointments, programmes, payments and more. Book people in, make payment links, send messages and pull reports. Hear about every change the moment it happens. For gyms connecting their own tools, and for software companies building for gyms.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary btn--lg" href="#try">Try it now</a>
+      <a class="btn btn--ghost" href="#docs">Read the docs</a>
+      <a class="btn btn--ghost" href="#apply">Apply for an app</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="api-stats">
+      <div class="card"><b>17</b>parts of Totality a key or app can be given</div>
+      <div class="card"><b>35</b>events, sent the moment they happen</div>
+      <div class="card"><b>2</b>ways to connect: a key, or Connect with Totality</div>
+      <div class="card"><b>Off</b>health details stay off unless the gym turns them on</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="try">
+  <div class="container">
+    <div class="section-head">
+      <h2>Try it now, no sign up</h2>
+      <p class="section-sub">This test key answers with Iron Works, a made up gym. Writes come back as what would have happened, and nothing is saved.</p>
+    </div>
+<pre class="api-code"><span class="c"># This week's classes at the sample gym</span>
+curl "https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/totality-api/v1/classes" \
+  -H "Authorization: Bearer tot_test_ironworks_demo"</pre>
+<pre class="api-code" style="margin-top:12px">[{
+  <span class="k">"id"</span>: "a0f1e2d3-0000-4000-8000-000000000400",
+  <span class="k">"name"</span>: "Strength 45",
+  <span class="k">"date"</span>: "2026-12-09", <span class="k">"start_time"</span>: "06:00", <span class="k">"end_time"</span>: "06:45",
+  <span class="k">"trainer"</span>: { <span class="k">"name"</span>: "Sam Lee" },
+  <span class="k">"capacity"</span>: 16, <span class="k">"booked"</span>: 3, <span class="k">"spots_left"</span>: 13,
+  <span class="k">"membership_included"</span>: true
+}]</pre>
+  </div>
+</section>
+
+<section class="section" id="connect">
+  <div class="container">
+    <div class="section-head">
+      <h2>Two ways to connect</h2>
+      <p class="section-sub">Free on every Totality plan.</p>
+    </div>
+    <div class="dev-two">
+      <div class="card">
+        <h3>An API key, for your own gym</h3>
+        <p>Connect your website, spreadsheets or any tool you use.</p>
+        <ol><li>In Totality, open Settings, then Apps and API.</li><li>Make a key and tick what it can see.</li><li>Send it as a Bearer token.</li></ol>
+      </div>
+      <div class="card">
+        <h3>Connect with Totality, for software many gyms use</h3>
+        <p>No keys copied around. A gym taps Connect with Totality in your app, picks what to share, and it is done.</p>
+        <ol><li>Apply for an app below. We email your client ID and secret.</li><li>Send gyms to Totality to approve, then swap the code for a token.</li><li>Each gym sees your app in Settings and can remove it.</li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="docs">
+  <div class="container">
+    <div class="section-head">
+      <h2>What you can reach</h2>
+      <p class="section-sub">REST and JSON. Base address <code>https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/totality-api/v1</code>. Lists take <code>limit</code> (up to 200) and <code>offset</code>, and most take <code>since</code>, or <code>from</code> and <code>to</code> dates.</p>
+    </div>
+    <div class="api-ep">
+      <b>GET</b><span>/v1/me</span><small>Your business, what this key can see, and the events.</small>
+      <b>GET POST PATCH</b><span>/v1/members</span><small>Members, their details and status. Add a member, or change their name or phone.</small>
+      <b>GET</b><span>/v1/memberships</span><small>Who has which membership, freezes and billing status.</small>
+      <b>GET</b><span>/v1/class-types</span><small>The kinds of class the gym runs.</small>
+      <b>GET POST</b><span>/v1/classes</span><small>The timetable with spots left. Add a class.</small>
+      <b>GET POST DELETE</b><span>/v1/bookings</span><small>Class bookings and waitlists. Book a member in, or cancel.</small>
+      <b>GET</b><span>/v1/services</span><small>Appointment types, like PT sessions.</small>
+      <b>GET</b><span>/v1/availability</span><small>Free times for a staff member on a day.</small>
+      <b>GET POST PATCH</b><span>/v1/appointments</span><small>Book, move, cancel or complete appointments.</small>
+      <b>GET</b><span>/v1/attendance</span><small>Who came in: door scans, front desk and classes.</small>
+      <b>GET POST</b><span>/v1/programmes</span><small>Programmes, and POST /v1/programmes/{id}/assign to give one to a member.</small>
+      <b>GET</b><span>/v1/workouts</span><small>Finished workouts.</small>
+      <b>GET</b><span>/v1/habits</span><small>Habits and how often they were ticked.</small>
+      <b>GET</b><span>/v1/check-ins <em class="dev-health">Health</em></span><small>Weekly check-in answers.</small>
+      <b>GET POST</b><span>/v1/body-stats <em class="dev-health">Health</em></span><small>Weight and measurements. Log a weight.</small>
+      <b>GET PATCH</b><span>/v1/nutrition-targets <em class="dev-health">Health</em></span><small>Calories and macros. Set new targets.</small>
+      <b>GET</b><span>/v1/payments</span><small>Payments and refunds.</small>
+      <b>GET</b><span>/v1/invoices</span><small>Invoices, sent and paid.</small>
+      <b>GET</b><span>/v1/products</span><small>Memberships, packs and shop products for sale.</small>
+      <b>POST</b><span>/v1/checkout</span><small>A payment link for a product, or the store page for a membership.</small>
+      <b>GET</b><span>/v1/staff</span><small>Trainers, managers and the owner.</small>
+      <b>GET</b><span>/v1/roster</span><small>Staff shifts.</small>
+      <b>GET POST PATCH</b><span>/v1/leads</span><small>Leads and enquiries. Add one (Tali drafts the reply) or update it.</small>
+      <b>POST</b><span>/v1/messages</span><small>Send a member an in-app message and notification.</small>
+      <b>GET</b><span>/v1/reports/summary</span><small>Members, money, classes, appointments, visits and leads for a date range.</small>
+      <b>GET POST DELETE</b><span>/v1/hooks</span><small>Webhooks made with this key or app.</small>
+    </div>
+    <p class="dev-p" style="margin-top:16px">Each part needs that area ticked for your key or app: see, or see and change. Without it you get a 403 that says which area is missing.</p>
+  </div>
+</section>
+
+<section class="section" id="book">
+  <div class="container">
+    <div class="section-head">
+      <h2>Book and sell</h2>
+      <p class="section-sub">The same rules as booking in the app: class capacity, memberships and PT credits.</p>
+    </div>
+<pre class="api-code"><span class="c"># Free times for a trainer, then book one</span>
+curl "https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/totality-api/v1/availability?staff_id=STAFF_ID&amp;date=2026-12-10&amp;service_id=SERVICE_ID" \
+  -H "Authorization: Bearer tot_live_your_key"
+
+curl -X POST "https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/totality-api/v1/appointments" \
+  -H "Authorization: Bearer tot_live_your_key" -H "Content-Type: application/json" \
+  -d '{"staff_id":"STAFF_ID","member_id":"MEMBER_ID","service_id":"SERVICE_ID","date":"2026-12-10","start_time":"07:30"}'
+
+<span class="c"># Book a member into a class</span>
+curl -X POST "https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/totality-api/v1/bookings" \
+  -H "Authorization: Bearer tot_live_your_key" -H "Content-Type: application/json" \
+  -d '{"class_id":"CLASS_ID","member_id":"MEMBER_ID"}'
+
+<span class="c"># A payment link for a pack or product</span>
+curl -X POST "https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/totality-api/v1/checkout" \
+  -H "Authorization: Bearer tot_live_your_key" -H "Content-Type: application/json" \
+  -d '{"product_id":"PRODUCT_ID","success_url":"https://yoursite.com/thanks"}'</pre>
+    <p class="dev-p" style="margin-top:14px">A class their membership covers, or a free class, books straight away. A paid class answers 402 with the price: book it for them in Totality, where their saved card can be charged, or send a payment link. An appointment for a member with PT credits uses one. <code>DELETE /v1/bookings/{id}</code> cancels a booking or a place on the waitlist. A booking that was paid for is cancelled in Totality, so the refund follows the gym's own rules. A payment link for a membership or PT pack is the gym's store page, where the person signs in or signs up and then pays.</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="events">
+  <div class="container">
+    <div class="section-head">
+      <h2>Events</h2>
+      <p class="section-sub">Add a webhook (in Settings, or <code>POST /v1/hooks</code> with <code>url</code> and <code>events</code>) and Totality sends each event to your address as it happens. Zapier uses the same events.</p>
+    </div>
+    <div class="dev-evgroup"><h3>Members</h3><p><code>member.created</code> <code>member.updated</code> <code>membership.started</code> <code>membership.changed</code> <code>membership.frozen</code> <code>membership.cancelled</code></p></div>
+    <div class="dev-evgroup"><h3>Classes and bookings</h3><p><code>class.created</code> <code>class.changed</code> <code>class.cancelled</code> <code>booking.created</code> <code>booking.cancelled</code> <code>booking.waitlisted</code> <code>booking.attended</code> <code>booking.no_show</code></p></div>
+    <div class="dev-evgroup"><h3>Appointments</h3><p><code>appointment.booked</code> <code>appointment.changed</code> <code>appointment.cancelled</code> <code>appointment.completed</code></p></div>
+    <div class="dev-evgroup"><h3>Training</h3><p><code>programme.assigned</code> <code>workout.completed</code> <code>habit.completed</code> <code>check_in.submitted</code> <code>body_stat.logged</code></p></div>
+    <div class="dev-evgroup"><h3>Money</h3><p><code>payment.received</code> <code>payment.failed</code> <code>payment.refunded</code> <code>invoice.sent</code> <code>invoice.paid</code> <code>invoice.overdue</code></p></div>
+    <div class="dev-evgroup"><h3>Leads</h3><p><code>lead.created</code> <code>lead.updated</code> <code>lead.converted</code></p></div>
+    <div class="dev-evgroup"><h3>Staff and the front door</h3><p><code>staff.added</code> <code>roster.changed</code> <code>door.entered</code></p></div>
+    <h3 class="dev-h3">Each message</h3>
+    <p class="dev-p">A POST with a JSON body: <code>id</code>, <code>event</code>, <code>happened_at</code> and the details. The <code>X-Totality-Signature</code> header is <code>sha256=</code> and the HMAC of the body with your webhook's secret. Answer with any 2xx. If your address does not answer, we try again five more times over about an hour. Health events only go to webhooks with health details turned on. <code>GET /v1/samples/{event}</code> shows a real example.</p>
+  </div>
+</section>
+
+<section class="section" id="oauth">
+  <div class="container">
+    <div class="section-head">
+      <h2>Connect with Totality</h2>
+      <p class="section-sub">Standard OAuth 2.0 with an authorisation code.</p>
+    </div>
+    <h3 class="dev-h3">1. Send the owner to Totality</h3>
+<pre class="api-code">https://totalityapp.com.au/oauth/connect
+  ?client_id=tot_app_your_id
+  &amp;redirect_uri=https://yourapp.com/totality/back
+  &amp;scope=members:read bookings:write classes:read
+  &amp;state=something_you_check</pre>
+    <p class="dev-p" style="margin-top:12px">They sign in, see your app and what it asks for, untick anything they like, and allow it. We send them back with <code>code</code> and your <code>state</code>. Scopes are <code>area:read</code> or <code>area:write</code>. Areas: members, memberships, classes, bookings, appointments, attendance, programmes, workouts, habits, payments, invoices, products, staff, leads, messages, reports and health.</p>
+    <h3 class="dev-h3">2. Swap the code for a token</h3>
+<pre class="api-code">curl -X POST "https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/totality-api/v1/oauth/token" \
+  -d grant_type=authorization_code -d code=THE_CODE \
+  -d redirect_uri=https://yourapp.com/totality/back \
+  -d client_id=tot_app_your_id -d client_secret=your_secret</pre>
+    <p class="dev-p" style="margin-top:12px">You get an <code>access_token</code> (one hour), a <code>refresh_token</code>, the <code>scope</code> they allowed, and the business it is for. Use the access token as a Bearer token. Refresh with <code>grant_type=refresh_token</code>. <code>POST /v1/oauth/revoke</code> with a token disconnects your app from that gym.</p>
+  </div>
+</section>
+
+<section class="section section--tint" id="limits">
+  <div class="container">
+    <div class="section-head"><h2>Limits and errors</h2></div>
+    <table class="dev-table">
+      <tr><th>What</th><th>How it works</th></tr>
+      <tr><td>Calls</td><td>Up to 120 a minute for each key or connected gym. Past that, 429 with <code>Retry-After</code>.</td></tr>
+      <tr><td>Errors</td><td>JSON with an <code>error</code> that says what to fix. 400 for a missing field, 401 for a bad key, 403 for an area the key cannot use, 404, 409 for a time that is taken.</td></tr>
+      <tr><td>PATCH and DELETE</td><td>If your tool only sends GET and POST, send POST with <code>X-HTTP-Method-Override: PATCH</code> or <code>DELETE</code>.</td></tr>
+      <tr><td>Times</td><td>Dates are <code>YYYY-MM-DD</code> and times <code>HH:MM</code>, in the gym's local time (Sydney). Money is in dollars, AUD.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="section" id="safety">
+  <div class="container">
+    <div class="section-head"><h2>The gym stays in charge</h2></div>
+    <div class="dev-safe">
+      <div class="card"><b>They choose what is shared</b><p>Every key and every connected app only sees the parts the gym ticked.</p></div>
+      <div class="card"><b>Health details stay off</b><p>Check-ins, body stats and nutrition only open up when the gym turns them on for that key or app.</p></div>
+      <div class="card"><b>One tap to remove</b><p>A gym can remove a key or an app at any time, and it stops working straight away.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" id="widgets">
+  <div class="container">
+    <div class="section-head">
+      <h2>Website widgets for gyms</h2>
+      <p class="section-sub">No code needed. A live timetable, memberships with a Join button, and an enquiry form that drops people straight into Leads. Gym owners copy them from Settings, Apps and API.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="apply">
+  <div class="container">
+    <div class="section-head">
+      <h2>Apply for an app</h2>
+      <p class="section-sub">For Connect with Totality. We review every app and email your client ID and secret, usually within two working days.</p>
+    </div>
+    <form class="dev-form" id="applyForm" novalidate>
+      <label>Your name or company<input name="developer" required maxlength="120" autocomplete="organization"></label>
+      <label>App name<input name="app_name" required maxlength="80"></label>
+      <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+      <label>Website<input name="website" type="url" maxlength="300" placeholder="https://"></label>
+      <label>Where we send gyms back to<input name="redirect_uris" required placeholder="https://yourapp.com/totality/back"></label>
+      <label>What your app does<textarea name="description" maxlength="1500"></textarea></label>
+      <fieldset style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:14px;margin-bottom:6px">What it needs</legend>
+        <div class="dev-areas">
+          <label><input type="checkbox" name="scopes" value="members"> Members</label>
+          <label><input type="checkbox" name="scopes" value="memberships"> Memberships</label>
+          <label><input type="checkbox" name="scopes" value="classes"> Classes</label>
+          <label><input type="checkbox" name="scopes" value="bookings"> Bookings</label>
+          <label><input type="checkbox" name="scopes" value="appointments"> Appointments</label>
+          <label><input type="checkbox" name="scopes" value="attendance"> Attendance</label>
+          <label><input type="checkbox" name="scopes" value="programmes"> Programmes</label>
+          <label><input type="checkbox" name="scopes" value="workouts"> Workouts</label>
+          <label><input type="checkbox" name="scopes" value="habits"> Habits</label>
+          <label><input type="checkbox" name="scopes" value="payments"> Payments</label>
+          <label><input type="checkbox" name="scopes" value="invoices"> Invoices</label>
+          <label><input type="checkbox" name="scopes" value="products"> Products and payment links</label>
+          <label><input type="checkbox" name="scopes" value="staff"> Staff and rosters</label>
+          <label><input type="checkbox" name="scopes" value="leads"> Leads</label>
+          <label><input type="checkbox" name="scopes" value="messages"> Messages</label>
+          <label><input type="checkbox" name="scopes" value="reports"> Reports</label>
+          <label><input type="checkbox" name="scopes" value="health"> Health details</label>
+        </div>
+      </fieldset>
+      <input class="dev-hp" name="website_url_confirm" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn--primary btn--lg" type="submit">Send application</button>
+      <p class="dev-msg" id="applyMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+<script>
+(function(){
+  var f=document.getElementById('applyForm'),m=document.getElementById('applyMsg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f),body={};
+    ['developer','app_name','email','website','redirect_uris','description','website_url_confirm'].forEach(function(k){body[k]=(d.get(k)||'').toString().trim()});
+    body.scopes=d.getAll('scopes');
+    m.textContent='Sending...';
+    fetch('https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/totality-api/v1/developers/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j}})})
+      .then(function(x){m.textContent=x.ok?(x.j.message||'Thanks, we will be in touch.'):(x.j.error||'Something went wrong. Please try again.');if(x.ok)f.reset()})
+      .catch(function(){m.textContent='Something went wrong. Please try again.'});
+  });
+})();
+</script>
+</main>
+
+</script>
+<script src="/js/nav.js" defer></script>
+<!-- chrome:footer -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__about">
+      <div>
+        <a href="/" class="brand" aria-label="Totality 360 home">
+          <img src="/favicon-96.png" alt="" width="30" height="30" loading="lazy">
+          <span>Totality 360</span>
+        </a>
+        <p class="site-footer__blurb">Three Australian apps and one AI. Totality runs a client business, Totality Nutrition tracks your food and Totality Training is your own workout tracker. Tali works across all of them.</p>
+        <a class="social-link" href="https://instagram.com/totality360au" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>
+          @totality360au on Instagram
+        </a>
+      </div>
+      <div class="store-badges">
+          <a class="store-badge" href="https://apps.apple.com/us/app/totality-for-gyms-coaches/id6798809525" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c.02 2.6 2.28 3.47 2.3 3.48-.02.06-.36 1.24-1.19 2.45-.72 1.05-1.46 2.1-2.64 2.12-1.15.02-1.52-.68-2.84-.68-1.32 0-1.73.66-2.82.7-1.13.04-2-1.14-2.72-2.19-1.48-2.14-2.6-6.05-1.09-8.69.75-1.31 2.1-2.14 3.56-2.16 1.11-.02 2.16.75 2.84.75.68 0 1.95-.93 3.29-.79.56.02 2.13.23 3.14 1.7-.08.05-1.87 1.1-1.85 3.28zM14.2 5.03c.6-.73 1-1.74.9-2.75-.87.03-1.91.58-2.53 1.3-.56.64-1.04 1.67-.91 2.66.97.07 1.96-.49 2.55-1.21z"/></svg>
+            <span><small>Totality on the</small><b>App Store</b></span>
+          </a>
+          <a class="store-badge" href="https://play.google.com/store/apps/details?id=app.livewell" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.5 12l-9.9 9.7c-.3-.2-.5-.6-.5-1V3.3c0-.4.2-.8.5-1z"/><path fill="#FBBC04" d="m17 15.5-3.5-3.5L17 8.5l4 2.3c1.1.6 1.1 1.8 0 2.4z"/><path fill="#EA4335" d="M17 15.5 13.5 12l-9.9 9.7c.4.3 1 .3 1.6 0z"/><path fill="#4285F4" d="M17 8.5 5.2 2.3c-.6-.3-1.2-.3-1.6 0L13.5 12z"/></svg>
+            <span><small>Totality on</small><b>Google Play</b></span>
+          </a>
+          <a class="store-badge" href="https://play.google.com/store/apps/details?id=app.totality.nutrition" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.5 12l-9.9 9.7c-.3-.2-.5-.6-.5-1V3.3c0-.4.2-.8.5-1z"/><path fill="#FBBC04" d="m17 15.5-3.5-3.5L17 8.5l4 2.3c1.1.6 1.1 1.8 0 2.4z"/><path fill="#EA4335" d="M17 15.5 13.5 12l-9.9 9.7c.4.3 1 .3 1.6 0z"/><path fill="#4285F4" d="M17 8.5 5.2 2.3c-.6-.3-1.2-.3-1.6 0L13.5 12z"/></svg>
+            <span><small>Nutrition on</small><b>Google Play</b></span>
+          </a>
+          <a class="store-badge" href="https://play.google.com/store/apps/details?id=app.totality.training" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.3 13.5 12l-9.9 9.7c-.3-.2-.5-.6-.5-1V3.3c0-.4.2-.8.5-1z"/><path fill="#FBBC04" d="m17 15.5-3.5-3.5L17 8.5l4 2.3c1.1.6 1.1 1.8 0 2.4z"/><path fill="#EA4335" d="M17 15.5 13.5 12l-9.9 9.7c.4.3 1 .3 1.6 0z"/><path fill="#4285F4" d="M17 8.5 5.2 2.3c-.6-.3-1.2-.3-1.6 0L13.5 12z"/></svg>
+            <span><small>Training on</small><b>Google Play</b></span>
+          </a>
+      </div>
+    </div>
+    <div class="site-footer__top">
+      <div>
+        <h2>Totality</h2>
+        <ul>
+          <li><a href="/totality.html">Overview</a></li>
+          <li><a href="/features.html">Features</a></li>
+          <li><a href="/see-it-in-action.html">See it in action</a></li>
+          <li><a href="/for-pts.html">For personal trainers</a></li>
+          <li><a href="/for-gyms.html">For gyms</a></li>
+          <li><a href="/for-studios.html">For pilates, yoga and dance studios</a></li>
+          <li><a href="/for-allied-health.html">For allied health</a></li>
+          <li><a href="/discover.html">Discover: find near you</a></li>
+          <li><a href="/insurance.html">Insurance with BizCover</a></li>
+          <li><a href="/help/">How to use</a></li>
+          <li><a href="/get-totality.html">Get the app</a></li>
+          <li><a href="https://totalityapp.com.au" rel="noopener">Web app log in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Totality Nutrition</h2>
+        <ul>
+          <li><a href="/nutrition.html">Overview</a></li>
+          <li><a href="/nutrition-features.html">Features</a></li>
+          <li><a href="/nutrition-teams.html">For teams</a></li>
+          <li><a href="/help/nutrition/">How to use</a></li>
+          <li><a href="/get-nutrition.html">Get the app</a></li>
+          <li><a href="https://totalitynutrition.com.au" rel="noopener">Web app log in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Totality Training</h2>
+        <ul>
+          <li><a href="/training.html">Overview</a></li>
+          <li><a href="/training.html#features">What it does</a></li>
+          <li><a href="/training.html#pricing">Plans</a></li>
+          <li><a href="/programmes.html">Programmes to download</a></li>
+          <li><a href="/training-teams.html">For teams</a></li>
+          <li><a href="/help/training/">How to use</a></li>
+          <li><a href="/get-training.html">Get the app</a></li>
+          <li><a href="https://totality-training.vercel.app" rel="noopener">Web app log in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Free tools</h2>
+        <ul>
+          <li><a href="/calculator.html">Macro calculator</a></li>
+          <li><a href="/rep-max-calculator.html">Rep max calculator</a></li>
+          <li><a href="/commission-calculator.html">Commission calculator</a></li>
+          <li><a href="/resources.html">Free guides</a></li>
+          <li><a href="/blog/">Totality Reports</a></li>
+          <li><a href="/exercises/">Exercise library</a></li>
+          <li><a href="/foods/">Food facts</a></li>
+          <li><a href="/nutrients/">Nutrients</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Developers and partners</h2>
+        <ul>
+          <li><a href="/developers.html" aria-current="page">Totality API</a></li>
+          <li><a href="/api">Exercise API</a></li>
+          <li><a href="/api#websites">Exercise widget</a></li>
+          <li><a href="/api-terms.html">API terms</a></li>
+          <li><a href="/sign-in-with-totality.html">Sign in with Totality</a></li>
+          <li><a href="/affiliates.html">Affiliates</a></li>
+          <li><a href="/partners.html">Partners</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Help</h2>
+        <ul>
+          <li><a href="/help/">How to use</a></li>
+          <li><a href="/help.html">Quick answers</a></li>
+          <li><a href="/faq.html">FAQ</a></li>
+          <li><a href="/support.html">Support</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/whats-new.html">What's new</a></li>
+          <li><a href="/site-map.html">Everything on this site</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/store.html">Store</a></li>
+          <li><a href="/pricing.html">Pricing</a></li>
+          <li><a href="/tali-ai.html">Tali AI</a></li>
+          <li><a href="/online-training.html">Online training with Taj</a></li>
+          <li><a href="/security.html">Security</a></li>
+          <li><a href="mailto:admintotality@gmail.com">Contact us</a></li>
+          <li><a href="/privacy.html">Privacy</a></li>
+          <li><a href="/terms.html">Terms</a></li>
+          <li><a href="/refund.html">Refunds</a></li>
+          <li><a href="/delete-account.html">Delete your account</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__base">
+      <span>&copy; 2026 Totality 360 Pty Ltd. ABN 58 698 902 975.</span>
+      <span>Prices in AUD. Payments processed by Stripe.</span>
+    </div>
+  </div>
+</footer>
+<script src="/js/track.js" defer></script>
+<!-- /chrome:footer -->
+</body>
+</html>
