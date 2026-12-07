@@ -166,3 +166,9 @@
 /* 25 Nov 2026: three apps on the home page (Tali HQ is off the site for now). The third card
    takes the full row when the grid has two columns, so it doesn't sit alone on the left. */
 @media (min-width: 761px) { .hm .apps .app.trn { grid-column: 1 / -1; } }
+
+/* ADDED (7 Dec 2026, Taj): the hero without the Tali picture. Text on the dark card, sized to the words. */
+.hm .heroimg.noimg{min-height:0;display:block}
+.hm .heroimg.noimg::after{display:none}
+.hm .heroimg.noimg .over{margin-top:0;padding:56px 48px;max-width:780px}
+@media (max-width:900px){.hm .heroimg.noimg .over{margin-top:0;padding:36px 24px 32px}}
