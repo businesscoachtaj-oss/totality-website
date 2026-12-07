@@ -167,8 +167,6 @@
    takes the full row when the grid has two columns, so it doesn't sit alone on the left. */
 @media (min-width: 761px) { .hm .apps .app.trn { grid-column: 1 / -1; } }
 
-/* ADDED (7 Dec 2026, Taj): the hero without the Tali picture. Text on the dark card, sized to the words. */
-.hm .heroimg.noimg{min-height:0;display:block}
-.hm .heroimg.noimg::after{display:none}
-.hm .heroimg.noimg .over{margin-top:0;padding:56px 48px;max-width:780px}
-@media (max-width:900px){.hm .heroimg.noimg .over{margin-top:0;padding:36px 24px 32px}}
+/* ADDED (7 Dec 2026, Taj): the hero is plain text on the page, with no dark box and no Tali. */
+.hm > .hero2 > h1{margin:2px 0 0;max-width:20ch}
+.hm > .hero2 > .lead{margin:0;max-width:58ch}
