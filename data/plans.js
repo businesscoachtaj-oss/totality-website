@@ -1131,5 +1131,61 @@ window.TOTALITY_PLANS = {
     },
     "max": 20,
     "for": "Studio, Club and Enterprise"
+  },
+  "mindbody": {
+    "_comment": "ADDED (7 Dec 2026, Taj): plans for a gym that keeps Mindbody. Mirror of Livewell-1 lib/tiers.ts (mindbody, mindbody_club) and lib/mindbodyPlan.ts. Set live to true once Mindbody approves the connection for live sites; until then the cards say so and the button is Talk to us.",
+    "live": false,
+    "pendingNote": "Mindbody is reviewing our connection for live gyms, which takes up to 30 days. Talk to us now and we'll set you up the day it's switched on.",
+    "plans": [
+      {
+        "id": "mindbody",
+        "name": "Studio with Mindbody",
+        "clientLimit": 500,
+        "monthly": "A$249.99",
+        "monthlyCents": 24999,
+        "yearly": "A$2,549.90",
+        "taliLabel": "1,000 Tali AI credits a month",
+        "description": "For a gym that keeps Mindbody, with up to 500 members."
+      },
+      {
+        "id": "mindbody_club",
+        "name": "Club with Mindbody",
+        "clientLimit": 1500,
+        "monthly": "A$399.99",
+        "monthlyCents": 39999,
+        "yearly": "A$4,079.90",
+        "taliLabel": "2,500 Tali AI credits a month",
+        "description": "For a large gym that keeps Mindbody, with up to 1,500 members."
+      }
+    ],
+    "keeps": [
+      "Unlimited trainers",
+      "Programmes, the programme builder and gym templates",
+      "Exercise library with demo videos",
+      "Session logging and auto-regulation",
+      "Check-ins, progress photos and measurements",
+      "Nutrition: food logging, targets and meal plans",
+      "Habits",
+      "Messages, announcements and messages to a group",
+      "On autopilot follow ups and Tali AI",
+      "Client intake: PAR-Q and health history",
+      "Rosters, staff contracts, certificates and incident reports",
+      "Reports on training, attendance and retention"
+    ],
+    "fromMindbody": [
+      "Members and whether their membership is active",
+      "Staff",
+      "The class timetable and who is booked",
+      "Appointments",
+      "Attendance: signed in, no-shows and late cancels",
+      "Programmes members buy in Mindbody, unlocked in their app"
+    ],
+    "inMindbody": [
+      "Payments, memberships, packs and your shop",
+      "Taking bookings: Book and Cancel in the app open your Mindbody booking page",
+      "Check-in and door access",
+      "Payroll and the bookkeeping pack"
+    ],
+    "addons": "Branding and extra Tali credits can be added, the same as on Studio. POS is not on these plans, because Mindbody takes your payments."
   }
 };
