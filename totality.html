@@ -63,6 +63,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   @media (max-width: 860px) { .ov-hero { grid-template-columns: 1fr; gap: var(--s-6); } .ov-video { max-width: 240px; } }
 </style>
 <link rel="stylesheet" href="/css/hybrid.css?v=5">
+<link rel="stylesheet" href="/css/apps2.css?v=1">
 <style>.hub-search{display:flex;gap:var(--s-3);flex-wrap:wrap;max-width:640px}.hub-search .input{flex:1 1 260px;min-width:0}.hub-pills{display:flex;flex-wrap:wrap;gap:var(--s-2)}.hub-pills a{text-decoration:none}.section .hub-pills a.pill--blue{color:#0F4F80!important}.section .hub-pills a.pill--orange{color:#A85A00!important}.section .hub-pills a.pill--ink{color:#fff!important}</style>
 </head>
 <body>
@@ -195,6 +196,46 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   </div>
 </section>
 
+<!-- ADDED (8 Dec 2026, Taj: "make the website exceptional"): the walkthrough video right under the hero, what
+     Totality does for you, and a live sample of the website timetable. Styles in css/apps2.css. -->
+<section class="section ax-watch ax-t" id="watch">
+  <div class="container">
+    <div class="ax-watch__grid">
+      <div>
+        <h2>Watch it work</h2>
+        <p class="section-sub">Real screens from the app, with example data.</p>
+        <label for="ax-pick">Show me</label>
+        <select id="ax-pick" data-ax-pick="ax-video">
+          <option value="walkthrough-trainers">Personal trainers and coaches (1:13)</option>
+          <option value="walkthrough-gyms">Gyms and studios (1:04)</option>
+          <option value="walkthrough-members">What your clients see (0:55)</option>
+          <option value="tour">A quick look around (0:27)</option>
+          <option value="clients">Clients (0:29)</option>
+          <option value="programmes">Programmes (0:24)</option>
+          <option value="schedule">Bookings (0:20)</option>
+          <option value="checkins">Check-ins (0:18)</option>
+          <option value="compliance">Compliance (0:23)</option>
+          <option value="payroll">Staff and payroll (0:22)</option>
+        </select>
+        <p class="ax-small">Every demo, plus getting started guides, on <a href="/see-it-in-action.html">See it in action</a>.</p>
+      </div>
+      <video id="ax-video" controls preload="none" playsinline poster="/videos/demos/walkthrough-trainers.jpg" src="/videos/demos/walkthrough-trainers.mp4" aria-label="Totality walkthrough video"></video>
+    </div>
+  </div>
+</section>
+
+<section class="section ax-t">
+  <div class="container">
+    <div class="section-head"><h2>What it does for you</h2></div>
+    <div class="ax-out">
+      <div><h3>Get paid on time</h3><p>Cards on file, memberships that bill themselves, and failed payments followed up for you.</p></div>
+      <div><h3>Clients book themselves</h3><p>Sessions and classes booked in the app, and a waitlist that offers a freed up spot to the next person.</p></div>
+      <div><h3>Check-ins answered sooner</h3><p>Each client's week on one screen, and Tali drafts a reply for you to edit and send.</p></div>
+      <div><h3>One app for your clients</h3><p>Workouts, food, bookings and payments in the same app, free for them.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="section app-shots app-shots--orange">
   <div class="container">
     <div class="section-head">
@@ -208,6 +249,21 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   <div class="container">
     <div class="section-head"><h2>What people say</h2><p class="section-sub"><b class="reviews__score">5.0 ★</b> on Google from 5 reviews.</p></div>
     <div class="reviews__row reviews__row--4"><figure class="review"><div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Totality is a great app for keeping track of your workouts and staying consistent with your fitness goals. It makes following a training plan easy, helps you monitor your progress, and keeps everything organised in one place. The app is easy to use and is a great tool for staying motivated and accountable. Definitely recommend it to anyone looking to improve their fitness and get the most out of their training!</blockquote><figcaption>Jake M., Google review</figcaption></figure><figure class="review"><div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Totality is a great app! Easy to use, lots of videos, easy to get in touch with trainer!</blockquote><figcaption>Sarah T., Google review</figcaption></figure><figure class="review"><div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>I love using Totality 360, and all in one location to manage all my requirements. Totality nutrition also takes my goals to a whole other level. Highly recommended</blockquote><figcaption>Rebecca W., Google review</figcaption></figure><figure class="review"><div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Great trainer and developer, and such a friendly team who are always quick to help. They've inspired me to work harder and look after myself better too, which I really appreciate.</blockquote><figcaption>Matt P., Google review</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="section section--tint ax-t" id="widgets">
+  <div class="container ax-try">
+    <div>
+      <h2>Your timetable on your own website</h2>
+      <p class="lead">Copy a widget from Settings, Apps and API, paste it into your site, and your classes show up live from Totality. People can ask to try a class, and their details land in Leads.</p>
+      <p class="ax-small">This one is a sample gym with made up classes, so have a play. Pick a day and tap Try it. Nothing is sent.</p>
+      <div class="btn-row mt-4"><a class="btn btn--primary" href="/developers.html#widgets">See the widgets</a></div>
+    </div>
+    <div class="ax-frame">
+      <p class="ax-frame__lab">Iron Works Gym's website (a sample)</p>
+      <div data-totality="timetable" data-id="sample"></div>
+    </div>
   </div>
 </section>
 
@@ -298,6 +354,8 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   </div>
 </section>
 </main>
+<script src="/js/apps2.js?v=1" defer></script>
+<script src="/widgets/embed.js" async></script>
 <!-- chrome:footer -->
 <footer class="site-footer">
   <div class="site-footer__inner">

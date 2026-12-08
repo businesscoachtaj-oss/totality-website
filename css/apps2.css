@@ -1,0 +1,71 @@
+/* css/apps2.css
+   ADDED (8 Dec 2026, Taj: "make the website exceptional"). Shared parts for the three app pages
+   (totality.html, nutrition.html, training.html): the walkthrough video under the hero, what each app
+   does for you, the live sample timetable and the describe-a-meal example. Each page sets its colour
+   with .ax-t (Totality orange), .ax-n (Nutrition blue) or .ax-r (Training red). Same chunky look as the
+   home page (home2.css). */
+
+.ax-t { --ac: #ED8008; --ac-e: #C46800; --ac-soft: #FDF1E4; }
+.ax-n { --ac: #1565A0; --ac-e: #0F4E7C; --ac-soft: #E8F1F8; }
+.ax-r { --ac: #C4201F; --ac-e: #9E1918; --ac-soft: #FBEAEA; }
+.ax-small { font-size: 14px; color: #62605D; line-height: 1.5; }
+.ax-small a { color: inherit; }
+
+/* Watch it work: right under the hero */
+.ax-watch { padding-top: 28px; }
+.ax-watch__grid { display: grid; grid-template-columns: minmax(260px, 1fr) 2fr; gap: 36px; align-items: center;
+  background: var(--ac-soft); border-radius: 28px; padding: 32px; }
+.ax-watch h2 { margin: 0 0 8px; }
+.ax-watch .section-sub { margin: 0 0 18px; }
+.ax-watch label { display: block; font-weight: 700; font-size: 14px; color: #62605D; margin: 0 0 6px; }
+.ax-watch select { width: 100%; min-height: 52px; border-radius: 12px; border: 2px solid #E6E4E1; padding: 0 14px; font: inherit;
+  font-size: 16px; font-weight: 700; background: #fff; color: #272626; margin-bottom: 14px; }
+.ax-watch select:focus-visible { outline: 3px solid #272626; outline-offset: 3px; }
+.ax-watch video { width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; background: #fff; display: block; box-shadow: 0 6px 0 var(--ac-e); }
+
+/* What it does for you */
+.ax-out { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 8px; }
+.ax-out > div { border-top: 6px solid var(--ac); padding-top: 16px; }
+.ax-out h3 { font-size: 21px; line-height: 1.2; margin: 0 0 8px; }
+.ax-out p { margin: 0; color: #62605D; font-size: 16px; line-height: 1.5; }
+
+/* Live sample timetable */
+.ax-try { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+.ax-try h2 { margin: 0 0 12px; }
+.ax-try .lead { margin: 0 0 14px; }
+.ax-frame { background: #fff; border: 2px solid #E6E4E1; border-bottom-width: 6px; border-radius: 22px; padding: 18px 18px 8px; }
+.ax-frame__lab { font-size: 13px; font-weight: 800; color: #62605D; margin: 0 0 6px; }
+
+/* Describe a meal */
+.ax-meal { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: start; }
+.ax-meal h2 { margin: 0 0 12px; }
+.ax-meal label { display: block; font-weight: 700; font-size: 14px; color: #62605D; margin: 18px 0 6px; }
+.ax-meal select { width: 100%; min-height: 52px; border-radius: 12px; border: 2px solid #E6E4E1; padding: 0 14px; font: inherit;
+  font-size: 16px; font-weight: 700; background: #fff; color: #272626; }
+.ax-meal select:focus-visible { outline: 3px solid #272626; outline-offset: 3px; }
+.ax-chat { background: #fff; border: 2px solid #E6E4E1; border-bottom-width: 6px; border-radius: 22px; padding: 20px; }
+.ax-you { margin: 0 0 16px auto; max-width: 85%; width: fit-content; background: var(--ac); color: #fff; font-weight: 700;
+  padding: 12px 16px; border-radius: 18px 18px 4px 18px; font-size: 16px; line-height: 1.4; }
+.ax-rows { list-style: none; margin: 0; padding: 0; }
+.ax-rows li { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 14px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #EEECE9; }
+.ax-rows b { font-size: 16px; }
+.ax-rows small { grid-column: 1 / -1; color: #62605D; font-size: 13px; line-height: 1.4; }
+.ax-rows .g { color: #62605D; font-size: 15px; font-variant-numeric: tabular-nums; }
+.ax-rows .k { font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: right; }
+.ax-total { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 14px 0 4px; font-size: 15px; }
+.ax-total b { font-size: 17px; }
+.ax-total span { color: #62605D; font-variant-numeric: tabular-nums; }
+
+/* Two reviews side by side (training.html) */
+.reviews__row.reviews__row--2 { grid-template-columns: repeat(2, 1fr); }
+
+@media (max-width: 920px) {
+  .reviews__row.reviews__row--2 { grid-template-columns: 1fr; }
+  .ax-watch__grid, .ax-try, .ax-meal { grid-template-columns: 1fr; gap: 20px; }
+  .ax-watch__grid { padding: 22px; }
+  .ax-out { grid-template-columns: 1fr 1fr; gap: 22px; }
+}
+@media (max-width: 520px) {
+  .ax-out { grid-template-columns: 1fr; }
+  .ax-watch__grid { padding: 16px; border-radius: 22px; }
+}

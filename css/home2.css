@@ -1,0 +1,133 @@
+/* css/home2.css
+   ADDED (8 Dec 2026, Taj: "make the website exceptional"). The new home page: the three apps shown working at
+   the top, short app cards, one walkthrough video, Tali, real reviews, partners, Discover and one last call to
+   action. About a third of the old page's words. Uses the site's own fonts and colours (site.css). */
+
+.h2x { overflow-x: clip; --t: #ED8008; --t-e: #C46800; --n: #1565A0; --n-e: #0F4E7C; --r: #C4201F; --r-e: #9E1918;
+  --ink: #272626; --mut: #62605D; --sf: #F5F5F4; --ln: #E6E4E1; color: var(--ink); }
+.h2x .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.h2x h1, .h2x h2, .h2x h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; color: var(--ink); }
+.h2x h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.015em; margin: 0 0 10px; }
+.h2x .sub { color: var(--mut); font-size: 18px; line-height: 1.55; margin: 0 0 28px; max-width: 40em; }
+.h2x section { padding: 72px 0 0; }
+
+/* Buttons: chunky, with a darker bottom edge like the apps */
+.h2x .b { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px;
+  font-weight: 700; font-size: 16px; text-decoration: none; transition: transform .08s ease, box-shadow .08s ease; }
+.h2x .b:active { transform: translateY(3px); }
+.h2x .b-t { background: var(--t); color: #fff; box-shadow: 0 5px 0 var(--t-e); }
+.h2x .b-n { background: var(--n); color: #fff; box-shadow: 0 5px 0 var(--n-e); }
+.h2x .b-r { background: var(--r); color: #fff; box-shadow: 0 5px 0 var(--r-e); }
+.h2x .b-o { background: #fff; color: var(--ink); border: 2px solid var(--ln); }
+.h2x .b:active.b-t, .h2x .b:active.b-n, .h2x .b:active.b-r { box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+.h2x .b:focus-visible, .h2x select:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.h2x .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+
+/* Hero */
+.h2x .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding: 48px 0 32px; }
+.h2x .hero h1 { font-size: clamp(42px, 5.4vw, 70px); line-height: 1.02; letter-spacing: -0.022em; margin: 0 0 18px; }
+.h2x .hero .lead { font-size: 19px; line-height: 1.55; color: var(--mut); max-width: 34em; margin: 0 0 26px; }
+.h2x .hero .fine { font-size: 14px; color: var(--mut); margin: 16px 0 0; }
+.h2x .phones { position: relative; height: 560px; }
+.h2x .phones figure { position: absolute; margin: 0; }
+.h2x .phones img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 40px rgba(0,0,0,.16)); }
+.h2x .phones figcaption { position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); white-space: nowrap;
+  font-size: 13px; font-weight: 800; color: #fff; padding: 6px 12px; border-radius: 999px; }
+.h2x .ph-n { width: 232px; left: 2%; top: 64px; transform: rotate(-7deg); }
+.h2x .ph-t { width: 262px; left: 50%; top: 0; transform: translateX(-50%); z-index: 2; }
+.h2x .ph-r { width: 232px; right: 2%; top: 64px; transform: rotate(7deg); }
+.h2x .ph-n figcaption { background: var(--n); } .h2x .ph-t figcaption { background: var(--t); } .h2x .ph-r figcaption { background: var(--r); }
+
+/* Proof strip */
+.h2x .strip { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 18px 0; border-top: 1px solid var(--ln); border-bottom: 1px solid var(--ln);
+  font-size: 15px; margin-top: 18px; }
+.h2x .strip a { color: inherit; }
+.h2x .strip b { font-weight: 800; }
+
+/* App cards */
+.h2x .apps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.h2x .app { background: #fff; border: 2px solid var(--ln); border-bottom-width: 6px; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; }
+.h2x .app .bar { height: 8px; border-radius: 8px; margin-bottom: 18px; }
+.h2x .app .who { font-size: 13px; font-weight: 800; letter-spacing: .03em; color: var(--mut); margin: 0 0 4px; }
+.h2x .app h3 { font-size: 26px; margin: 0 0 8px; }
+.h2x .app p { color: var(--mut); font-size: 16px; line-height: 1.5; margin: 0 0 14px; }
+.h2x .app ul { margin: 0 0 18px; padding: 0; list-style: none; }
+.h2x .app li { padding: 7px 0 7px 26px; position: relative; font-size: 15.5px; line-height: 1.4; }
+.h2x .app li::before { content: ""; position: absolute; left: 0; top: 12px; width: 12px; height: 12px; border-radius: 4px; background: var(--c); opacity: .28; }
+.h2x .app .price { margin-top: auto; font-size: 15px; margin-bottom: 12px; }
+.h2x .app .price b { font-size: 20px; }
+.h2x .app .where { font-size: 13px; color: var(--mut); margin: 0 0 16px; }
+.h2x .app .row .b { flex: 1 1 auto; }
+.h2x .app.t { --c: var(--t); } .h2x .app.n { --c: var(--n); } .h2x .app.r { --c: var(--r); }
+.h2x .app.t .bar { background: var(--t); } .h2x .app.n .bar { background: var(--n); } .h2x .app.r .bar { background: var(--r); }
+.h2x .new { font-size: 11px; font-weight: 800; color: #fff; background: var(--r); padding: 2px 7px; border-radius: 6px; vertical-align: 3px; margin-left: 4px; }
+
+/* Watch it work */
+.h2x .watch { display: grid; grid-template-columns: 1fr 1.35fr; gap: 36px; align-items: center; background: var(--sf); border-radius: 28px; padding: 36px; }
+.h2x .watch label { display: block; font-weight: 700; font-size: 14px; color: var(--mut); margin: 6px 0 6px; }
+.h2x .watch select { width: 100%; min-height: 52px; border-radius: 12px; border: 2px solid var(--ln); padding: 0 14px; font: inherit; font-size: 16px; font-weight: 700; background: #fff; color: var(--ink); margin-bottom: 16px; }
+.h2x .watch video { width: 100%; aspect-ratio: 16 / 10; border-radius: 18px; background: #111; display: block; object-fit: cover; }
+.h2x .watch .len { font-size: 14px; color: var(--mut); margin: 0 0 16px; }
+
+/* Tali */
+.h2x .tali { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: center; background: #fff; border: 2px solid var(--ln); border-radius: 28px; padding: 32px 36px; }
+.h2x .tali img { height: 200px; width: auto; }
+.h2x .tali ul { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 22px; }
+.h2x .tali li { font-size: 15.5px; line-height: 1.45; padding-left: 26px; position: relative; }
+.h2x .tali li b { display: block; }
+.h2x .tali li::before { content: ""; position: absolute; left: 0; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: #6C3483; opacity: .35; }
+
+/* Reviews */
+.h2x .score { font-size: 18px; margin: 0 0 22px; color: var(--mut); }
+.h2x .score b { color: var(--ink); font-size: 22px; }
+.h2x .revs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.h2x .rev { margin: 0; background: #fff; border: 2px solid var(--ln); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.h2x .rev .stars { color: #E0A21B; letter-spacing: 2px; font-size: 18px; }
+.h2x .rev blockquote { margin: 0; font-size: 16px; line-height: 1.55; flex: 1; }
+.h2x .rev figcaption { color: var(--mut); font-size: 14px; font-weight: 700; }
+
+/* Partners */
+.h2x .partners { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 40px; padding: 26px 32px; border: 2px solid var(--ln); border-radius: 22px; background: #fff; }
+.h2x .partners .lab { font-weight: 800; font-size: 15px; color: var(--mut); margin-right: 8px; }
+.h2x .partners a { display: flex; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; }
+.h2x .partners img { height: 44px; width: auto; }
+.h2x .partners span { font-size: 15px; line-height: 1.4; max-width: 22em; }
+.h2x .partners .ausactive { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.01em; color: #1D2B53; }
+
+/* Discover */
+.h2x .disc { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; background: var(--sf); border-radius: 28px; padding: 32px 36px; overflow: hidden; }
+.h2x .disc img { width: 210px; height: auto; margin: -8px 0 -60px; filter: drop-shadow(0 14px 26px rgba(0,0,0,.14)); }
+
+/* Last call */
+.h2x .end { text-align: center; background: var(--ink); color: #fff; border-radius: 28px; padding: 60px 24px; margin: 72px 0 64px; }
+.h2x .end h2 { color: #fff; }
+.h2x .end p { color: #C9C5C0; font-size: 18px; margin: 0 auto 26px; max-width: 36em; line-height: 1.55; }
+.h2x .end .row { justify-content: center; }
+.h2x .end .b-o { background: transparent; color: #fff; border-color: rgba(255,255,255,.35); }
+
+@media (max-width: 920px) {
+  .h2x .hero { grid-template-columns: 1fr; padding-top: 28px; gap: 8px; }
+  .h2x .phones { height: 430px; max-width: 520px; width: 100%; margin: 0 auto; }
+  .h2x .ph-n, .h2x .ph-r { width: 168px; top: 52px; }
+  .h2x .ph-t { width: 192px; }
+  .h2x .apps, .h2x .revs { grid-template-columns: 1fr; }
+  .h2x .watch { grid-template-columns: 1fr; padding: 22px; gap: 18px; }
+  .h2x .tali { grid-template-columns: 1fr; padding: 24px; gap: 8px; }
+  .h2x .tali img { height: 140px; }
+  .h2x .tali ul { grid-template-columns: 1fr; }
+  .h2x .disc { grid-template-columns: 1fr; padding: 24px; }
+  .h2x .disc img { display: none; }
+  .h2x section { padding-top: 56px; }
+}
+@media (max-width: 520px) {
+  .h2x .wrap { padding: 0 16px; }
+  .h2x .hero .row .b { flex: 1 1 100%; }
+  .h2x .phones { height: 360px; }
+  .h2x .ph-n, .h2x .ph-r { width: 138px; top: 46px; }
+  .h2x .ph-n { left: 0; } .h2x .ph-r { right: 0; }
+  .h2x .ph-t { width: 160px; }
+  .h2x .phones figcaption { font-size: 11px; padding: 4px 9px; }
+  .h2x .end .row .b { flex: 1 1 100%; }
+  .h2x .partners { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .h2x .b { transition: none; } }

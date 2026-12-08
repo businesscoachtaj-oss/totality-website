@@ -10,7 +10,7 @@
 <style>
 :root{--a:#ED8008;--ink:#232022;--mute:#6b6470;--line:#ebe6e0;--soft:#f7f4f0}
 *{box-sizing:border-box}
-html,body{margin:0;background:transparent;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html,body{margin:0;background:transparent;}body{display:flow-root;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
 .w{padding:2px}
 h2{font-size:18px;margin:0 0 10px}
 .bar{display:flex;gap:10px;align-items:center;margin-bottom:10px}
@@ -53,7 +53,9 @@ textarea{min-height:84px}
   var q = new URLSearchParams(location.search), id = q.get('id') || '', kind = q.get('kind') || 'timetable';
   var root = document.getElementById('w'), data = null;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function tell() { try { parent.postMessage({ totality: 'height', h: document.documentElement.scrollHeight }, '*'); } catch (e) {} }
+  // CHANGED (8 Dec 2026): measure the content, not the page. The page is never shorter than the frame, so the
+  // frame grew when a form opened and never shrank back.
+  function tell() { try { parent.postMessage({ totality: 'height', h: document.body.offsetHeight }, '*'); } catch (e) {} }
   new ResizeObserver(tell).observe(document.body);
   function dayLabel(d) {
     var dt = new Date(d + 'T00:00:00'), t = new Date(); t.setHours(0, 0, 0, 0);
@@ -81,6 +83,7 @@ textarea{min-height:84px}
       var d = new FormData(f), body = { class_id: classId || null };
       ['name', 'email', 'phone', 'message', 'company'].forEach(function (k) { body[k] = (d.get(k) || '').toString().trim(); });
       if (!body.email && !body.phone) { m.textContent = 'Add an email or a phone number so they can reply.'; return; }
+      if (SAMPLE) { f.outerHTML = '<p class="msg">This is a sample gym, so nothing was sent. On your website, this lands in Leads in Totality.</p>'; tell(); return; }
       m.textContent = 'Sending...';
       fetch(API + encodeURIComponent(id) + '/enquire', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json(); })
@@ -114,7 +117,7 @@ textarea{min-height:84px}
   }
 
   function join() {
-    var store = APP + '/store/gym/' + encodeURIComponent(data.gym_id || '');
+    var store = SAMPLE ? 'https://totality360.com.au/totality.html' : APP + '/store/gym/' + encodeURIComponent(data.gym_id || '');
     root.innerHTML = '<h2>Join ' + esc(data.name) + '</h2>' + (data.products.length ? data.products.map(function (p) {
       var per = billing(p.billing);
       return '<div class="prod"><div><div class="name">' + esc(p.name) + '</div>' + (p.description ? '<div class="meta">' + esc(p.description) + '</div>' : '') + '</div>' +
@@ -126,7 +129,18 @@ textarea{min-height:84px}
 
   function enquire() { root.innerHTML = '<h2>Get in touch</h2>' + enquiryForm(null) + footer(); wireForm(null); tell(); }
 
-  fetch(API + encodeURIComponent(id)).then(function (r) { return r.json(); }).then(function (j) {
+  // ADDED (8 Dec 2026): id=sample shows a made-up gym for Totality's own website, with no request to the API.
+  var SAMPLE = id === 'sample';
+  function sampleData() {
+    function day(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+    function c(i, name, n, s, e, col, tr, spots, price) { return { id: 's' + i, name: name, date: day(n), start: s, end: e, colour: col, trainer: tr, spots: spots, price: price }; }
+    return { ok: true, name: 'Iron Works Gym', accent: '#ED8008', gym_id: '', timetable: true, join: true, enquire: true,
+      classes: [c(1, 'Strength 45', 0, '06:00', '06:45', '#ED8008', 'Sam', 6, null), c(2, 'HIIT', 0, '12:15', '12:45', '#9333EA', 'Priya', 0, 25), c(3, 'Reformer Pilates', 0, '18:00', '18:50', '#2563EB', 'Priya', 3, 35),
+        c(4, 'Strength 45', 1, '06:00', '06:45', '#ED8008', 'Sam', 11, null), c(5, 'Boxing', 1, '17:30', '18:15', '#DC2626', 'Dan', 8, 25), c(6, 'Mobility', 2, '07:00', '07:45', '#16A34A', 'Priya', 14, null),
+        c(7, 'HIIT', 2, '12:15', '12:45', '#9333EA', 'Sam', 9, 25), c(8, 'Reformer Pilates', 3, '09:30', '10:20', '#2563EB', 'Priya', 2, 35)],
+      products: [{ id: 'p1', name: 'Unlimited', description: 'Every class, every day', price: 49, billing: 'weekly' }, { id: 'p2', name: '10 Class Pack', description: 'Ten classes, any time in 3 months', price: 220, billing: 'one_time' }, { id: 'p3', name: 'PT 4 Pack', description: 'Four personal training sessions', price: 280, billing: 'one_time' }] };
+  }
+  (SAMPLE ? Promise.resolve(sampleData()) : fetch(API + encodeURIComponent(id)).then(function (r) { return r.json(); })).then(function (j) {
     if (!j || !j.ok) { root.innerHTML = '<p class="empty">This widget is not set up yet.</p>'; tell(); return; }
     data = j;
     document.documentElement.style.setProperty('--a', j.accent || '#ED8008');
