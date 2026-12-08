@@ -71,6 +71,21 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 .pr-save { font-size: var(--fs-xs); color: var(--success); font-weight: 800; margin-left: 4px; }
 .pr-billing button[aria-pressed="true"] .pr-save { color: #9BE3B8; }
 .pr-grid { display: grid; gap: var(--s-4); }
+/* ADDED (8 Dec 2026): plan finder first, Solo plans by client count, Mindbody and add-ons folded away. */
+.pr-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 0 0 18px; }
+.pr-filter label { font-weight: 700; }
+.pr-filter select { min-height: 48px; border-radius: 12px; border: 2px solid var(--line, #E6E4E1); padding: 0 14px; font: inherit; font-weight: 700; background: #fff; }
+.price-card.is-hidden { display: none; }
+.pr-fold { border: 2px solid var(--line, #E6E4E1); border-radius: 18px; background: #fff; padding: 0 22px; }
+.pr-fold > summary { list-style: none; cursor: pointer; padding: 20px 34px 20px 0; position: relative; display: flex; flex-direction: column; gap: 4px; }
+.pr-fold > summary::-webkit-details-marker { display: none; }
+.pr-fold > summary::after { content: ""; position: absolute; right: 4px; top: 50%; width: 10px; height: 10px; border-right: 3px solid currentColor; border-bottom: 3px solid currentColor; transform: translateY(-70%) rotate(45deg); transition: transform .15s ease; }
+.pr-fold[open] > summary::after { transform: translateY(-30%) rotate(225deg); }
+.pr-fold__t { font-family: var(--font-display); font-weight: 800; font-size: var(--fs-xl, 1.5rem); }
+.pr-fold__s { color: var(--muted); font-size: var(--fs-sm, .95rem); }
+.pr-fold[open] { padding-bottom: 22px; }
+#picker .pk { margin-top: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .pr-grid--solo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pr-grid--solo > .price-card:first-child { border-color: var(--orange, #ED8008); }
 .pr-grid--gym { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -575,11 +590,49 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   </div>
 </section>
 
+<!-- MOVED (8 Dec 2026, Taj: "make the website exceptional"): the plan finder is first, so most people never need the full list. -->
+<section class="section section--tight section--tint" id="picker">
+  <div class="container container--narrow">
+    <div class="section-head">
+      <h2>Which plan?</h2>
+      <p class="section-sub">Answer four questions and we will suggest a Totality plan. Every plan is below if you would rather look yourself.</p>
+    </div>
+    <form class="card pk" id="pickerForm" novalidate>
+      <fieldset>
+        <legend class="label">Who is it for?</legend>
+        <div class="pk-opts">
+          <label><input type="radio" name="who" value="solo" checked> Just me, a solo trainer</label>
+          <label><input type="radio" name="who" value="gym"> A gym or studio with staff</label>
+        </div>
+      </fieldset>
+      <div>
+        <label class="label" for="pkClients">How many clients or members?</label>
+        <input class="input" id="pkClients" name="clients" type="number" inputmode="numeric" min="1" max="100000" value="15">
+      </div>
+      <fieldset>
+        <legend class="label">Do you want clients to pay you in the app?</legend>
+        <div class="pk-opts">
+          <label><input type="radio" name="pay" value="yes"> Yes</label>
+          <label><input type="radio" name="pay" value="no" checked> No, not yet</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="label">Will you use Tali AI a lot?</legend>
+        <div class="pk-opts">
+          <label><input type="radio" name="ai" value="yes"> Yes, every day</label>
+          <label><input type="radio" name="ai" value="no" checked> Now and then</label>
+        </div>
+      </fieldset>
+      <div class="pk-result" id="pkResult" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
 <section class="section section--tight">
   <div class="container">
     <div class="offer" role="note">
       <p><strong>New accounts:</strong> <span data-p="offers.newAccount.text"></span></p>
-      <a class="btn btn--white" href="#picker">Help me choose a plan</a>
+      <a class="btn btn--white" href="#picker">Back to the plan finder</a>
     </div>
 
     <div class="pr-controls">
@@ -599,6 +652,9 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
         <h2>Solo plans</h2>
         <p class="section-sub">For one person and their clients: a trainer, a coach or a solo practitioner. Start on Free, or pick a Solo plan by how many clients you see. Every Solo plan has the same tools, including the allied health tools, and includes Tali.</p>
       </div>
+      <!-- ADDED (8 Dec 2026): Solo plans by client count. Free and the two plans around your number show; the rest are one tap away. -->
+      <div class="pr-filter"><label for="soloSize">How many clients do you see?</label>
+        <select id="soloSize"><option value="3">Up to 3</option><option value="5">Up to 5</option><option value="10" selected>Up to 10</option><option value="20">Up to 20</option><option value="30">Up to 30</option><option value="50">Up to 50</option><option value="100">Up to 100</option><option value="200">Up to 200</option><option value="all">Show every Solo plan</option></select></div>
       <div class="pr-grid pr-grid--solo" id="soloPlans"></div>
 
       <div class="section-head mt-7">
@@ -609,17 +665,17 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
       <p class="notice mt-5" data-p="custom.text"></p>
 
       <!-- ADDED (7 Dec 2026, Taj): plans for a gym that keeps Mindbody. Data: data/plans.json "mindbody". -->
-      <div class="section-head mt-7" id="mindbody">
-        <h2>Keeping Mindbody?</h2>
+      <details class="pr-fold mt-7" id="mindbody"><summary><span class="pr-fold__t">Keeping Mindbody?</span><span class="pr-fold__s">Plans for a gym that keeps Mindbody for bookings and payments</span></summary>
+      <div class="section-head mt-5">
+        <h2 class="sr-only">Keeping Mindbody?</h2>
         <p class="section-sub">Keep Mindbody for bookings, payments and the front door, and use Totality for coaching, nutrition and Tali. Your members, staff, classes and appointments come across from Mindbody and stay in step. About two thirds of the price of Studio and Club.</p>
       </div>
       <div class="pr-grid pr-grid--gym" id="mindbodyPlans"></div>
+      </details>
 
-      <div class="section-head mt-7">
-        <h2>Add-ons</h2>
-        <p class="section-sub">Add these to a plan at any time and remove them when you like.</p>
-      </div>
-      <div class="grid-4" id="addons"></div>
+      <details class="pr-fold mt-5" id="addons-fold"><summary><span class="pr-fold__t">Add-ons</span><span class="pr-fold__s">POS, branding, your own app and more Tali. Add or remove any time</span></summary>
+      <div class="grid-4 mt-5" id="addons"></div>
+      </details>
       <p class="notice mt-5"><strong>More than one location?</strong> On Studio, Club and Enterprise, each extra location is half your plan, because it gets the plan’s full limits: A$194.99 a month on Studio, A$324.99 on Club and A$499.99 on Enterprise (yearly plans 15% off). Up to 20 locations, each with its own members, staff, schedule and Stripe payouts, one login and combined numbers across all of them. More than 20 is one price for your whole group.</p>
       <p class="small muted mt-4" data-p="fees.text"></p>
       <p class="small muted mt-2">Yearly plans are 15% off twelve monthly payments, billed once a year.</p>
@@ -672,42 +728,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section class="section section--tint" id="picker">
-  <div class="container container--narrow">
-    <div class="section-head">
-      <h2>Which plan?</h2>
-      <p class="section-sub">Answer four questions and we will suggest a Totality plan.</p>
-    </div>
-    <form class="card pk" id="pickerForm" novalidate>
-      <fieldset>
-        <legend class="label">Who is it for?</legend>
-        <div class="pk-opts">
-          <label><input type="radio" name="who" value="solo" checked> Just me, a solo trainer</label>
-          <label><input type="radio" name="who" value="gym"> A gym or studio with staff</label>
-        </div>
-      </fieldset>
-      <div>
-        <label class="label" for="pkClients">How many clients or members?</label>
-        <input class="input" id="pkClients" name="clients" type="number" inputmode="numeric" min="1" max="100000" value="15">
-      </div>
-      <fieldset>
-        <legend class="label">Do you want clients to pay you in the app?</legend>
-        <div class="pk-opts">
-          <label><input type="radio" name="pay" value="yes"> Yes</label>
-          <label><input type="radio" name="pay" value="no" checked> No, not yet</label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend class="label">Will you use Tali AI a lot?</legend>
-        <div class="pk-opts">
-          <label><input type="radio" name="ai" value="yes"> Yes, every day</label>
-          <label><input type="radio" name="ai" value="no" checked> Now and then</label>
-        </div>
-      </fieldset>
-      <div class="pk-result" id="pkResult" aria-live="polite"></div>
-    </form>
-  </div>
-</section>
+
 
 <section class="section">
   <div class="container">
@@ -883,7 +904,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   function renderTotality() {
     var solo = U.tiersFor('solo'), gym = U.tiersFor('gym');
     // Free plan (4 Nov 2026): solo trainers start on Free, 3 clients, no Tali, forever.
-    var freeSolo = '<article class="card price-card">' +
+    var freeSolo = '<article class="card price-card" data-limit="3">' +
       '<h3>Free</h3>' +
       '<p class="small muted">For trying it out, or a trainer with a couple of clients.</p>' +
       '<p class="price">A$0<small> forever</small></p>' +
@@ -891,7 +912,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
       '<a class="btn btn--primary btn--block" href="/get-totality.html">Start free</a>' +
       '</article>';
     document.getElementById('soloPlans').innerHTML = freeSolo + solo.map(function (t) {
-      return '<article class="card price-card">' +
+      return '<article class="card price-card" data-limit="' + t.clientLimit + '">' +
         '<h3>' + esc(t.name) + '</h3>' +
         '<p class="small muted">' + esc(t.description) + '</p>' +
         priceBlock(t.monthly, t.yearly) +
@@ -1082,5 +1103,26 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 })();
 </script>
 <script src="/js/nav.js" defer></script>
+<script>
+// ADDED (8 Dec 2026): show Free plus the two Solo plans around the client count; open a folded section from a link.
+(function () {
+  var sel = document.getElementById('soloSize'), grid = document.getElementById('soloPlans');
+  if (!sel || !grid) return;
+  function apply() {
+    var v = sel.value, cards = [].slice.call(grid.querySelectorAll('.price-card[data-limit]'));
+    if (v === 'all') { cards.forEach(function (c) { c.classList.remove('is-hidden'); }); return; }
+    var n = +v, paid = cards.slice(1);
+    var i = paid.findIndex(function (c) { return +c.getAttribute('data-limit') >= n; });
+    if (i < 0) i = paid.length - 1;
+    var keep = [cards[0], paid[i], paid[i + 1]].filter(Boolean);
+    cards.forEach(function (c) { c.classList.toggle('is-hidden', keep.indexOf(c) === -1); });
+  }
+  sel.addEventListener('change', apply);
+  new MutationObserver(apply).observe(grid, { childList: true });
+  apply();
+  function openHash() { var el = location.hash && document.getElementById(location.hash.slice(1)); if (el && el.tagName === 'DETAILS') el.open = true; }
+  window.addEventListener('hashchange', openHash); openHash();
+})();
+</script>
 </body>
 </html>

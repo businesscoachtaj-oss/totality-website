@@ -124,6 +124,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 }
 </script>
 <link rel="stylesheet" href="/css/hybrid.css?v=5">
+<link rel="stylesheet" href="/css/apps2.css?v=1">
 <style>.hub-search{display:flex;gap:var(--s-3);flex-wrap:wrap;max-width:640px}.hub-search .input{flex:1 1 260px;min-width:0}.hub-pills{display:flex;flex-wrap:wrap;gap:var(--s-2)}.hub-pills a{text-decoration:none}.section .hub-pills a.pill--blue{color:#0F4F80!important}.section .hub-pills a.pill--orange{color:#A85A00!important}.section .hub-pills a.pill--ink{color:#fff!important}</style>
 </head>
 <body>
@@ -256,6 +257,33 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   </div>
 </section>
 
+<!-- ADDED (8 Dec 2026, Taj: "make the website exceptional"): the walkthrough video right under the hero, what
+     Nutrition does for you, and a describe-a-meal example with real AFCD numbers. Styles in css/apps2.css. -->
+<section class="section ax-watch ax-n" id="watch">
+  <div class="container">
+    <div class="ax-watch__grid">
+      <div>
+        <h2>Watch it work</h2>
+        <p class="section-sub">Under a minute in the real app, with example data: your day, logging, describing a meal, every nutrient, the grocery list and your progress.</p>
+        <div class="btn-row"><a class="btn btn--nutrition" href="/get-nutrition.html">Start free</a></div>
+      </div>
+      <video controls preload="none" playsinline poster="/videos/demos/walkthrough-nutrition.jpg" src="/videos/demos/walkthrough-nutrition.mp4" aria-label="Totality Nutrition walkthrough video"></video>
+    </div>
+  </div>
+</section>
+
+<section class="section ax-n">
+  <div class="container">
+    <div class="section-head"><h2>What it does for you</h2></div>
+    <div class="ax-out">
+      <div><h3>Know what you're eating</h3><p>Calories, protein, carbs and fat for every meal, against targets set for your goal.</p></div>
+      <div><h3>Australian foods first</h3><p>The Australian Food Composition Database comes up first. Scan a barcode or save the meals you eat a lot.</p></div>
+      <div><h3>More than macros</h3><p>Fibre, sugar, salt and every vitamin and mineral, against Australian recommended intakes.</p></div>
+      <div><h3>Shop in one go</h3><p>A grocery list from your meal plan, combined by aisle in amounts you can buy.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="section app-shots app-shots--blue">
   <div class="container">
     <div class="section-head">
@@ -271,6 +299,39 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
     <div class="reviews__row"><figure class="review"><div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>I’ve really enjoyed using the Totality Nutrition App and have learnt so much about getting the right balance of macros to improve energy, support overall health and weight management. It’s super quick and easy to use, with handy features like saving favourite meals and scanning barcodes to log food. I’d highly recommend Totality to anyone wanting to learn more about nutrition, make better food choices and improve their health and wellbeing.</blockquote><figcaption>Louise H., Google review</figcaption></figure><figure class="review"><div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>I love using Totality 360, and all in one location to manage all my requirements. Totality nutrition also takes my goals to a whole other level. Highly recommended</blockquote><figcaption>Rebecca W., Google review</figcaption></figure><figure class="review"><div class="review__stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Totality is a great app! Easy to use, lots of videos, easy to get in touch with trainer!</blockquote><figcaption>Sarah T., Google review</figcaption></figure></div>
   </div>
 </section>
+
+<section class="section section--tint ax-n" id="describe">
+  <div class="container ax-meal">
+    <div>
+      <h2>Just say what you ate</h2>
+      <p class="lead">With Nutrition + AI, type a meal the way you'd say it. Tali finds each food in the Australian food database with an amount, and you check it before it's logged.</p>
+      <label for="ax-meal-pick">Try an example</label>
+      <select id="ax-meal-pick"><option value="0">2 eggs on sourdough with butter and a flat white</option><option value="1">Grilled chicken with a cup of rice and broccoli</option><option value="2">Porridge with blueberries and a banana</option></select>
+      <p class="ax-small mt-4">Examples with amounts we picked. Numbers per food from the Australian Food Composition Database. In the app you can change any amount or food before saving.</p>
+    </div>
+    <div class="ax-chat" aria-live="polite">
+      <p class="ax-you" id="ax-meal-say"></p>
+      <ul class="ax-rows" id="ax-meal-rows"></ul>
+      <div class="ax-total" id="ax-meal-total"></div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var M = [{"say": "2 eggs on sourdough with butter and a flat white", "rows": [["2 eggs", "Egg, chicken, whole, poached", 104, 138], ["2 slices sourdough", "Bread, from white flour, sour dough, toasted", 70, 191], ["Butter", "Butter, plain, salted", 10, 73], ["Flat white", "Coffee, flat white/latte/cappuccino, from ground coffee beans, with regular fat cow's milk", 250, 117]], "t": [519, 28, 45, 25]}, {"say": "Grilled chicken with a cup of rice and broccoli", "rows": [["Grilled chicken breast", "Chicken, breast, lean flesh, grilled, no added fat", 150, 214], ["1 cup rice", "Rice, white, boiled or rice cooker, no added salt", 190, 299], ["Broccoli", "Broccoli, fresh, boiled, drained", 80, 19]], "t": [532, 53, 67, 4]}, {"say": "Porridge with blueberries and a banana", "rows": [["Porridge made with milk", "Porridge, rolled oats, prepared with regular fat cow's milk", 260, 328], ["Blueberries", "Blueberry, raw", 75, 36], ["Banana", "Banana, cavendish, peeled, raw", 120, 114]], "t": [478, 16, 69, 13]}];
+  var sel = document.getElementById('ax-meal-pick');
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function draw() {
+    var m = M[+sel.value];
+    document.getElementById('ax-meal-say').textContent = m.say;
+    document.getElementById('ax-meal-rows').innerHTML = m.rows.map(function (r) {
+      return '<li><b>' + esc(r[0]) + '</b><span class="g">' + r[2] + ' g</span><span class="k">' + r[3] + ' kcal</span><small>' + esc(r[1]) + '</small></li>';
+    }).join('');
+    document.getElementById('ax-meal-total').innerHTML = '<b>Total ' + m.t[0] + ' kcal</b><span>Protein ' + m.t[1] + ' g, carbs ' + m.t[2] + ' g, fat ' + m.t[3] + ' g</span>';
+  }
+  sel.addEventListener('change', draw); draw();
+})();
+</script>
 
 
 
