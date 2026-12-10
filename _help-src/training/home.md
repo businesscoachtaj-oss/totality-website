@@ -13,7 +13,7 @@ Home is where you start each day. It shows what to do today and how the week is 
 - **The trial banner** shows how many days of your free trial are left. Tap **Plans** to see the plans.
 - **Tali's note.** One line from Tali about today: a weight that goes up, a rest day, or what is left this week. It costs no credits.
 - **Today's workout.** The programme, the week you are on and today's workout. Tap **Start workout**. On a rest day it shows the next workout, and you can do it today instead.
-- **This week.** A dot for each day: filled red when done, a red ring when a workout is still to come. Below it: workouts done this week, your week streak and how much you lifted compared with last week.
+- **This week.** A dot for each day: filled red when done, a red ring when a workout is still to come. Below it: workouts done this week, your week streak and how much you lifted compared with last week. Tap **Calendar** to see the whole programme by month. See [Your calendar](calendar.html).
 - **Today's food.** Shown when you use Totality Nutrition on the same account: protein and calories against your targets. See [With Totality Nutrition](nutrition.html).
 - **Quick access.** **Workout history**, **Weekly review**, **Rep max calculator** and **Sleep sounds**. The calculator is explained on [Progress](progress.html#rep-max-calculator).
 
