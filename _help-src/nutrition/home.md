@@ -18,9 +18,13 @@ At the end you see "You're all set!" with three first jobs, then the option to *
 
 **Top bar.** A greeting with your first name and today's date. The gear icon opens **Settings**, and **Log Food** opens your food log.
 
-**Calories card.** "CALORIES TODAY" (or KJ TODAY) shows what you've eaten, what's left (or how much you're over, in red), and your target. Below are protein, carbs and fat against their targets. A **Training day** badge shows on calorie cycling training days, and an **Adjusted** badge when Adaptive Nutrition has lowered today's target.
+**Calories card.** "CALORIES TODAY" (or KJ TODAY) shows what you've eaten, what's left (or how much you're over, in red), and your target. Below are protein, carbs and fat against their targets. A **Training day** badge shows on calorie cycling training days.
 
 **Tali row.** Inside the calories card. Tap **Tell Tali what you ate** to describe a meal in plain words. On [[Trial]] and Nutrition + AI [[Paid]] it also shows Tali's protein tip, for example "49g protein to go. About 17g at each of your next 3 meals gets you there." On Free it reads "Describe it in plain words and Tali logs it." It picks breakfast, lunch, dinner or snack from the time of day.
+
+**Weekly check.** Once you have a plan, this card shows your weekly average weight against your goal. When it has been off for two weeks or more it suggests a small change, with **Wait a week** beside it. See [Weekly check](targets.html#weekly-check).
+
+**Your phase.** The week you are in (for example "Week 7 of 10"), your goal, what comes next, your protein at each meal and a tip for the week. In the last week it offers **Start maintenance** or **2 more weeks**. See [Your plan](targets.html#your-plan-goal-pace-and-phase).
 
 **Connect a wearable.** Shows today's steps, heart rate and sleep once a wearable is connected. Until then it prompts you to connect one. See [Apple Health and Health Connect](wearables.html).
 

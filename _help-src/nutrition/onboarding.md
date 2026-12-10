@@ -16,7 +16,11 @@ You can change all of these later in **Settings**, **Units and region**. See [Un
 
 ## Step 2: your goal
 
-"What's your primary goal?" Pick one: **Lose Weight**, **Build Muscle**, **Improve Fitness** or **General Health**, then tap **Next**.
+"What's your primary goal?" Pick one: **Lose Weight**, **Build Muscle**, **Improve Fitness** or **General Health**.
+
+For Lose Weight or Build Muscle, two more choices show underneath. **How fast?** is **Gentle**, **Steady** or **Faster**, as a share of your weight a week. **For how long?** is the length of the phase in weeks. Then tap **Next**. You can change both later in **Settings**, **Your plan: goal, pace and phase**.
+
+!phone[How fast and for how long](img/onboarding-pace.png)
 
 ## Step 3: how active you are
 

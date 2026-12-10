@@ -15,6 +15,10 @@ You'll see them marked **Set by your trainer**, with a lock. You can't change th
 
 To change them, message your trainer. It says so on the screen: **Message your trainer if you would like them changed.**
 
+If your trainer put you on a fat loss or muscle gain phase, a box under your targets shows the phase, the week you are in (for example "Week 6 of 10"), your goal for each week, your protein at each meal and your latest weekly check. The weekly check compares your weekly average weight with your goal. When it suggests a change, it goes to your trainer to approve.
+
+!phone[Your phase and weekly check](img/nutrition-targets-plan.png)
+
 ## Set your own targets
 
 You can set your own when you don't have any targets yet. Open the screen from:
@@ -42,13 +46,13 @@ If your macros don't add up to roughly your calories, a note tells you. Calories
 5. Tap how many **GYM SESSIONS PER WEEK** you do, and your **DAILY STEPS**.
 6. Pick your **GOAL**: **Fat loss**, **Maintain** or **Muscle gain**.
 7. Pick a **DIET** style: **Balanced**, **High carb**, **High fat** or **High protein**.
-8. If your goal isn't Maintain, pick a **PACE**: **Slow**, **Standard** or **Fast**.
+8. If your goal isn't Maintain, pick a **PACE (% OF BODY WEIGHT A WEEK)**: **Gentle**, **Steady** or **Faster**, then a **PHASE LENGTH** in weeks.
 9. Tap **Calculate**. Your daily targets fill in below. Change any number if you like.
 10. Tap **Save targets**.
 
 !phone[The calculator](img/nutrition-targets-calculator.png)
 
-The calculator uses the Mifflin-St Jeor formula, a standard way to estimate how much energy your body uses.
+The calculator uses the Mifflin-St Jeor formula, a standard way to estimate how much energy your body uses. Fat is never set under 0.7 g per kilo of body weight. If you are under 18, the goal is set to Maintain.
 
 :::warn
 If you're pregnant or breastfeeding, the calculator won't offer fat loss, and your calorie number is a minimum to eat, not a limit. Talk to your doctor or midwife and your trainer about your nutrition.

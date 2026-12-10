@@ -34,17 +34,34 @@ Tap **Calculator** next to Update Targets to work the numbers out with the Miffl
 1. Pick **Biological sex**. For female clients you can also answer **Pregnant or breastfeeding?**.
 2. Enter **Weight**, **Height** and **Age**. These start from the client's onboarding answers where Totality has them.
 3. Pick **Gym sessions / week** (0 to 7) and **Daily steps** (Under 5k, 5-10k, 10 to 20k, 20k+).
-4. Pick a **Goal** (Fat Loss, Maintain, Muscle Gain), a **Diet** (Balanced, High Carb, High Fat, High Protein) and a **Pace** (Slow, Standard or Fast).
-5. Tap **Calculate**. You see protein first, then BMR, TDEE, the target and the recommended macros.
+4. Pick a **Goal** (Fat Loss, Maintain, Muscle Gain) and a **Diet** (Balanced, High Carb, High Fat, High Protein). For Fat Loss or Muscle Gain, pick a **PACE (% OF BODY WEIGHT A WEEK)**: **Gentle**, **Steady** or **Faster**, each shown with the kilos a week for this client. Then pick a **PHASE LENGTH**: 6, 8, 10 or 12 weeks for Fat Loss, and 8, 12 or 16 weeks for Muscle Gain.
+5. Tap **Calculate**. You see protein first, then BMR, TDEE, the target and the recommended macros, with the weekly rate and protein at each meal. Fat is never set under 0.7 g per kilo of body weight.
 6. Tap **Use These Targets** to fill in the targets form, then **Save Targets**.
 
-!phone[Calorie Calculator](img/client-nutrition-calc.png)
+!phones[Calorie Calculator](img/client-nutrition-calc.png)[Pace and phase length](img/client-nutrition-calc-pace.png)
+
+Saving targets worked out with a Fat Loss or Muscle Gain goal starts a **phase** for the client with an end date. The Food tab on their profile then shows the phase and the week they are in. Saving Maintain ends a phase that was running. If the client is under 18, Fat Loss and Muscle Gain are locked and the targets are set to maintenance.
 
 :::note Pregnancy and breastfeeding
 When a client is pregnant or breastfeeding, the calculator won't suggest a deficit (and no surplus while pregnant), leads with protein, and shows the calories as a **minimum**. The client's food log then treats that number as a minimum too, so it never shows them as "over". These are estimates. Use your professional judgement and work with their health professional.
 :::
 
 The **Calorie Calc** tile on Home opens the same calculator for quick sums, without saving to a client.
+
+## Weekly checks
+
+Once a client is on a phase, Totality compares their **weekly average weight** with the phase goal each week. A week needs at least 2 weigh-ins to count, and the check waits for two full weeks on the current targets.
+
+When a client has been off their goal, a card appears under **NUTRITION · WEEKLY CHECKS** at the top of **Auto-Regulation**, marked **Lower calories** or **Raise calories**. It shows their last weeks against the goal and the suggested change, 100 to 300 calories a day, taken from (or added to) carbs and fat. Protein stays the same and calories never go under 1,200.
+
+- **Approve** (with the new number, for example **Approve 1,600**) saves the new targets for the client and lets them know.
+- **Not yet** leaves their targets as they are.
+
+In the last week of a phase you get a card to choose what comes next: **Start maintenance** or **2 more weeks**.
+
+!phone[Weekly checks at the top of Auto-Regulation](img/nutrition-weekly-checks.png)
+
+Nothing changes for the client until you approve. The badge on the Auto-Regulation tile counts these with your training flags.
 
 ## Units
 

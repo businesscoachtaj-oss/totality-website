@@ -1,6 +1,6 @@
 ---
 title: Your targets
-summary: How your calorie and macro targets are worked out, how to change them, and how pregnancy, breastfeeding, calorie cycling and Adaptive Nutrition affect them.
+summary: How your calorie and macro targets are worked out, how to change them, and how your plan, the Weekly check, pregnancy, breastfeeding and calorie cycling affect them.
 ---
 Your targets are the daily calories (or kJ) and grams of protein, carbs and fat that Home and your food log measure you against. They're set in onboarding and you can change them any time. Targets work the same on [[Free]], [[Trial]] and [[Paid]].
 
@@ -11,11 +11,11 @@ The app uses the **Mifflin-St Jeor** formula.
 !steps
 1. **BMR** (what your body burns at rest) comes from your weight, height, age and sex.
 2. **TDEE** (what you burn in a day) is your BMR multiplied up for activity. In onboarding this uses your training days plus a moderate amount of daily walking. In the Calculator you also choose your **Daily steps**.
-3. Your **goal** adjusts it. Lose Weight takes off 500 calories a day, Build Muscle adds 300, and Improve Fitness and General Health stay at maintenance. Targets never go below 1,200 calories.
+3. Your **goal** adjusts it. Lose Weight and Build Muscle use a **pace**, set as a share of your body weight a week: **Gentle**, **Steady** or **Faster** (0.5%, 0.75% or 1% a week to lose, and 0.25%, 0.35% or 0.5% a week to gain). The app turns that weekly rate into calories a day, so the number suits your size. Improve Fitness and General Health stay at maintenance. Targets never go below 1,200 calories.
 4. **Protein** is set per kilo of body weight: 2.2 g/kg to lose weight, 2.0 g/kg to build muscle and 1.8 g/kg otherwise.
-5. **Fat** is 25% of your calories, and **carbs** fill the rest.
+5. **Fat** is 25% of your calories and never less than 0.7 g per kilo of body weight. **Carbs** fill the rest.
 
-The app suggests you adjust based on how your body responds over 2 to 3 weeks.
+Your results also show **protein at each meal**: about 0.4 g per kilo, across 4 or more meals. After that, the [Weekly check](#weekly-check) keeps your targets on track from your weigh-ins.
 
 ## Pregnancy and breastfeeding
 
@@ -30,7 +30,7 @@ If you choose a pregnancy or breastfeeding option, the targets change to suit:
 
 There is **no calorie deficit** while pregnant or breastfeeding, so Lose Weight is treated as maintenance. While pregnant there is no muscle gain surplus either. Breastfeeding can use Maintain or Muscle Gain in the Calculator, never Fat Loss.
 
-Your results lead with **protein** ("YOUR MAIN FOCUS: PROTEIN"), and the calorie number is shown as a **minimum**, not a limit. Home and the food log then say "to go" and "Minimum reached" instead of "remaining" and "over". Calorie Cycling and Adaptive Nutrition are switched off for these targets, because both create days below target.
+Your results lead with **protein** ("YOUR MAIN FOCUS: PROTEIN"), and the calorie number is shown as a **minimum**, not a limit. Home and the food log then say "to go" and "Minimum reached" instead of "remaining" and "over". Calorie Cycling is switched off for these targets, because it creates days below target. There is no fat loss or muscle gain phase and no Weekly check either.
 
 !phone[Step 5 with Pregnant: 2nd trimester chosen](img/targets-pregnant.png)
 
@@ -46,18 +46,20 @@ The **Calculator** tab (the calculator icon on the bottom bar), also reached fro
 1. Check **Biological sex**, and the pregnancy question if it shows.
 2. Check **Weight**, **Height** and **Age**.
 3. Pick **Gym sessions / week** (0 to 7) and **Daily steps** (Under 5k, 5-10k, 10-20k or 20k+).
-4. Pick a **Goal**: **Fat Loss**, **Maintain** or **Muscle Gain**. For Fat Loss or Muscle Gain, also pick a **Pace**. Fat Loss takes off 250, 500 or 750 calories; Muscle Gain adds 150, 300 or 500.
+4. Pick a **Goal**: **Fat Loss**, **Maintain** or **Muscle Gain**. For Fat Loss or Muscle Gain, also pick a **PACE (% OF BODY WEIGHT A WEEK)**: **Gentle**, **Steady** or **Faster**, each shown with the kilos a week for your weight. Then pick a **PHASE LENGTH**: 6, 8, 10 or 12 weeks for Fat Loss, and 8, 12 or 16 weeks for Muscle Gain.
 5. Pick a **Diet**: **Balanced**, **High Carb** (20% fat), **High Fat** (35% fat) or **High Protein** (an extra 0.3 g/kg protein).
-6. Tap **Calculate**. You see your BMR, TDEE, target and recommended macros.
+6. Tap **Calculate**. You see your BMR, TDEE, target and recommended macros, with your weekly rate and protein at each meal.
 7. Tap **Save My Targets**.
 
 !phones[The Calculator](img/targets-calculator.png)[Results, ready to save](img/targets-calculator-results.png)
 
-Saving makes these your current targets straight away. Your food log measures every day you look at against your current targets.
+!phone[Pace and phase length](img/targets-calculator-pace.png)
+
+Saving makes these your current targets straight away. Saving a Fat Loss or Muscle Gain goal also starts your phase, and saving Maintain ends a phase that was running. If you are under 18, the goal is set to Maintain. Your food log measures every day you look at against your current targets.
 
 ## Type your own targets
 
-**Settings**, **Custom Targets** lets you type **Daily calories** (or daily energy in kJ), **Protein (g)**, **Carbs (g)** and **Fat (g)** yourself, then **Save Targets**. This replaces whatever target is currently active. Protein, carbs and fat need at least 1 g each.
+**Settings**, **Custom Targets** lets you type **Daily calories** (or daily energy in kJ), **Protein (g)**, **Carbs (g)** and **Fat (g)** yourself, then **Save Targets**. This replaces whatever target is currently active. Protein, carbs and fat need at least 1 g each. If you type fat under 0.7 g per kilo of your body weight, a line tells you it is under the healthy minimum for you. You can still save.
 
 Under **WHEN I CHANGE A MACRO**, pick how the numbers move together:
 
@@ -91,13 +93,46 @@ Calorie cycling gives you more on training days and less on rest days, with the 
 
 Your food log then shows a **Training day** or **Rest day** badge under the date.
 
-## Adaptive Nutrition
+## Your plan: goal, pace and phase
 
-With **Enable Adaptive Nutrition** on (then **Save Adaptive Nutrition**), the app checks every night whether you went over your calorie target the day before. If you did, today's target drops to make up for it, by up to 500 calories a day, with any leftover carried to the next day. It never drops below a 1,200 calorie floor. Protein stays fixed and carbs and fat shrink. Home shows an **Adjusted** badge on those days.
+**Settings**, **Your plan: goal, pace and phase** shows the plan your targets come from. A fat loss or muscle gain goal runs as a **phase** with an end date, followed by time at maintenance.
 
-Calorie cycling and Adaptive Nutrition can't both be on. Turning one on turns the other off.
+!steps
+1. Under **Your goal**, pick **Lose fat**, **Maintain** or **Build muscle**.
+2. Under **How fast**, pick **Gentle**, **Steady** or **Faster**. Each one shows the kilos a week and the calories a day for your weight.
+3. Under **How long**, pick the weeks: 6, 8, 10 or 12 for fat loss, and 8, 12 or 16 for muscle gain.
+4. Check **Your targets for this phase**, with your protein at each meal underneath.
+5. Tap **Start this plan**. Your new targets are on Home straight away.
+
+!phones[Your plan: goal and pace](img/your-plan.png)[How long, and your targets for the phase](img/your-plan-lower.png)
+
+After a fat loss phase the app suggests about the same number of weeks at maintenance to hold your new weight before another phase. If you only change the length, tap **Change to 8 weeks** (or the length you picked) and your targets stay as they are.
+
+Home shows a phase card with the week you are in, your goal, what comes next and a tip for the week. In the last week it offers **Start maintenance** or **2 more weeks**.
+
+If a trainer sets your targets, Your plan shows the phase they put you on and you message them for changes. If you are under 18, your targets are set to maintenance to fuel growth, school and sport, and there are no fat loss or muscle gain phases.
+
+## Weekly check
+
+The Weekly check compares your **weekly average weight** with the goal of your phase. It replaces Adaptive Nutrition, which lowered your target the day after a big day.
+
+- Weigh in 2 or 3 times a week. A week needs at least 2 weigh-ins to count.
+- The first check is ready after two full weeks on your plan. Weeks before your phase started, or before your targets last changed, are left out.
+- When your average is close to your goal, it says **Right on track. No change this week.**
+- When it has been off your goal, it suggests a change of 100 to 300 calories a day. Tap **Take 250 off** (or **Add**, with the number suggested) to accept it, or **Wait a week**.
+- The change comes from carbs and fat. Protein stays the same, and calories never go under 1,200.
+- Nothing changes until you say yes. One weigh-in or one big day never changes your targets.
+
+!phones[The Weekly check on Home](img/weekly-check-home.png)[Your weeks and how the check works](img/weekly-check.png)
+
+Open it from the **Weekly check** card on Home, or from **Settings**, **WEEKLY CHECK**, **See your weekly check**. The **Weekly check** switch in Settings turns the suggestions off and on.
+
+If a trainer sets your targets, the suggestion goes to your trainer to approve. There is no Weekly check while your targets are set for pregnancy or breastfeeding, or if you are under 18.
 
 ## Questions
+
+?? Where did Adaptive Nutrition go?
+The Weekly check replaced it. Your targets now change from your weekly average weight, and only when you say yes. See [Weekly check](#weekly-check).
 
 ?? My trainer sets my targets in Totality. Which ones does Nutrition use?
 The most recent targets, whoever set them. If you save new ones in the Calculator or Custom Targets, those become your current targets. See [Using Nutrition with a Totality trainer](trainer.html).

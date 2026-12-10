@@ -16,8 +16,8 @@ The top card shows your photo (or initials), name and email. Tap the photo to ch
 |---|---|---|
 | UNITS AND REGION | Units, country, language, week start, clock | [Units and region](units-region.html) |
 | CALORIE CYCLING | More on training days, less on rest days | [Your targets](targets.html) |
-| ADAPTIVE NUTRITION | Lowers today's target after an over day | [Your targets](targets.html) |
-| TARGETS | **Recalculate Targets** opens the Calculator; **Custom Targets** lets you type your own | [Your targets](targets.html) |
+| WEEKLY CHECK | Compares your weekly average weight with your plan and suggests a small change when it has been off. One switch, and **See your weekly check** | [Your targets](targets.html#weekly-check) |
+| TARGETS | **Your plan: goal, pace and phase** shows and changes your plan; **Recalculate Targets** opens the Calculator; **Custom Targets** lets you type your own | [Your targets](targets.html) |
 | SUBSCRIPTION | Status (Active, Trial, Free or Payment due), plan, trial days left, **Manage Subscription** or **Choose Nutrition or Nutrition + AI** | [Subscribe, change, cancel](billing.html) |
 | Notifications | Streak reminder and emails | Below |
 | TALI AI | Credits and meals described today | [Tali AI](tali-ai.html) |
@@ -28,7 +28,7 @@ The top card shows your photo (or initials), name and email. Tap the photo to ch
 | FOOD DATA SOURCES | Credits and licences for AFCD and Open Food Facts | |
 | ACCOUNT ACTIONS | **Sign Out** and **Delete Account** | Below |
 
-!phones[Subscription and notifications](img/settings-adaptive.png)[Notifications and Tali AI](img/settings-notifications.png)
+!phones[Weekly check and Targets](img/weekly-check-settings.png)[Notifications and Tali AI](img/settings-notifications.png)
 
 ## Notifications
 
