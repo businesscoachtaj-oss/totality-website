@@ -18,12 +18,14 @@ Open **More**, then **Settings**, then **Branding** under Tools. You can also re
 !steps
 1. **LOGO**: tap **Choose logo** and pick a square PNG or JPG under 2 MB. A transparent background looks best. Tap **Remove** to take it off again.
 2. **BUSINESS NAME**: the name members see. Leave it blank to use your gym's name from Settings.
-3. **BRAND COLOUR**: tap one of the colour dots, type a hex code like #0F766E, or tap **Use Totality orange**. Totality checks the colour is dark enough for white text to be readable. If it says "Too light to read white text on", pick a darker shade.
+3. **BRAND COLOUR**: tap one of the **Popular** colours, or tap **More colours** for 50 more in 10 colour families, from deep to bright. A tick shows the one picked. Know your exact colour? Type its hex code, like #0F766E, under **Know your exact colour?**, or tap **Use Totality orange**. Every colour in the picker is dark enough for white text. A typed colour that is too light says "Too light to read white text on", so pick a darker shade.
 4. **INVITE LINK**: choose the end of your join link, for example totalityapp.com.au/join/iron-works. Use 3 to 40 letters, numbers or dashes, not starting or ending with a dash.
 5. Check **PREVIEW: WHAT YOUR CLIENTS SEE**.
 6. Tap **Save branding**.
 
 Without the add-on, the button says **Needs the branding add-on** and you cannot save yet.
+
+!phone[More colours](img/branding-colours.png)
 
 ## Buy the add-on (Studio)
 
