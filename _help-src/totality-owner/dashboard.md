@@ -36,6 +36,7 @@ This is a list of things to act on, most urgent first. Red rows are urgent. Tap 
 | 1 compliance document expired | A staff certificate has expired or expires within 30 days | Compliance |
 | 2 incident reports not closed | Reports that are Open or In Review | Incident reports |
 | 2 check-ins waiting for your reply | Weekly check-ins from clients you coach yourself | Check-ins |
+| 2 nutrition changes to approve | Weekly nutrition checks for clients whose targets you set. Approve the suggested calories or tap Not yet | Nutrition checks |
 | Leads: 2 new, 2 follow ups due | New leads and follow-ups due today or overdue | Leads |
 | 2 unread messages | Messages to you from members | Messages |
 | Strength Circuit at 09:30 is at capacity | Today's class is full or over capacity | Classes |

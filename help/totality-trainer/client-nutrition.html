@@ -30,8 +30,8 @@
     <p class="crumb">Totality for trainers</p>
     <h1>Client nutrition and targets</h1>
     <p class="lead">Read a client&#x27;s food log, set their calorie and macro targets, and use the calorie calculator.</p>
-    <p class="meta">3 min read<span aria-hidden="true"> · </span>Updated 27 November 2026</p>
-    <nav class="onpage" aria-label="On this page"><p>On this page</p><ol><li><a href="#read-a-client-s-food-log">Read a client&#x27;s food log</a></li><li><a href="#set-their-targets">Set their targets</a></li><li><a href="#use-the-calculator">Use the calculator</a></li><li><a href="#units">Units</a></li></ol></nav>
+    <p class="meta">4 min read<span aria-hidden="true"> · </span>Updated 11 December 2026</p>
+    <nav class="onpage" aria-label="On this page"><p>On this page</p><ol><li><a href="#read-a-client-s-food-log">Read a client&#x27;s food log</a></li><li><a href="#set-their-targets">Set their targets</a></li><li><a href="#use-the-calculator">Use the calculator</a></li><li><a href="#weekly-checks">Weekly checks</a></li><li><a href="#units">Units</a></li></ol></nav>
     <p>Clients log their food in Totality (or in Totality Nutrition with the same login). You see it on their profile and set the targets they aim for.</p>
 <h2 id="read-a-client-s-food-log">Read a client's food log<a class="anchor" href="#read-a-client-s-food-log" aria-label="Link to this section">#</a></h2>
 <p>Open the client's profile. <strong>Recent nutrition</strong> shows the last 7 days:</p>
@@ -60,16 +60,28 @@
 <li>Pick <strong>Biological sex</strong>. For female clients you can also answer <strong>Pregnant or breastfeeding?</strong>.</li>
 <li>Enter <strong>Weight</strong>, <strong>Height</strong> and <strong>Age</strong>. These start from the client's onboarding answers where Totality has them.</li>
 <li>Pick <strong>Gym sessions / week</strong> (0 to 7) and <strong>Daily steps</strong> (Under 5k, 5-10k, 10 to 20k, 20k+).</li>
-<li>Pick a <strong>Goal</strong> (Fat Loss, Maintain, Muscle Gain), a <strong>Diet</strong> (Balanced, High Carb, High Fat, High Protein) and a <strong>Pace</strong> (Slow, Standard or Fast).</li>
-<li>Tap <strong>Calculate</strong>. You see protein first, then BMR, TDEE, the target and the recommended macros.</li>
+<li>Pick a <strong>Goal</strong> (Fat Loss, Maintain, Muscle Gain) and a <strong>Diet</strong> (Balanced, High Carb, High Fat, High Protein). For Fat Loss or Muscle Gain, pick a <strong>PACE (% OF BODY WEIGHT A WEEK)</strong>: <strong>Gentle</strong>, <strong>Steady</strong> or <strong>Faster</strong>, each shown with the kilos a week for this client. Then pick a <strong>PHASE LENGTH</strong>: 6, 8, 10 or 12 weeks for Fat Loss, and 8, 12 or 16 weeks for Muscle Gain.</li>
+<li>Tap <strong>Calculate</strong>. You see protein first, then BMR, TDEE, the target and the recommended macros, with the weekly rate and protein at each meal. Fat is never set under 0.7 g per kilo of body weight.</li>
 <li>Tap <strong>Use These Targets</strong> to fill in the targets form, then <strong>Save Targets</strong>.</li>
 </ol>
 </div>
-<div class="shots"><figure class="shot shot--phone"><img src="img/client-nutrition-calc.png" alt="Calorie Calculator" loading="lazy"><figcaption>Calorie Calculator</figcaption></figure></div>
+<div class="shots"><figure class="shot shot--phone"><img src="img/client-nutrition-calc.png" alt="Calorie Calculator" loading="lazy"><figcaption>Calorie Calculator</figcaption></figure><figure class="shot shot--phone"><img src="img/client-nutrition-calc-pace.png" alt="Pace and phase length" loading="lazy"><figcaption>Pace and phase length</figcaption></figure></div>
 
+<p>Saving targets worked out with a Fat Loss or Muscle Gain goal starts a <strong>phase</strong> for the client with an end date. The Food tab on their profile then shows the phase and the week they are in. Saving Maintain ends a phase that was running. If the client is under 18, Fat Loss and Muscle Gain are locked and the targets are set to maintenance.</p>
 <aside class="callout callout--note"><p class="callout__title">Pregnancy and breastfeeding</p><p>When a client is pregnant or breastfeeding, the calculator won't suggest a deficit (and no surplus while pregnant), leads with protein, and shows the calories as a <strong>minimum</strong>. The client's food log then treats that number as a minimum too, so it never shows them as "over". These are estimates. Use your professional judgement and work with their health professional.</p></aside>
 
 <p>The <strong>Calorie Calc</strong> tile on Home opens the same calculator for quick sums, without saving to a client.</p>
+<h2 id="weekly-checks">Weekly checks<a class="anchor" href="#weekly-checks" aria-label="Link to this section">#</a></h2>
+<p>Once a client is on a phase, Totality compares their <strong>weekly average weight</strong> with the phase goal each week. A week needs at least 2 weigh-ins to count, and the check waits for two full weeks on the current targets.</p>
+<p>When a client has been off their goal, a card appears under <strong>NUTRITION · WEEKLY CHECKS</strong> at the top of <strong>Auto-Regulation</strong>, marked <strong>Lower calories</strong> or <strong>Raise calories</strong>. It shows their last weeks against the goal and the suggested change, 100 to 300 calories a day, taken from (or added to) carbs and fat. Protein stays the same and calories never go under 1,200.</p>
+<ul>
+<li><strong>Approve</strong> (with the new number, for example <strong>Approve 1,600</strong>) saves the new targets for the client and lets them know.</li>
+<li><strong>Not yet</strong> leaves their targets as they are.</li>
+</ul>
+<p>In the last week of a phase you get a card to choose what comes next: <strong>Start maintenance</strong> or <strong>2 more weeks</strong>.</p>
+<div class="shots"><figure class="shot shot--phone"><img src="img/nutrition-weekly-checks.png" alt="Weekly checks at the top of Auto-Regulation" loading="lazy"><figcaption>Weekly checks at the top of Auto-Regulation</figcaption></figure></div>
+
+<p>Nothing changes for the client until you approve. The badge on the Auto-Regulation tile counts these with your training flags.</p>
 <h2 id="units">Units<a class="anchor" href="#units" aria-label="Link to this section">#</a></h2>
 <p>Targets show in your energy unit (kcal or kJ) from <strong>Settings &gt; Units and region</strong>. Saved targets are stored the same way whichever unit you use, so a client who uses kJ sees the right number in kJ.</p>
 <h2 id="questions">Questions<a class="anchor" href="#questions" aria-label="Link to this section">#</a></h2>
@@ -82,7 +94,7 @@
     <footer class="foot">
       <p>Still stuck? Email <span class="mail">admintotality@gmail.com</span> and a real person will help.</p>
       <p class="foot__links"><a href="/help/">All guides</a><a href="/help.html">Quick answers</a><a href="/faq.html">FAQ</a><a href="/pricing.html">Pricing</a><a href="/support.html">Support</a><a href="/">totality360.com.au</a></p>
-      <p class="foot__small">Totality 360 Pty Ltd, ABN 58 698 902 975. Screens show demo data. Last updated 27 November 2026.</p>
+      <p class="foot__small">Totality 360 Pty Ltd, ABN 58 698 902 975. Screens show demo data. Last updated 11 December 2026.</p>
     </footer>
   </main>
 </div>

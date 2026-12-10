@@ -5,7 +5,7 @@ summary: How Totality flags exercises that are too hard or too easy, and what ha
 
 Auto-regulation watches how hard your clients rate their sets (RPE) and flags exercises where the load probably needs changing. You decide: nothing changes for the client until you approve a flag.
 
-Open **Auto-Regulation** from the Home shortcuts. The red badge on the tile is how many flags are waiting.
+Open **Auto-Regulation** from the Home shortcuts. The red badge on the tile is how many flags are waiting. Weekly nutrition checks for clients on a fat loss or muscle gain phase show at the top of the same screen. See [Weekly checks](client-nutrition.html#weekly-checks).
 
 !phones[Pending flags](img/auto-regulation.png)[Approve flag?](img/auto-regulation-approve.png)
 
