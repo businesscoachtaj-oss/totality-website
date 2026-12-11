@@ -19,9 +19,11 @@ You can set everything up and see the preview before you pay. Saving needs the a
 1. Tap **Add branding, A$4.99/mo** and pay in Stripe. Then come back to this screen.
 2. **Logo**: tap **Choose logo**. Use a square PNG or JPG under 2 MB. A transparent background looks best. **Replace** or **Remove** it any time.
 3. **Business name**: what clients see. Leave it blank to use your account name.
-4. **Brand colour**: tap a swatch or type a hex code like #0F766E. **Use Totality orange** resets it. Totality checks the colour is dark enough to read white text on, and tells you if it's too light.
+4. **Brand colour**: tap one of the **Popular** colours, or tap **More colours** for 50 more in 10 colour families, from deep to bright. A tick shows the one picked. Know your exact colour? Type its hex code, like #0F766E, under **Know your exact colour?**. **Use Totality orange** resets it. Every colour in the picker is dark enough for white text, and a typed colour that is too light is flagged.
 5. **Invite link**: pick your link, for example totalityapp.com.au/join/sam-reid (3 to 40 letters, numbers or dashes). Share it so new clients see your branding when they sign in.
 6. Check **Preview: what your clients see**, then tap **Save branding**.
+
+!phone[More colours](img/branding-colours.png)
 
 "Branding saved. Your clients will see it next time they open the app."
 
