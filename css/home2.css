@@ -91,6 +91,7 @@
 .h2x .partners .lab { font-weight: 800; font-size: 15px; color: var(--mut); margin-right: 8px; }
 .h2x .partners a { display: flex; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; }
 .h2x .partners img { height: 44px; width: auto; }
+.h2x .partners img.ausactive-badge { height: 72px; } /* ADDED (14 Dec 2026): the AUSactive Industry Supplier shield */
 .h2x .partners span { font-size: 15px; line-height: 1.4; max-width: 22em; }
 .h2x .partners .ausactive { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.01em; color: #1D2B53; }
 
