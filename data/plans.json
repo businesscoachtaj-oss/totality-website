@@ -1122,7 +1122,7 @@
   },
   "mindbody": {
     "_comment": "ADDED (7 Dec 2026, Taj): plans for a gym that keeps Mindbody. Mirror of Livewell-1 lib/tiers.ts (mindbody, mindbody_club) and lib/mindbodyPlan.ts. Set live to true once Mindbody approves the connection for live sites; until then the cards say so and the button is Talk to us.",
-    "live": false,
+    "live": true,
     "pendingNote": "Mindbody is reviewing our connection for live gyms, which takes up to 30 days. Talk to us now and we'll set you up the day it's switched on.",
     "plans": [
       {
