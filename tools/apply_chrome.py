@@ -63,7 +63,11 @@ def brand_of(rel, html):
 
 def header_for(rel, html):
     b = brand_of(rel, html)
-    if b == "training":
+    if b == "company":  # ADDED (30 Dec 2026): company pages send Start free to the fitness, Learnéd and Traveller choices
+        h = HEADER.replace("{{CTA_CLASS}}", "btn--primary").replace("{{CTA_HREF}}", "/#fitness")
+    elif b == "learned":
+        h = HEADER.replace("{{CTA_CLASS}}", "btn--primary").replace("{{CTA_HREF}}", "https://talihq.com.au")
+    elif b == "training":
         h = HEADER.replace("{{CTA_CLASS}}", "btn--training").replace("{{CTA_HREF}}", "/get-training.html")
     elif b == "nutrition":
         h = HEADER.replace("{{CTA_CLASS}}", "btn--nutrition").replace("{{CTA_HREF}}", "/get-nutrition.html")
