@@ -26,7 +26,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/favicon-180.png">
 <link rel="canonical" href="https://totality360.com.au/traveller.html">
-<meta name="theme-color" content="#3B3F8F">
+<meta name="theme-color" content="#EAF0FF">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Totality 360">
 <meta property="og:locale" content="en_AU">
@@ -40,7 +40,8 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <!-- /chrome:head -->
 <link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/company.css?v=1">
+<link rel="stylesheet" href="/css/company.css?v=4">
+<link rel="stylesheet" href="/css/pages/traveller.css?v=4">
 
 </head>
 <body data-brand="company">
@@ -154,34 +155,13 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
   </div>
 </header>
 <!-- /chrome:header -->
-<main id="main" class="co">
+<main id="main" class="co trv">
 
-<section class="trav top" aria-labelledby="t"><div class="w split">
-  <div><span class="soon">Coming soon</span><h1 id="t">Know what you can spend before you go</h1><p class="lead" style="margin-top:22px">Traveller plans the trip and the money together. You get one number a day, and it moves as you spend.</p>
-  <div class="row"><a class="b white" href="#tell">Tell me when it’s out</a></div></div>
-  <div class="phones"><img src="/img/site/trav_home.webp" alt="€47 left to spend today in Amsterdam" width="624" height="1388"><img src="/img/site/trav_plan.webp" alt="A day planned in Amsterdam" width="624" height="1388"></div>
-</div><img class="canal" src="/img/site/canal-dusk.svg" alt="" width="1560" height="262"></section>
-
-<section class="panel" style="--c:var(--travel)" aria-labelledby="n"><div class="w split">
-  <div><h2 id="n">What’s your number?</h2><p class="lead" style="margin-top:16px">Take what you’ve got, pull out flights, rent and anything else already spoken for, and spread the rest over your days. In the app it also handles more than one city, more than one currency, and the day you went over.</p></div>
-  <div class="calc"><p><span class="big" id="num">A$88</span> a day</p><div class="bar" aria-hidden="true"><i id="fx"></i></div><p class="fine" id="say" style="margin-top:10px"></p>
-  <label>What you’ve got <output id="o1"></output><input type="range" id="i1" min="500" max="15000" step="100" value="5000"></label>
-  <label>Already spoken for <output id="o2"></output><input type="range" id="i2" min="0" max="10000" step="50" value="2400"></label>
-  <label>Days away <output id="o3"></output><input type="range" id="i3" min="2" max="60" step="1" value="28"></label></div>
-</div></section>
-
-<section aria-labelledby="m"><div class="w split flip">
-  <div><h2 id="m">The money</h2><ul class="list"><li><b>What’s left today</b>, in the local currency, on the first screen</li><li><b>Can I buy this?</b> See what it does to every day after</li><li><b>Split a bill</b> and see who owes what</li><li><b>Bring in a bank statement</b> from Wise or any bank, so you don’t type it all in</li><li><b>Tax back, tips and card fees</b> for where you are</li></ul></div>
-  <div class="phones"><img src="/img/site/trav_money.webp" alt="A$5,000 becomes €60 a day" width="624" height="1388" loading=lazy><img src="/img/site/trav_tools.webp" alt="The tools list" width="624" height="1388" loading=lazy></div>
-</div></section>
-
-<section class="sf" aria-labelledby="pl"><div class="w split">
-  <div><h2 id="pl">The trip</h2><ul class="list"><li><b>Plan each day</b> with times and prices, in the best walking order</li><li><b>Bookings and tickets</b> in one place. Forward the email and it’s read for you</li><li><b>Passport and ticket photos</b> are kept on your phone</li><li><b>A food card</b> that tells the waiter what you can’t eat, in their language</li><li><b>Translate</b>, and keep phrases for when there’s no signal</li></ul></div>
-  <div class="phones"><img src="/img/site/trav_bookings.webp" alt="Flights and a place to stay" width="624" height="1388" loading=lazy><img src="/img/site/trav_foodcard.webp" alt="A food card in Dutch for a nut allergy" width="624" height="1388" loading=lazy></div>
-</div></section>
-
-<section class="panel" id="tell" style="--c:var(--travel)" aria-labelledby="te"><div class="w"><h2 id="te">Tell me when it’s out</h2><p class="lead" style="margin-top:14px">Leave your email and we’ll write to you the day Traveller is ready.</p>
-  <form class="note" id="note"><input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button class="b travel" type="submit">Tell me</button><p id="done" aria-live="polite">See our <a href="/privacy.html" style="color:inherit">privacy policy</a>.</p></form></div></section>
+<section class="go" aria-labelledby="t"><div class="w two"><div><span class="soon">Coming soon</span><h1 id="t">Know your number before you go</h1><p class="lead">Traveller takes what you’ve got, pulls out what’s already spoken for, and tells you what you can spend each day. Try it.</p>
+<div class="sl"><label>What you’ve got <output id="o1"></output><input type="range" id="i1" min="500" max="15000" step="100" value="5000"></label><label>Already spoken for, like flights and rent <output id="o2"></output><input type="range" id="i2" min="0" max="10000" step="50" value="2400"></label><label>Days away <output id="o3"></output><input type="range" id="i3" min="2" max="60" value="28"></label></div></div>
+<div><div class="poster" id="poster"><img src="/img/site/city/canal.svg" alt="" class=on data-c="0"><img src="/img/site/city/paris.svg" alt="" data-c="1"><img src="/img/site/city/london.svg" alt="" data-c="2"><img src="/img/site/city/newyork.svg" alt="" data-c="3"><img src="/img/site/city/rome.svg" alt="" data-c="4"><img src="/img/site/city/alps.svg" alt="" data-c="5"><img src="/img/site/city/beach.svg" alt="" data-c="6"><p class="big" aria-live="polite"><b id="num">A$93</b><span id="sub">a day in Amsterdam</span></p></div><div class="cities" role="group" aria-label="Where to"><button type="button" data-g="0" aria-pressed="true">Amsterdam</button><button type="button" data-g="1" aria-pressed="false">Paris</button><button type="button" data-g="2" aria-pressed="false">London</button><button type="button" data-g="3" aria-pressed="false">New York</button><button type="button" data-g="4" aria-pressed="false">Rome</button><button type="button" data-g="5" aria-pressed="false">Zermatt</button><button type="button" data-g="6" aria-pressed="false">Bali</button></div></div></div></section>
+<section class="ask" aria-labelledby="q"><div class="w two pick1"><div><h2 id="q">Then it answers the rest</h2><div class="qs"><button type="button" data-s="trav_plan" aria-pressed="true">What’s on today?<span>Each day has times and prices, in the best walking order.</span></button><button type="button" data-s="trav_buy" aria-pressed="false">Can I buy this?<span>Type the price. See what it does to every day after.</span></button><button type="button" data-s="trav_bookings" aria-pressed="false">Where’s my booking?<span>Flights, beds and tickets in one place. Forward the email and it’s read for you.</span></button><button type="button" data-s="trav_foodcard" aria-pressed="false">How do I tell them I can’t eat nuts?<span>Show the waiter a card in their language.</span></button><button type="button" data-s="trav_bills" aria-pressed="false">Who owes what?<span>Split a bill, and it keeps count until you’re square.</span></button><button type="button" data-s="trav_tools" aria-pressed="false">What about tax back and tips?<span>Those too, plus card fees, late flights and city passes.</span></button></div></div><img class="phone" id="shot" src="/img/site/trav_plan.webp?v=4" alt="Traveller on screen" width="624" height="1388" loading=lazy></div></section>
+<section id="tell" aria-labelledby="te"><div class="w"><div class="pass"><div><h2 id="te">Save me a seat</h2><p class="lead">Leave your email and we’ll write to you the day Traveller is ready.</p><form id="note"><input type="email" name="email" required autocomplete="email" placeholder="Your email" aria-label="Your email"><button class="b" type="submit">Tell me</button><p id="done" aria-live="polite">See our <a href="/privacy.html">privacy policy</a>.</p></form></div><div class="stub"><dl><div><dt>To</dt><dd id="pc">Amsterdam</dd></div><div><dt>For</dt><dd id="pd">28 days</dd></div><div><dt>Spending</dt><dd id="ps">A$93 a day</dd></div></dl></div></div></div></section>
 </main>
 <!-- chrome:footer -->
 <footer class="site-footer">
@@ -332,12 +312,6 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 <script src="/js/track.js" defer></script>
 <!-- /chrome:footer -->
 <script src="/js/nav.js" defer></script>
-<script>
-(function(){var $=function(i){return document.getElementById(i)},a=$('i1'),b=$('i2'),c=$('i3'),m=function(n){return 'A$'+Math.round(n).toLocaleString('en-AU')};
-function go(){var h=+a.value,s=+b.value,d=+c.value,l=h-s;$('o1').textContent=m(h);$('o2').textContent=m(s);$('o3').textContent=d;$('num').textContent=l>0?m(l/d):'A$0';$('fx').style.width=Math.min(100,s/h*100)+'%';$('say').textContent=l>0?m(s)+' spoken for, '+m(l)+' yours to spend.':'You need '+m(-l)+' more to cover what’s spoken for.'}
-[a,b,c].forEach(function(x){x.addEventListener('input',go)});go();
-$('note').addEventListener('submit',function(e){e.preventDefault();var f=e.target,v=f.email.value.trim(),t=$('done'),k=f.querySelector('button');k.disabled=true;t.textContent='Sending.';
-fetch('https://formspree.io/f/mjgqyqdj',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:v,list:'Traveller launch',_subject:'Traveller launch list: '+v})}).then(function(r){if(!r.ok)throw 0;t.textContent='Done. We’ll email you when it’s out.';f.email.value=''}).catch(function(){t.textContent='That didn’t send. Try again in a minute.'}).then(function(){k.disabled=false})})})();
-</script>
+<script src="/js/pages/traveller.js?v=3" defer></script>
 </body>
 </html>
