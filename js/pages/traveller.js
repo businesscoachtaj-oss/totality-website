@@ -4,7 +4,7 @@ if(h<s){$('num').textContent='A$0';$('sub').textContent='You need '+m(s-h)+' mor
 $('pc').textContent=x[0];$('pd').textContent=d+' days';$('ps').textContent=m(l)+' a day'}
 [a,b,c].forEach(function(x){x.addEventListener('input',go)});var G=document.querySelectorAll('[data-g]');G.forEach(function(x){x.addEventListener('click',function(){city=+x.dataset.g;G.forEach(function(z){z.setAttribute('aria-pressed',z===x)});document.querySelectorAll('[data-c]').forEach(function(i){i.classList.toggle('on',+i.dataset.c===city)});go()})});go();
 fetch('https://api.frankfurter.dev/v1/latest?base=AUD').then(function(r){return r.json()}).then(function(j){rates=j.rates;go()}).catch(function(){});
-var T=document.querySelectorAll('[data-s]');T.forEach(function(x){x.addEventListener('click',function(){T.forEach(function(z){z.setAttribute('aria-pressed',z===x)});$('shot').src='/img/site/'+x.dataset.s+'.webp?v=2'})});
+var T=document.querySelectorAll('[data-s]');T.forEach(function(x){x.addEventListener('click',function(){T.forEach(function(z){z.setAttribute('aria-pressed',z===x)});$('shot').src='/img/site/'+x.dataset.s+'.webp?v=4'})});
 $('note').addEventListener('submit',function(e){e.preventDefault();var f=e.target,v=f.email.value.trim(),t=$('done'),k=f.querySelector('button');k.disabled=true;t.textContent='Sending.';
 fetch('https://formspree.io/f/mjgqyqdj',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:v,list:'Traveller launch',wants:C[city][0],_subject:'Traveller launch list: '+v})}).then(function(r){if(!r.ok)throw 0;t.textContent='Done. We’ll email you when it’s out.';f.email.value=''}).catch(function(){t.textContent='That didn’t send. Try again in a minute.'}).then(function(){k.disabled=false})});
 })();
