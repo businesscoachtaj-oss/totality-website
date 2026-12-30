@@ -226,6 +226,8 @@ def build_hub(cfgs):
                 f'<b>{html.escape(c["title"])}</b><span>{html.escape(c.get("audience",""))}</span><small>{len(c["pages"])} pages</small></a>')
     totality = ''.join(card(k, c) for k, c in cfgs if k.startswith('totality-'))
     others = ''.join(card(k, c) for k, c in cfgs if not k.startswith('totality-'))
+    # ADDED (30 Dec 2026): Learnéd has one hand written page, help/learned/index.html.
+    others += '<a class="hub-card" href="/help/learned/" style="--accent:#6D4AE8;--accent-dark:#4F33BE"><img src="/icon-learned.png" alt="" width="40" height="40"><b>Learnéd guide</b><span>Lessons, games and books</span><small>1 page</small></a>'
     keys = json.dumps([k for k, _ in cfgs])
     titles = json.dumps({k: c['title'] for k, c in cfgs})
     jobs = [
@@ -414,7 +416,7 @@ def build_hub(cfgs):
 ''')
 
 if __name__ == '__main__':
-    keys = sys.argv[1:] or sorted(p.name for p in SRC.iterdir() if p.is_dir() and (p / 'guide.json').exists())
+    keys = sys.argv[1:] or sorted(p.name for p in SRC.iterdir() if p.is_dir() and p.name != 'tali-hq' and (p / 'guide.json').exists())  # 30 Dec 2026: Tali HQ is Learnéd now, its old guide pages send people to help/learned
     done = []
     for k in keys:
         cfg, n = build_guide(k)
