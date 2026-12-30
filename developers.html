@@ -41,7 +41,8 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 <link rel="preload" href="/fonts/bricolage-grotesque-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <!-- /chrome:head -->
 <link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/company.css?v=2">
+<link rel="stylesheet" href="/css/company.css?v=3">
+<link rel="stylesheet" href="/css/pages/developers.css?v=3">
 <style>
 .au-prob { display: grid; gap: var(--s-4); grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .au-prob .card h3 { font-size: 1.125rem; }
@@ -177,7 +178,7 @@ src="https://www.facebook.com/tr?id=3550080485153029&ev=PageView&noscript=1"
 .api-form{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .api-form input{flex:1 1 240px;min-width:0;padding:12px 14px;border:1px solid #d8d2dc;border-radius:10px;font:inherit}
 .api-msg{margin-top:12px;font-size:14px}
-main{overflow-x:clip}.section-sub code{overflow-wrap:anywhere;word-break:break-word}.api-code{max-width:100%;overflow-x:auto}.dev-table{display:block;overflow-x:auto}
+main{overflow-x:clip}.section h2{letter-spacing:-.02em}.section-sub code{overflow-wrap:anywhere;word-break:break-word}.api-code{max-width:100%;overflow-x:auto}.dev-table{display:block;overflow-x:auto}
 main p code,.api-ep span{overflow-wrap:anywhere}
 .api-ep span{min-width:0}
 .api-key{display:block;margin-top:8px;padding:12px;border-radius:10px;background:#F3EEF6;font:14px ui-monospace,Menlo,monospace;word-break:break-all}
@@ -218,25 +219,11 @@ main p code,.api-ep span{overflow-wrap:anywhere}
 .dev-hp{position:absolute;left:-9999px}
 .dev-msg{font-weight:700}
 </style>
-<div class="co"><section class="dev" aria-labelledby="devt"><div class="w"><div class="split"><div><h1 id="devt">Build on Totality</h1>
-<p class="lead" style="margin-top:22px">Four ways to use our software in yours: a business API, an exercise library, a website widget and a sign in button. For gyms connecting their own tools, and for software companies building for gyms.</p>
-<div class="row"><a class="b work" href="#try">Try it now</a><a class="tx" href="#docs">Read the docs</a><a class="tx" href="#apply">Apply for an app</a></div></div><pre tabindex="0" aria-label="Example request"><em># This week's classes at a sample gym</em>
-curl "https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/totality-api/v1/classes" \
-  -H "Authorization: Bearer tot_test_ironworks_demo"
-
-[{
-  <i>"name"</i>: "Strength 45",
-  <i>"date"</i>: "2026-12-09",
-  <i>"start_time"</i>: "06:00",
-  <i>"trainer"</i>: { <i>"name"</i>: "Sam Lee" },
-  <i>"capacity"</i>: 16,
-  <i>"spots_left"</i>: 13
-}]</pre></div><div class="four">
-  <a href="/developers.html#docs"><h3>Totality API</h3><p>Members, classes, bookings, programmes and payments, with 35 live events.</p></a>
-  <a href="/api.html"><h3>Exercise API</h3><p>800+ exercises with coaching cues, mistakes and swaps, for your own app.</p></a>
-  <a href="/api.html#websites"><h3>Exercise widget</h3><p>Our exercise library on a gym’s own website.</p></a>
-  <a href="/sign-in-with-totality.html"><h3>Sign in with Totality</h3><p>Members sign in to your site with the account they already have.</p></a>
-</div></div></section></div>
+<div class="co dvl"><section aria-labelledby="devt"><div class="w"><h1 id="devt">Build on Totality</h1><p class="lead">Pick something and send it. This calls our real API with a test key for a made up gym, and shows what comes back next to what you could make with it.</p>
+<div class="con" id="con"><div class="ends" role="group" aria-label="What to ask for"><button type="button" data-e="classes" aria-pressed="true">Classes</button><button type="button" data-e="members" aria-pressed="false">Members</button><button type="button" data-e="programmes" aria-pressed="false">Programmes</button><button type="button" data-e="payments" aria-pressed="false">Payments</button><button type="button" data-e="services" aria-pressed="false">Services</button></div><div class="line"><code><em>GET</em> <span id="ep">/v1/classes</span></code><button class="b" type="button" id="send">Send</button></div>
+<div class="out"><div><h2>What comes back</h2><pre id="raw" tabindex="0" aria-label="Response">Press Send.</pre></div><div><h2>What you could make</h2><div class="site" id="site" tabindex="0"><div><span><b>Your website goes here</b><small>Send a request to fill it in.</small></span></div></div></div></div><p class="st" id="st" aria-live="polite">Test key: tot_test_ironworks_demo</p></div>
+<div class="prods"><a href="#docs"><h3>Totality API</h3><p>Members, classes, bookings, programmes and payments, with 35 live events.</p></a><a href="/api.html"><h3>Exercise API</h3><p>800+ exercises with cues, mistakes and swaps, for your own app.</p></a><a href="/api.html#websites"><h3>Exercise widget</h3><p>Our exercise library on a gym’s own website.</p></a><a href="/sign-in-with-totality.html"><h3>Sign in</h3><p>Members sign in to your site with the Totality account they already have.</p></a></div>
+<div class="row"><a class="tx" href="#docs">Read the docs</a><a class="tx" href="#apply">Apply for an app</a></div></div></section></div>
 <section class="section" style="padding-bottom:0"><div class="container"><div class="section-head" style="margin-bottom:0"><h2>The Totality API</h2><p class="section-sub">Read and update members, classes, bookings, appointments, programmes and payments. Book people in, make payment links, send messages and pull reports, and hear about every change the moment it happens.</p></div></div></section>
 
 <section class="section">
@@ -637,5 +624,6 @@ curl -X POST "https://spqazfyxxhzizbtmxklr.supabase.co/functions/v1/totality-api
 </footer>
 <script src="/js/track.js" defer></script>
 <!-- /chrome:footer -->
+<script src="/js/pages/developers.js?v=3" defer></script>
 </body>
 </html>
